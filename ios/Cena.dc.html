@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Foto da Palavra do Dia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: absolute; inset: 0; overflow: hidden; background: #123668">
+  <img src="{{ src }}" alt="{{ alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ pos }}; display: block">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"n":{"editor":"int","default":1,"min":1,"max":22},"$preview":{"width":400,"height":500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const FOTOS = [
+      ['img/cena1.jpg', 'Ovelhas pastando numa encosta verde', '50% 60%'],
+      ['img/cena2.jpg', 'Sol nascendo sobre o mar calmo', '50% 50%'],
+      ['img/cena3.jpg', 'Montanhas com névoa ao amanhecer', '50% 35%'],
+      ['img/cena4.jpg', 'Árvore sob o céu estrelado', '50% 50%'],
+      ['img/cena5.jpg', 'Pôr do sol atrás de um campo de trigo', '50% 40%'],
+      ['img/cena6.jpg', 'Rio entre pinheiros na floresta', '50% 60%'],
+      ['img/cena7.jpg', 'Farol ao entardecer', '50% 40%'],
+      ['img/cena8.jpg', 'Dunas no deserto sob o céu', '50% 50%'],
+      ['img/cena9.jpg', 'Cachoeira entre rochas e mata', '50% 45%'],
+      ['img/cena10.jpg', 'Lago entre montanhas refletindo o céu', '50% 50%'],
+      ['img/cena11.jpg', 'Trilha na floresta com luz suave', '50% 60%'],
+      ['img/cena12.jpg', 'Flores do campo com vista para o vale', '50% 60%'],
+      ['img/cena13.jpg', 'Raios de sol atrás das nuvens', '50% 40%'],
+      ['img/cena14.jpg', 'Pico com neve sob céu azul', '50% 50%'],
+      ['img/cena15.jpg', 'Mar encontrando a areia, visto do alto', '50% 50%'],
+      ['img/cena16.jpg', 'Caminho entre oliveiras', '50% 55%'],
+      ['img/cena17.jpg', 'Vinhedo ao pôr do sol', '50% 55%'],
+      ['img/cena18.jpg', 'Estrada iluminada pelo sol da manhã', '50% 50%'],
+      ['img/cena19.jpg', 'Floresta de outono com sol entre as árvores', '50% 50%'],
+      ['img/cena20.jpg', 'Luz entrando num cânion de pedra', '50% 50%'],
+      ['img/cena21.jpg', 'Gotas de orvalho na grama', '50% 50%'],
+      ['img/cena22.jpg', 'Aurora boreal refletida no lago', '50% 50%']
+    ];
+    const n = Math.min(FOTOS.length, Math.max(1, Number(this.props.n ?? 1)));
+    const f = FOTOS[n - 1];
+    return { src: f[0], alt: f[1], pos: f[2] };
+  }
+}
+</script>
+</body>
+</html>
