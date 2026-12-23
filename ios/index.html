@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.22";(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
+<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.23";(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
 <style>html{background:#071224;box-sizing:border-box;padding-top:var(--saT,0);padding-bottom:var(--saB,0);height:100%;overscroll-behavior:none}body{margin:0;background:#071224;overflow:hidden;height:100%;zoom:var(--appZ,1);overscroll-behavior:none;-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}</style>
 <script src="./support.js"></script>
 </head>
@@ -511,7 +511,16 @@ input,textarea{font-family:inherit}
           </div>
         </div>
         <div style="padding: 22px 24px 40px; display: flex; flex-direction: column; gap: 18px">
-          <div style="display: flex"><button onClick="{{ pr.ouvir }}" style="height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pr.ouvirIcon }}"/></svg>{{ pr.ouvirLbl }}</button></div>
+          <sc-if value="{{ pr.parado }}" hint-placeholder-val="{{ true }}"><div style="display: flex"><button onClick="{{ pr.ouvir }}" style="height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pr.ouvirIcon }}"/></svg>{{ pr.ouvirLbl }}</button></div></sc-if>
+<sc-if value="{{ pr.tocando }}" hint-placeholder-val="{{ false }}">
+<div data-tts-player="1" onPointerDown="{{ ttsNoSwipe }}" style="position: sticky; top: 8px; z-index: 3; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge), 0 6px 18px rgba(0,0,0,0.18)">
+  <button onClick="{{ ttsPauseGo }}" aria-label="{{ ttsPauseAria }}" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ ttsPauseIcon }}"/></svg></button>
+  <span style="flex: none; min-width: 34px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">{{ ttsPos }}</span>
+  <input type="range" aria-label="Linha do tempo do áudio" aria-valuetext="{{ ttsAriaTempo }}" min="0" max="1000" step="1" value="{{ ttsFrac }}" onInput="{{ ttsArrasta }}" style="flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); touch-action: none">
+  <span style="flex: none; min-width: 34px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums">{{ ttsTotal }}</span>
+  <button onClick="{{ pr.ouvir }}" aria-label="Parar áudio" style="flex: none; width: 36px; height: 36px; margin-right: -6px; border: 0; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
+</div>
+</sc-if>
           <div style="font-family: Lora, serif; font-size: 19px; line-height: 1.7; white-space: pre-line">{{ pr.dText }}</div>
           <div style="padding: 16px 18px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); display: flex; flex-direction: column; gap: 6px">
             <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: var(--accent)">Para refletir</span>
@@ -523,7 +532,16 @@ input,textarea{font-family:inherit}
       <sc-if value="{{ pr.isText }}" hint-placeholder-val="{{ false }}">
         <div style="padding: 24px 24px 40px">
           <div style="font-family: Lora, serif; font-size: 26px; font-weight: 600; text-align: center; margin-bottom: 12px">{{ pr.ref }}</div>
-          <div style="display: flex; justify-content: center; margin-bottom: 16px"><button onClick="{{ pr.ouvir }}" style="height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pr.ouvirIcon }}"/></svg>{{ pr.ouvirLbl }}</button></div>
+          <sc-if value="{{ pr.parado }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: center; margin-bottom: 16px"><button onClick="{{ pr.ouvir }}" style="height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pr.ouvirIcon }}"/></svg>{{ pr.ouvirLbl }}</button></div></sc-if>
+<sc-if value="{{ pr.tocando }}" hint-placeholder-val="{{ false }}">
+<div data-tts-player="1" onPointerDown="{{ ttsNoSwipe }}" style="position: sticky; top: 8px; z-index: 3; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge), 0 6px 18px rgba(0,0,0,0.18)">
+  <button onClick="{{ ttsPauseGo }}" aria-label="{{ ttsPauseAria }}" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ ttsPauseIcon }}"/></svg></button>
+  <span style="flex: none; min-width: 34px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">{{ ttsPos }}</span>
+  <input type="range" aria-label="Linha do tempo do áudio" aria-valuetext="{{ ttsAriaTempo }}" min="0" max="1000" step="1" value="{{ ttsFrac }}" onInput="{{ ttsArrasta }}" style="flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); touch-action: none">
+  <span style="flex: none; min-width: 34px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums">{{ ttsTotal }}</span>
+  <button onClick="{{ pr.ouvir }}" aria-label="Parar áudio" style="flex: none; width: 36px; height: 36px; margin-right: -6px; border: 0; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
+</div>
+</sc-if>
           <sc-if value="{{ pr.loading }}" hint-placeholder-val="{{ false }}">
             <div role="status" style="padding: 30px 0; text-align: center; color: var(--muted); font-size: 14px">{{ pr.loadLbl }}</div>
           </sc-if>
@@ -1194,6 +1212,12 @@ input,textarea{font-family:inherit}
     </div>
   </sc-if>
 <sc-if value="{{ showTtsBar }}" hint-placeholder-val="{{ false }}">
+<div data-tts-player="1" onPointerDown="{{ ttsNoSwipe }}" style="position: sticky; top: 70px; z-index: 2; margin: 8px 16px 10px; display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge), 0 6px 18px rgba(0,0,0,0.18)">
+  <button onClick="{{ ttsPauseGo }}" aria-label="{{ ttsPauseAria }}" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ ttsPauseIcon }}"/></svg></button>
+  <span style="flex: none; min-width: 34px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums">{{ ttsPos }}</span>
+  <input type="range" aria-label="Linha do tempo do áudio" aria-valuetext="{{ ttsAriaTempo }}" min="0" max="1000" step="1" value="{{ ttsFrac }}" onInput="{{ ttsArrasta }}" style="flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); touch-action: none">
+  <span style="flex: none; min-width: 34px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums">{{ ttsTotal }}</span>
+</div>
   <div style="margin: 0 16px 10px; padding: 12px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); display: flex; flex-direction: column; gap: 10px">
     <div style="display: flex; align-items: center; gap: 6px">
       <span style="font-size: 12px; font-weight: 800; color: var(--muted); margin-right: 2px">Velocidade</span>
@@ -1227,9 +1251,14 @@ input,textarea{font-family:inherit}
         <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em">Versões</div>
         <button onClick="{{ closeVersions }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--icon); color: var(--text); font-size: 13px; font-weight: 700">Fechar</button>
       </div>
+      <div role="tablist" aria-label="Versões da Bíblia" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line)">
+        <sc-for list="{{ verTabs }}" as="vt" hint-placeholder-count="2">
+          <button role="tab" aria-selected="{{ vt.on }}" onClick="{{ vt.pick }}" style="flex: 1; height: 44px; border: 0; border-radius: 999px; background: {{ vt.bg }}; color: {{ vt.fg }}; font-size: 14px; font-weight: 700">{{ vt.l }}</button>
+        </sc-for>
+      </div>
       <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line)">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        <div style="font-size: 13px; line-height: 1.5; color: var(--muted)">Todas as versões aqui são gratuitas. Baixe uma versão para ler sem internet.</div>
+        <div style="font-size: 13px; line-height: 1.5; color: var(--muted)">{{ verDica }}</div>
       </div>
       <sc-for list="{{ verGroups }}" as="g" hint-placeholder-count="2">
         <div style="display: flex; flex-direction: column; gap: 8px">
@@ -2328,7 +2357,7 @@ const bgSegLabel = (g) => BG_BOOKS[g.b][1] + ' ' + g.c + (g.v1 != null ? (g.v2 =
 
 // Textos completos (domínio público / licença livre), servidos do GitHub por CDN e guardados no aparelho.
 const BGB = {
-  FILES: { almeida: 'almeida', blivre: 'PorBLivre', nva: 'PorNVA', kjv: 'KJV', bsb: 'BSB', asv: 'ASV', bbe: 'BBE', ylt: 'YLT', nheb: 'NHEB' },
+  FILES: { onbv: 'nbv', almeida: 'almeida', blivre: 'PorBLivre', nva: 'PorNVA', kjv: 'KJV', bsb: 'BSB', asv: 'ASV', bbe: 'BBE', ylt: 'YLT', nheb: 'NHEB' },
   mem: {}, jobs: {}, api: {},
   db() {
     if (!this._db) this._db = new Promise((ok, no) => {
@@ -2353,7 +2382,8 @@ const BGB = {
     job.p = (async () => {
       try { const got = await this.idb('get', 'b:' + id); if (got) { this.mem[id] = got; return got; } } catch (_) {}
       const f = this.FILES[id];
-      const urls = id === 'almeida' ? ['https://bibliagraca-62c66c9b.netlify.app/biblias/almeida.json', 'https://api.getbible.net/v2/almeida.json']
+      const urls = id === 'onbv' ? (window.BG_NBV ? [window.BG_NBV] : ['https://alexandrejbx-sys.github.io/bibliagraca-downloads/biblias/nbv.json', 'https://cdn.jsdelivr.net/gh/alexandrejbx-sys/bibliagraca-downloads@main/biblias/nbv.json'])
+        : id === 'almeida' ? ['https://bibliagraca-62c66c9b.netlify.app/biblias/almeida.json', 'https://api.getbible.net/v2/almeida.json']
         : ['https://cdn.jsdelivr.net/gh/scrollmapper/bible_databases@master/formats/json/' + f + '.json',
         'https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/' + f + '.json'];
       let txt = null, lastErr = null;
@@ -2362,7 +2392,7 @@ const BGB = {
           const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
           if (r.body && r.body.getReader) {
             const rd = r.body.getReader(), parts = []; let got = 0;
-            for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; tell(Math.min(0.97, got / (id === 'almeida' ? 9.0e6 : 8.4e6))); }
+            for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; tell(Math.min(0.97, got / (id === 'onbv' ? 4.8e6 : id === 'almeida' ? 9.0e6 : 8.4e6))); }
             txt = new TextDecoder('utf-8').decode(await new Blob(parts).arrayBuffer());
           } else txt = await r.text();
           break;
@@ -2381,14 +2411,43 @@ const BGB = {
     return job.p;
   },
   async remove(id) { delete this.mem[id]; try { await this.idb('del', 'b:' + id); } catch (_) {} },
+  // Versões da API.Bible: cada capítulo lido fica no aparelho. Regras da API.Bible: no máximo 30 dias sem renovar,
+  // e apagar quando a licença da versão acaba.
   async apiChapter(id, b, c) {
-    const k = id + '|' + b + '|' + c;
+    const k = id + '|' + b + '|' + c, DIA = 864e5;
     if (this.api[k]) return this.api[k];
-    const r = await fetch(BG_API + 'biblia/capitulo?v=' + id + '&c=' + BG_BOOKS[b][0] + '.' + c);
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { const e = new Error(j.erro || 'Não foi possível carregar.'); e.codigo = j.codigo; throw e; }
+    let g = null;
+    try { g = await this.idb('get', 'a:' + k); } catch (_) {}
+    const idade = g ? Date.now() - g.t : Infinity;
+    const usar = () => { if (g.j.fums) this.fums(g.j.fums); this.api[k] = g.j; return g.j; };
+    if (idade >= 0 && idade < 7 * DIA) return usar();
+    let j;
+    try {
+      const r = await fetch(BG_API + 'biblia/capitulo?v=' + id + '&c=' + BG_BOOKS[b][0] + '.' + c);
+      j = await r.json().catch(() => ({}));
+      if (!r.ok) { const e = new Error(j.erro || 'Não foi possível carregar.'); e.codigo = j.codigo; throw e; }
+    } catch (e) {
+      if (e.codigo === 'sem-licenca') { this.apiLimpa(id); throw e; }
+      if (idade >= 0 && idade < 30 * DIA) return usar();
+      if (!e.codigo) e.codigo = 'sem-rede';
+      throw e;
+    }
     if (j.fums) this.fums(j.fums);
-    this.api[k] = j; return j;
+    this.api[k] = j;
+    if ((j.verses || []).length) { try { await this.idb('put', 'a:' + k, { t: Date.now(), j }); } catch (_) {} }
+    return j;
+  },
+  // Sem id: apaga só o que passou de 30 dias. Com id: apaga tudo daquela versão.
+  async apiLimpa(id) {
+    if (id) Object.keys(this.api).forEach(k => { if (k.startsWith(id + '|')) delete this.api[k]; });
+    try {
+      const db = await this.db();
+      await new Promise((ok) => {
+        const tx = db.transaction('v', 'readwrite'), q = tx.objectStore('v').openCursor(IDBKeyRange.bound('a:' + (id ? id + '|' : ''), 'a:' + (id ? id + '|' : '') + '\uffff'));
+        q.onsuccess = () => { const x = q.result; if (!x) return; const t = Date.now() - ((x.value && x.value.t) || 0); if (id || t < 0 || t > 30 * 864e5) x.delete(); x.continue(); };
+        tx.oncomplete = tx.onerror = tx.onabort = () => ok();
+      });
+    } catch (_) {}
   },
   fums(t) {
     try {
@@ -2400,7 +2459,7 @@ const BGB = {
   async chapter(id, b, c, onp) {
     if (this.isApi(id)) { const j = await this.apiChapter(id, b, c); return { verses: j.verses || [], copyright: j.copyright || '' }; }
     const books = await this.full(id, onp);
-    return { verses: (books[b] && books[b][c - 1]) || [], copyright: '' };
+    return { verses: (books[b] && books[b][c - 1]) || [], copyright: id === 'onbv' ? 'Biblica® Open Nova Bíblia Viva™ · Copyright © 2007, 2010 by Biblica, Inc. · Licença CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). A obra original está disponível de graça em www.biblica.com e open.bible.' : '' };
   },
   search(id, q, max) {
     const books = this.mem[id]; if (!books) return null;
@@ -2896,11 +2955,29 @@ class Component extends DCLogic {
       try { Object.assign(this.state, JSON.parse(localStorage.getItem('bg.tts') || '{}')); } catch (_) {}
       if (app && !localStorage.getItem('bg.me')) this.state.me = { name: '', user: '', bio: '', church: '', city: '', birth: '', photo: null };
     } catch (_) {}
-    if (!BGB.FILES[this.state.ver] && !['onbv', 'blt', 'nvi', 'naa', 'ara', 'arc'].includes(this.state.ver)) this.state.ver = 'blivre';
+    if (!BGB.FILES[this.state.ver] && !['blt', 'nvi', 'naa', 'ara', 'arc'].includes(this.state.ver)) this.state.ver = 'blivre';
     try { const N = window.BGNative, raw = (N && N.pref && N.pref('bg.pos')) || localStorage.getItem('bg.pos'), p = raw && JSON.parse(raw); if (p && BG_BOOKS[p.b] && p.c >= 1) { this.state.bk = p.b; this.state.ch = Math.min(p.c, BG_BOOKS[p.b][4]); } } catch (_) {}
     if (this.state.bk == null) { this.state.bk = 18; this.state.ch = 23; }
-    if (['onbv', 'blt', 'nvi', 'naa', 'ara', 'arc'].includes(this.state.ver)) { this._verWas = this.state.ver; this.state.ver = 'blivre'; }
-    fetch(BG_API + 'ping').then(r => r.json()).then(j => { if (j && j.google) this.setState({ googleId: j.google }); if (j && j.apiBible) { this.setState({ apiBible: true }); fetch(BG_API + 'biblia/status').then(r => r.json()).then(st => { const v = (st && st.versoes) || {}; this.setState({ apiVers: v }); if (this._verWas && v[this._verWas]) this.setState({ ver: this._verWas }); }).catch(() => { if (this._verWas) this.setState({ ver: this._verWas }); }); } }).catch(() => {});
+    // Última lista de versões liberadas: vale também para abrir o app sem internet
+    let apiSalvo = null; try { apiSalvo = JSON.parse(localStorage.getItem('bg.apiVers') || 'null'); } catch (_) {}
+    if (apiSalvo) { this.state.apiBible = true; this.state.apiVers = apiSalvo; }
+    const ehApi = (v) => ['blt', 'nvi', 'naa', 'ara', 'arc'].includes(v);
+    if (ehApi(this.state.ver) && !(apiSalvo && apiSalvo[this.state.ver])) { this._verWas = this.state.ver; this.state.ver = 'blivre'; }
+    setTimeout(() => BGB.apiLimpa(), 4000);
+    fetch(BG_API + 'ping').then(r => r.json()).then(async (j) => {
+      if (j && j.google) this.setState({ googleId: j.google });
+      if (!j || !j.apiBible) return;
+      this.setState({ apiBible: true });
+      try {
+        const r = await fetch(BG_API + 'biblia/status'), st = await r.json(), v = st && st.versoes;
+        if (!r.ok || !v) throw new Error('status');
+        this.setState({ apiVers: v });
+        try { localStorage.setItem('bg.apiVers', JSON.stringify(v)); } catch (_) {}
+        Object.keys(v).forEach(id => { if (!v[id] && apiSalvo && apiSalvo[id]) BGB.apiLimpa(id); });
+        if (this._verWas && v[this._verWas]) this.setState({ ver: this._verWas });
+        else if (ehApi(this.state.ver) && !v[this.state.ver]) this.setState({ ver: 'blivre' });
+      } catch (_) { if (this._verWas) this.setState({ ver: this._verWas }); }
+    }).catch(() => {});
     const ss = this.setState.bind(this);
     this.setState = (o, cb) => {
       const r = ss(o, cb);
@@ -2911,7 +2988,7 @@ class Component extends DCLogic {
       return r;
     };
     window.bgNotif = (st) => this.lembResult(st);
-    window.bgTts = (st) => { if (/^p:/.test(st)) { this._ttsIdx = (this._ttsBase || 0) + Number(st.slice(2)); this.ttsSegue(this._ttsIdx); return; } if (st === 'fim' || st === 'erro') ss({ tts: false, ttsV: 0 }); else ss({ tts: true }); };
+    window.bgTts = (st) => { if (this.state.ttsPause || (st === 'fim' && Date.now() < (this._ttsIgn || 0))) return; if (/^p:/.test(st)) { this.ttsInicio((this._ttsBase || 0) + Number(st.slice(2))); this.ttsSegue(this._ttsIdx); return; } if (st === 'fim' || st === 'erro') ss({ tts: false, ttsV: 0 }); else ss({ tts: true }); };
     const clk = () => { const d = new Date(), k = d.toDateString() + (d.getHours() >= 6 ? 'b' : 'a'); if (k !== this._clk) { const first = !this._clk; this._clk = k; if (!first) { ss({ tick: Date.now() }); this.diaAcesso(); } } };
     let fimT = 0;
     if (typeof document !== 'undefined') document.addEventListener('scroll', () => {
@@ -3069,7 +3146,7 @@ class Component extends DCLogic {
       this.chCache[k] = r; this.chInfo[k] = { p: 1 };
       if (!BGB.isApi(ver) && !(this.state.dl || {})[ver]) this.setState({ dl: { ...(this.state.dl || {}), [ver]: 1 } });
     } catch (e) {
-      this.chInfo[k] = { err: e.codigo === 'sem-chave' ? 'Esta versão precisa da chave da API.Bible no servidor.' : e.codigo === 'sem-licenca' ? 'Esta versão ainda não está liberada (licença).' : 'Não foi possível carregar. Confira a internet.', code: e.codigo || '' };
+      this.chInfo[k] = { err: e.codigo === 'sem-chave' ? 'Esta versão precisa da chave da API.Bible no servidor.' : e.codigo === 'sem-licenca' ? 'Esta versão ainda não está liberada (licença).' : e.codigo === 'sem-rede' ? 'Sem conexão. Nesta versão, só abrem sem internet os capítulos que você já leu nos últimos 30 dias.' : 'Não foi possível carregar. Confira a internet.', code: e.codigo || '' };
     }
     this.setState({ chTick: (this.state.chTick || 0) + 1 });
   }
@@ -3153,8 +3230,8 @@ class Component extends DCLogic {
     this.setState({ bresBusy: false, bres: BGB.search(ver, q, 150), bresQ: q });
   }
   speakChapter(verses, ref, lang) {
-    if (this.state.tts) return this.stopTts();
-    this._ttsSel = '';
+    if (this.state.tts) return this.ttsPausa();
+    this._ttsSel = ''; 
     const parts = [ref + '.'].concat((verses || []).filter(Boolean));
     this._ttsParts = parts; this._ttsLang = lang; this._ttsIdx = 0;
     if ((window.BGNative && window.BGNative.speak) || window.speechSynthesis) { this.setState({ ttsLang: lang }); this.ttsSpeakFrom(0); return; }
@@ -3168,8 +3245,9 @@ class Component extends DCLogic {
   stopTts() {
     if (!this.state.tts) return;
     this.setState({ ttsV: 0 });
+    this._ttsGen = (this._ttsGen || 0) + 1; this.state.ttsPause = false; clearTimeout(this._ttsDragT);
     try { if (window.BGNative && window.BGNative.stopSpeak) window.BGNative.stopSpeak(); else if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
-    this.setState({ tts: false });
+    this.setState({ tts: false, ttsPause: false, ttsDrag: null });
   }
   pickImage(e, key) {
     const file = e.target.files && e.target.files[0]; if (!file) return;
@@ -3451,18 +3529,68 @@ class Component extends DCLogic {
     if (window.speechSynthesis) return window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(this.state.ttsLang === 'en' ? 'en' : 'pt')).map(v => ({ name: v.name, q: 300, net: !v.localService }));
     return [];
   }
+  // O aparelho não informa a duração da voz: ela é estimada pelo tamanho do texto e se ajusta ao ritmo real medido.
+  ttsVel() {
+    const k = (this._ttsLang || 'pt') + '|' + (this.state.ttsVoice || '');
+    if (!this._cps) { try { this._cps = JSON.parse(localStorage.getItem('bg.ttsCps') || '{}') || {}; } catch (_) { this._cps = {}; } }
+    return this._cps[k] || 14;
+  }
+  ttsSeg(t) { return (String(t || '').length + 6) / this.ttsVel() / (this.state.ttsRate || 1); }
+  ttsSoma(parts, ate) { let n = 0; for (let i = 0; i < (ate == null ? parts.length : ate); i++) n += this.ttsSeg(parts[i]); return n; }
+  ttsMin(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); }
+  ttsPosicao() {
+    const P = this._ttsParts || [], i = this._ttsIdx || 0;
+    if (this.state.ttsPause && this._ttsHold != null) return this._ttsHold;
+    return this.ttsSoma(P, i) + (this._ttsT0 ? Math.min(this.ttsSeg(P[i]), (Date.now() - this._ttsT0) / 1000) : 0);
+  }
+  ttsInicio(idx) {
+    const now = Date.now(), P = this._ttsParts || [], ant = this._ttsM;
+    if (ant && ant.i === idx - 1) {
+      const dt = (now - ant.t) / 1000 * (this.state.ttsRate || 1), v = (String(P[ant.i] || '').length + 6) / dt;
+      if (dt > 1 && v > 5 && v < 40) {
+        this._cps[(this._ttsLang || 'pt') + '|' + (this.state.ttsVoice || '')] = this.ttsVel() * 0.75 + v * 0.25;
+        try { localStorage.setItem('bg.ttsCps', JSON.stringify(this._cps)); } catch (_) {}
+      }
+    }
+    this._ttsM = { i: idx, t: now }; this._ttsT0 = now; this._ttsIdx = idx;
+  }
+  ttsPausa() {
+    if (!this.state.tts) return;
+    if (this.state.ttsPause) return this.ttsSpeakFrom(this._ttsIdx || 0);
+    this._ttsHold = this.ttsPosicao(); this._ttsM = null; this._ttsGen = (this._ttsGen || 0) + 1; this._ttsIgn = Date.now() + 600;
+    this.state.ttsPause = true;   // antes de parar a voz: o aviso de "fim" não pode fechar o player
+    try { if (window.BGNative && window.BGNative.stopSpeak) window.BGNative.stopSpeak(); else if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+    this.setState({ ttsPause: true });
+  }
+  ttsArrasta(v) {
+    this.setState({ ttsDrag: +v });
+    clearTimeout(this._ttsDragT);
+    this._ttsDragT = setTimeout(() => {
+      const P = this._ttsParts || [], alvo = this.ttsSoma(P) * (+v) / 1000;
+      let i = 0, t = 0;
+      while (i < P.length - 1 && t + this.ttsSeg(P[i]) <= alvo) t += this.ttsSeg(P[i++]);
+      this.setState({ ttsDrag: null });
+      if (!this.state.tts) return;
+      if (this.state.ttsPause) { this._ttsIdx = i; this._ttsHold = t; this.ttsSegue(i); }
+      else this.ttsSpeakFrom(i);
+    }, 350);
+  }
   ttsSpeakFrom(i) {
     const parts = this._ttsParts || [], lang = this._ttsLang || 'pt', rate = this.state.ttsRate || 1, voice = this.state.ttsVoice || '';
-    const rest = parts.slice(i);
-    if (!rest.length) return this.setState({ tts: false });
-    this._ttsBase = i;
-    if (window.BGNative && window.BGNative.speak) { window.BGNative.speak(JSON.stringify({ lang, parts: rest, rate: 0.95 * rate, voice })); this.setState({ tts: true }); return; }
+    const rest = parts.slice(i), gen = this._ttsGen = (this._ttsGen || 0) + 1;
+    if (!rest.length) return this.setState({ tts: false, ttsPause: false });
+    this._ttsBase = i; this._ttsIdx = i; this._ttsT0 = 0; this._ttsM = null; this._ttsHold = null; this.state.ttsPause = false;
+    if (!this._ttsClk) this._ttsClk = setInterval(() => {
+      if (!this.state.tts) { clearInterval(this._ttsClk); this._ttsClk = null; return; }
+      if (!this.state.ttsPause && this.state.ttsDrag == null && !document.hidden) this.setState({ ttsTick: Date.now() });
+    }, 1000);
+    if (window.BGNative && window.BGNative.speak) { window.BGNative.speak(JSON.stringify({ lang, parts: rest, rate: 0.95 * rate, voice })); this.setState({ tts: true, ttsPause: false }); return; }
     if (window.speechSynthesis) {
       const synth = window.speechSynthesis; synth.cancel();
       const vs = synth.getVoices(), vo = vs.find(v => v.name === voice);
       rest.forEach((t, k) => { const u = new SpeechSynthesisUtterance(t); u.lang = lang === 'en' ? 'en-US' : 'pt-BR'; u.rate = 0.95 * rate; if (vo) u.voice = vo;
-        u.onstart = () => { this._ttsIdx = i + k; this.ttsSegue(i + k); }; if (k === rest.length - 1) u.onend = () => this.setState({ tts: false }); synth.speak(u); });
-      this.setState({ tts: true });
+        u.onstart = () => { if (gen !== this._ttsGen) return; this.ttsInicio(i + k); this.ttsSegue(i + k); }; if (k === rest.length - 1) u.onend = () => { if (gen === this._ttsGen) this.setState({ tts: false, ttsV: 0 }); }; synth.speak(u); });
+      this.setState({ tts: true, ttsPause: false });
     }
   }
   ttsSegue(idx) {
@@ -3474,6 +3602,7 @@ class Component extends DCLogic {
   ttsSet(o) {
     this.setState(o);
     try { localStorage.setItem('bg.tts', JSON.stringify({ ttsRate: o.ttsRate != null ? o.ttsRate : this.state.ttsRate, ttsVoice: o.ttsVoice != null ? o.ttsVoice : this.state.ttsVoice })); } catch (_) {}
+    if (this.state.tts && this.state.ttsPause) { this._ttsHold = this.ttsSoma(this._ttsParts || [], this._ttsIdx || 0); return; }
     if (this.state.tts) setTimeout(() => this.ttsSpeakFrom(this._ttsIdx || 0), 0);
   }
 
@@ -3661,7 +3790,7 @@ class Component extends DCLogic {
       { id: 'nvi', abbr: 'NVI', short: 'NVI', name: 'Nova Versão Internacional', lang: 'pt', meta: 'Online · linguagem atual', mb: 0, api: true, text: PT23 },
       { id: 'blivre', abbr: 'BLIVRE', short: 'Bíblia Livre', name: 'Bíblia Livre', lang: 'pt', meta: 'Licença livre · baixa 8 MB e fica offline', mb: 8, text: PT23 },
       { id: 'nva', abbr: 'NVA', short: 'Nova Versão de Acesso Livre', name: 'Nova Versão de Acesso Livre', lang: 'pt', meta: 'Licença livre · linguagem atual · 8 MB', mb: 8, text: PT23 },
-      { id: 'onbv', abbr: 'NBV', short: 'Nova Bíblia Viva', name: 'Nova Bíblia Viva (Biblica Open)', lang: 'pt', meta: 'Online · API.Bible · acesso aberto', mb: 0, api: true, text: PT23 },
+      { id: 'onbv', abbr: 'NBV', short: 'Nova Bíblia Viva', name: 'Nova Bíblia Viva (Biblica Open)', lang: 'pt', meta: 'Licença livre · linguagem atual · 5 MB', mb: 5, text: PT23 },
       { id: 'blt', abbr: 'BLT', short: 'Bíblia Livre Para Todos', name: 'Bíblia Livre Para Todos', lang: 'pt', meta: 'Online · API.Bible · acesso aberto', mb: 0, api: true, text: PT23 },
       { id: 'kjv', abbr: 'KJV', short: 'KJV', name: 'King James Version', lang: 'en', meta: 'Public domain · 8 MB', mb: 8, text: KJV23 },
       { id: 'bsb', abbr: 'BSB', short: 'BSB', name: 'Berean Standard Bible', lang: 'en', meta: 'Public domain · 8 MB', mb: 8, text: BSB23 },
@@ -4133,7 +4262,8 @@ class Component extends DCLogic {
     const nm = (b) => enX ? BG_BOOKS[b][3] : BG_BOOKS[b][1];
     const verItemX = (v) => {
       const apiOff = v.api && !v.locked && (s.apiBible !== true || (s.apiVers && s.apiVers[v.id] === false));
-      if (apiOff) v = { ...v, locked: true, meta: 'Aguardando liberação no servidor' };
+      if (apiOff) v = { ...v, locked: true, meta: s.apiVers ? 'Em breve' : 'Conecte à internet para ativar' };
+      else if (v.api && !v.locked) v = { ...v, meta: 'Capítulos lidos abrem sem internet' };
       const current = v.id === VX.id, offline = !!(s.dl || {})[v.id], downloading = !offline && (s.dlp || {})[v.id] != null;
       const pctNum = Math.round(((s.dlp || {})[v.id] || 0) * 100);
       return { abbr: v.abbr, name: v.name, meta: v.meta, current, offline: offline && !v.api, downloading, canDownload: !offline && !downloading && !v.api,
@@ -4143,10 +4273,11 @@ class Component extends DCLogic {
         download: () => this.downloadVersion(v.id),
         remove: () => this.removeVersion(v.id) };
     };
-    const verGroupsX = [
-      { title: 'Português', items: VERSIONS.filter(v => v.lang === 'pt').map(verItemX) },
-      { title: 'English', items: VERSIONS.filter(v => v.lang === 'en').map(verItemX) }
-    ];
+    const breve = (v) => !!v.api && !!s.apiVers && s.apiVers[v.id] === false, verBreve = s.verTab === 'breve';
+    const verGroupsX = [['Português', 'pt'], ['English', 'en']].map(([title, l]) => ({ title, items: VERSIONS.filter(v => v.lang === l && breve(v) === verBreve).map(verItemX) })).filter(g => g.items.length);
+    const nBreve = VERSIONS.filter(breve).length;
+    const verTabs = [['ok', 'Disponíveis'], ['breve', 'Em breve' + (nBreve ? ' (' + nBreve + ')' : '')]].map(([k, l]) => { const on = (k === 'breve') === verBreve; return { l, on: on ? 'true' : 'false', bg: on ? 'var(--accent)' : 'transparent', fg: on ? 'var(--on)' : 'var(--text)', pick: () => this.setState({ verTab: k }) }; });
+    const verDica = verBreve ? (nBreve ? 'Estas versões ainda não estão liberadas. Quando forem, elas passam sozinhas para Disponíveis.' : 'Nenhuma versão na espera agora.') : 'Todas as versões aqui são gratuitas. Baixe uma versão para ler sem internet.';
     const offIds = VERSIONS.filter(v => (s.dl || {})[v.id] && !v.api);
     const storageLabelX = offIds.length ? offIds.length + (offIds.length === 1 ? ' versão no aparelho · ' : ' versões no aparelho · ') + (offIds.length * 8) + ' MB aprox.' : 'Nenhuma versão baixada ainda. A versão baixa sozinha na primeira leitura.';
     const testOT = s.pickBk == null && !s.nt;
@@ -4199,10 +4330,15 @@ class Component extends DCLogic {
           return { hasSel: !st.devo && sv.length > 0,
             swatches: SW.map(([c, label], si) => ({ c: c === 'transparent' ? 'var(--surface)' : c, label, pick: () => { const all = { ...(this.state.hlMap || {}) }, k = st.b + ':' + st.c, h = { ...(all[k] || {}) }; selN.forEach(n => { if (c === 'transparent') delete h[n - 1]; else h[n - 1] = si; }); all[k] = h; this.setState({ hlMap: all, prSel: {} }); } })),
             shareSel: () => this.setState({ share: true, shareN: prS.n, shareMode: 'verse', shareSel: { t: sv.map(x => x.t).join(' '), r: refSel }, prSel: {} }) }; })(),
-        ouvirLbl: s.tts && this._ttsSel === 'data-pv' ? 'Parar' : 'Ouvir', ouvirIcon: s.tts && this._ttsSel === 'data-pv' ? 'M7 7h10v10H7z' : 'M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14',
+        ...(() => {
+          const frases = (t) => String(t || '').replace(/([.!?…]["”’»)]*)\s+/g, '$1\n').split('\n').map(x => x.trim()).filter(Boolean);
+          const partes = st.devo ? (dv ? [dv[0] + '.'].concat(frases(dv[1]), ['Para refletir.'], frases(dv[2])) : []) : vs.length ? [bgSegLabel(st) + '.'].concat(vs.map(x => x.t)) : [];
+          const toca = !!s.tts && /^data-p[vd]$/.test(this._ttsSel || '');
+          return { partes, tocando: toca, parado: !toca, ouvirLbl: 'Ouvir' + (partes.length ? ' · ' + this.ttsMin(this.ttsSoma(partes)) : ''), ouvirIcon: 'M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14' };
+        })(),
         ouvir: () => {
-          if (s.tts) { const was = this._ttsSel === 'data-pv'; this.stopTts(); this._ttsSel = ''; if (was) return; }
-          const parts = st.devo ? [dv ? dv[0] + '.' : '', dv ? dv[1] : '', dv ? 'Para refletir. ' + dv[2] : ''].filter(Boolean) : [bgSegLabel(st) + '.'].concat(vs.map(x => x.t));
+          if (s.tts) { const was = /^data-p[vd]$/.test(this._ttsSel || ''); this.stopTts(); this._ttsSel = ''; if (was) return; }
+          const parts = PR.partes;
           if (!st.devo && !vs.length) return;
           this._ttsParts = parts; this._ttsLang = enX ? 'en' : 'pt'; this._ttsIdx = 0; this._ttsSel = st.devo ? 'data-pd' : 'data-pv';
           if ((window.BGNative && window.BGNative.speak) || window.speechSynthesis) { this.setState({ ttsLang: this._ttsLang }); this.ttsSpeakFrom(0); }
@@ -4564,7 +4700,7 @@ class Component extends DCLogic {
       showPicker: !!s.picker && !s.vpick,
       openPicker: () => { this.stopTts(); this.setState({ picker: !this.state.picker, pickBk: null, vpick: false, bsearch: false, sel: {}, nt: bk >= 39 }); },
       closePicker: () => this.setState({ picker: false, pickBk: null }),
-      openVersions: () => this.setState({ vpick: !this.state.vpick, picker: false, bsearch: false, sel: {} }),
+      openVersions: () => this.setState({ verTab: 'ok', vpick: !this.state.vpick, picker: false, bsearch: false, sel: {} }),
       closeVersions: () => this.setState({ vpick: false }),
       atFg: s.nt ? 'var(--text)' : '#0A1C38', ntFg: s.nt ? '#0A1C38' : 'var(--text)',
       pickAT: () => this.setState({ nt: false, pickBk: null }), pickNT: () => this.setState({ nt: true, pickBk: null }),
@@ -4574,9 +4710,9 @@ class Component extends DCLogic {
       showChNav: !chLoading && !chInf.err && VV.length > 0,
       hasPrevCh: !isFirst, hasNextCh: !isLast, prevCh: () => this.stepChapter(-1), nextCh: () => this.stepChapter(1),
       prevChLbl: isFirst ? '' : nm(prevB) + ' ' + prevC, nextChLbl: isLast ? '' : nm(nextB) + ' ' + nextC,
-      verGroups: verGroupsX, storageLabel: storageLabelX, verAbbr: VX.abbr, verName: VX.name, verOffline: !!(s.dl || {})[VX.id] && !VX.api,
+      verTabs, verDica, verGroups: verGroupsX, storageLabel: storageLabelX, verAbbr: VX.abbr, verName: VX.name, verOffline: !!(s.dl || {})[VX.id] && !VX.api,
       bMsg: s.bMsg || '', hasBMsg: !!s.bMsg, clearBMsg: () => this.setState({ bMsg: '' }),
-      ttsIcon: s.tts ? 'M7 5h3v14H7zM14 5h3v14h-3z' : 'M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14', ttsAria: s.tts ? 'Parar leitura em voz alta' : 'Ouvir capítulo', ttsColor: s.tts ? 'var(--accent)' : 'var(--text)',
+      ttsIcon: s.tts && s.ttsPause ? 'M8 5v14l11-7z' : s.tts ? 'M7 5h3v14H7zM14 5h3v14h-3z' : 'M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14', ttsAria: s.tts ? (s.ttsPause ? 'Continuar áudio' : 'Pausar áudio') : 'Ouvir capítulo', ttsColor: s.tts ? 'var(--accent)' : 'var(--text)',
       ttsToggle: () => this.speakChapter(VV, bookName + ', capítulo ' + chN, enX ? 'en' : 'pt'),
       showBSearch: s.tab === 'biblia' && !!s.bsearch && !inFull,
       openBSearch: () => { this.stopTts(); this.setState({ bsearch: true, picker: false, vpick: false, sel: {} }); setTimeout(() => { const el = document.querySelector('[data-bq]'); if (el) el.focus(); }, 60); },
@@ -4712,6 +4848,12 @@ class Component extends DCLogic {
       destaquesV, hasDestaques: destaquesV.length > 0, semDestaques: !destaquesV.length, nDestaques: destaquesV.length + (destaquesV.length === 1 ? ' versículo' : ' versículos'),
       // voz
       showTtsBar: !!s.tts || !!s.ttsPanel,
+      ...(() => {
+        const tot = s.tts ? this.ttsSoma(this._ttsParts || []) : 0, p = s.tts ? (s.ttsDrag != null ? tot * s.ttsDrag / 1000 : Math.min(tot, this.ttsPosicao())) : 0;
+        return { ttsPos: this.ttsMin(p), ttsTotal: this.ttsMin(tot), ttsFrac: String(tot ? Math.round(p / tot * 1000) : 0), ttsAriaTempo: this.ttsMin(p) + ' de ' + this.ttsMin(tot) };
+      })(),
+      ttsPauseIcon: s.ttsPause ? 'M8 5v14l11-7z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', ttsPauseAria: s.ttsPause ? 'Continuar áudio' : 'Pausar áudio',
+      ttsPauseGo: () => this.ttsPausa(), ttsArrasta: (e) => this.ttsArrasta(e.target.value), ttsNoSwipe: (e) => { if (e.stopPropagation) e.stopPropagation(); },
       ttsRates: RATES.map(r => ({ l: String(r).replace('.', ',') + 'x', bg: (s.ttsRate || 1) === r ? 'var(--accent)' : 'var(--icon)', fg: (s.ttsRate || 1) === r ? 'var(--on)' : 'var(--text)', pick: () => this.ttsSet({ ttsRate: r }) })),
       vozLbl: vozes.length ? 'Voz ' + (vozIdx + 1) + ' de ' + vozes.length + (vozes[vozIdx] && vozes[vozIdx].net ? ' · online' : '') : 'Voz padrão',
       vozNext: () => { const vs = this.ttsVoices(); if (!vs.length) return; const i = Math.max(0, vs.findIndex(v => v.name === this.state.ttsVoice)); this.ttsSet({ ttsVoice: vs[(i + 1) % vs.length].name }); },
