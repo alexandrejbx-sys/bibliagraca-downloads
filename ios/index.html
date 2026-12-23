@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.21";(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
+<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.22";(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
 <style>html{background:#071224;box-sizing:border-box;padding-top:var(--saT,0);padding-bottom:var(--saB,0);height:100%;overscroll-behavior:none}body{margin:0;background:#071224;overflow:hidden;height:100%;zoom:var(--appZ,1);overscroll-behavior:none;-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}</style>
 <script src="./support.js"></script>
 </head>
@@ -636,6 +636,11 @@ input,textarea{font-family:inherit}
             </sc-for>
           </div>
         </sc-if>
+        <div style="height: 1px; background: var(--line)"></div>
+        <button onClick="{{ lembComToggle }}" role="switch" aria-checked="{{ lembComOn }}" style="display: flex; align-items: center; gap: 10px; border: 0; background: transparent; color: var(--text); padding: 0; min-height: 40px; text-align: left">
+          <span style="flex: 1; font-size: 15px; font-weight: 700">Novidades da comunidade</span>
+          <span style="position: relative; width: 46px; height: 28px; border-radius: 999px; background: {{ lembComTrack }}"><span style="position: absolute; top: 3px; left: {{ lembComKnob }}; width: 22px; height: 22px; border-radius: 999px; background: #FFFFFF"></span></span>
+        </button>
       </div>
       <sc-if value="{{ hasLembMsg }}" hint-placeholder-val="{{ false }}">
         <div role="status" style="font-size: 13px; line-height: 1.45; color: var(--accent); font-weight: 600">{{ lembMsg }}</div>
@@ -2694,7 +2699,20 @@ class Component extends DCLogic {
     };
     this.navRaf = requestAnimationFrame(step);
   }
-  async renderShareImage(card) {
+  // Página do devocional em imagem: o texto longo continua em outra imagem e nunca entra na área da logo
+  async renderSharePages(card) {
+    if (!card.hasAttribute('data-share-fit')) return [await this.renderShareImage(card)];
+    const pg = card.querySelector('[data-flow-page]'), st0 = pg ? pg.scrollTop : 0, jc0 = pg ? pg.style.justifyContent : '';
+    if (pg) { if (pg.scrollHeight > pg.clientHeight + 1) pg.style.justifyContent = 'flex-start'; pg.scrollTop = 0; }
+    try { await document.fonts.ready; } catch (_) {}
+    try {
+      const paginas = [[]], out = [];
+      await this.renderShareImage(card, { medir: paginas });
+      for (let i = 0; i < paginas.length; i++) out.push(await this.renderShareImage(card, { linhas: paginas[i] }));
+      return out;
+    } finally { if (pg) { pg.style.justifyContent = jc0; pg.scrollTop = st0; } }
+  }
+  async renderShareImage(card, op) {
     const R = card.getBoundingClientRect(), W = 1080, S = W / R.width, H = card.hasAttribute('data-share-fit') ? Math.round(R.height * S) : 1920;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d');
@@ -2714,16 +2732,23 @@ class Component extends DCLogic {
     const scrim = card.querySelector('[data-share-scrim]');
     if (scrim) { g.fillStyle = getComputedStyle(scrim).backgroundColor; g.fillRect(0, 0, W, H); }
     const blocks = [...card.querySelectorAll('div')].filter(d => d !== scrim && d.textContent.trim() && !d.querySelector('div, img') && !d.closest('[data-noshare]') && d.getBoundingClientRect().height > 0);
-    for (const el of blocks) {
+    const F = S * (card.offsetWidth ? R.width / card.offsetWidth : 1);   // letra acompanha o zoom da tela
+    let desl = 0;
+    const topo = 70 * S, fundo = H - 64 * S;
+    if (op && op.linhas) for (const q of op.linhas) {
+      g.font = q.font; try { g.letterSpacing = q.ls; } catch (_) {}
+      g.fillStyle = q.cor; g.globalAlpha = q.al; g.textAlign = q.ta; g.textBaseline = 'middle'; g.fillText(q.t, q.x, q.y); g.globalAlpha = 1;
+    }
+    else for (const el of blocks) {
       const cs = getComputedStyle(el), r = el.getBoundingClientRect();
-      const size = parseFloat(cs.fontSize) * S;
-      const lh = (cs.lineHeight === 'normal' ? parseFloat(cs.fontSize) * 1.2 : parseFloat(cs.lineHeight)) * S;
+      const size = parseFloat(cs.fontSize) * F;
+      const lh = (cs.lineHeight === 'normal' ? parseFloat(cs.fontSize) * 1.2 : parseFloat(cs.lineHeight)) * F;
       g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily;
-      try { g.letterSpacing = (parseFloat(cs.letterSpacing) || 0) * S + 'px'; } catch (_) {}
+      try { g.letterSpacing = (parseFloat(cs.letterSpacing) || 0) * F + 'px'; } catch (_) {}
       g.fillStyle = cs.color; g.globalAlpha = parseFloat(cs.opacity) || 1; g.textBaseline = 'middle';
       let text = el.textContent.replace(/\s+/g, ' ').trim();
       if (cs.textTransform === 'uppercase') text = text.toUpperCase();
-      const maxW = r.width * S + 1, lines = [];
+      const maxW = r.width * S + 4, lines = [];
       let line = '';
       for (const w of text.split(' ')) {
         const t = line ? line + ' ' + w : w;
@@ -2734,7 +2759,17 @@ class Component extends DCLogic {
       g.textAlign = al === 'center' ? 'center' : al === 'right' ? 'right' : 'left';
       const x0 = (r.left - R.left) * S, x = al === 'center' ? x0 + r.width * S / 2 : al === 'right' ? x0 + r.width * S : x0;
       const y0 = (r.top - R.top) * S;
-      lines.forEach((ln, i) => g.fillText(ln, x, y0 + lh * (i + 0.5)));
+      if (op && op.medir) {
+        const nova = (y) => { op.medir.push([]); desl = y - topo; };
+        const alt = lh * lines.length;
+        // parágrafo que não cabe vai inteiro para a próxima imagem, se isso não deixar um vazio grande
+        if (y0 - desl + alt > fundo && y0 - desl > H * 0.6 && alt < fundo - topo) nova(y0);
+        lines.forEach((ln, i) => {
+          if (y0 + lh * (i + 1) - desl > fundo) nova(y0 + lh * i);
+          op.medir[op.medir.length - 1].push({ t: ln, x, y: y0 + lh * (i + 0.5) - desl, font: g.font, ls: g.letterSpacing || '0px', cor: cs.color, al: g.globalAlpha, ta: g.textAlign });
+        });
+        desl -= Math.max(0, alt - r.height * S - 2);   // quebrou uma linha a mais que na tela: empurra o resto
+      } else lines.forEach((ln, i) => g.fillText(ln, x, y0 + lh * (i + 0.5)));
       g.globalAlpha = 1;
     }
     if (logo) {
@@ -3154,7 +3189,7 @@ class Component extends DCLogic {
   }
 
   // ---------- Lembretes ----------
-  lembCfg() { return { versoOn: false, versoH: 7, planoOn: false, planoH: 20, ...(this.state.lemb || {}) }; }
+  lembCfg() { return { versoOn: false, versoH: 7, planoOn: false, planoH: 20, comOn: true, ...(this.state.lemb || {}) }; }
   lembPush() {
     const N = window.BGNative; if (!N || !N.setLembretes) return;
     const L = this.lembCfg();
@@ -3167,13 +3202,13 @@ class Component extends DCLogic {
       versos.push({ d: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), t: v.text, r: v.ref });
     }
     const pi = this._planoInfo || {};
-    try { N.setLembretes(JSON.stringify({ versoOn: !!L.versoOn, versoH: L.versoH, versoM: 0, planoOn: !!L.planoOn && !!pi.tit, planoH: L.planoH, planoM: 0, planoTit: pi.tit || '', planoTxt: pi.txt || '', versos })); } catch (_) {}
+    try { N.setLembretes(JSON.stringify({ comOn: L.comOn !== false, uid: this.state.myUid || '', versoOn: !!L.versoOn, versoH: L.versoH, versoM: 0, planoOn: !!L.planoOn && !!pi.tit, planoH: L.planoH, planoM: 0, planoTit: pi.tit || '', planoTxt: pi.txt || '', versos })); } catch (_) {}
   }
   lembActivate() {
     const N = window.BGNative;
-    const L = { versoOn: true, versoH: 7, planoOn: true, planoH: 20, ...(this.state.lemb || {}) };
+    const L = { versoOn: true, versoH: 7, planoOn: true, planoH: 20, comOn: true, ...(this.state.lemb || {}) };
     this._lembPending = L;
-    if (!L.versoOn && !L.planoOn) return this.setState({ lembAsk: false, lembAsked: true });
+    if (!L.versoOn && !L.planoOn && !L.comOn) { this.setState({ lembAsk: false, lembAsked: true, lemb: L }); setTimeout(() => this.lembPush(), 100); return; }
     if (!N || !N.requestNotif) {
       if (window.BG_APP) return this.setState({ lembMsg: 'Para receber lembretes, instale a versão nova do app.', upd: this._apkExt ? { name: this._apkExt.name, st: 'ask', ext: this._apkExt.url } : this.state.upd });
       if (window.Notification && Notification.requestPermission) Notification.requestPermission().then(st => this.lembResult(st));
@@ -3189,7 +3224,7 @@ class Component extends DCLogic {
       setTimeout(() => {
         this.lembPush();
         const L = this.lembCfg(), N = window.BGNative;
-        if (N && N.testLembrete) N.testLembrete('Lembretes ativados ✓', (L.versoOn ? 'Versículo do dia às ' + L.versoH + 'h' : '') + (L.versoOn && L.planoOn ? ' · ' : '') + (L.planoOn ? 'Plano às ' + L.planoH + 'h' : ''));
+        if (N && N.testLembrete) N.testLembrete('Lembretes ativados ✓', (L.versoOn ? 'Versículo do dia às ' + L.versoH + 'h' : '') + (L.versoOn && L.planoOn ? ' · ' : '') + (L.planoOn ? 'Plano às ' + L.planoH + 'h' : '') || 'Você vai receber as novidades da comunidade.');
       }, 400);
     } else {
       this.setState({ lembMsg: 'A permissão foi negada. Para ativar depois: Configurações do Android › Apps › Bíblia Graça › Notificações.', lembAsked: true });
@@ -3197,6 +3232,7 @@ class Component extends DCLogic {
   }
   bgOpenFrom(what) {
     if (what === 'plano') { const pi = this._planoInfo; if (pi && pi.pl) this.setState({ tab: 'planos', pl: pi.pl, pr: { pl: pi.pl, d: pi.d, i: 0 }, auth: this.state.auth }); return; }
+    if (what === 'comunidade') { this.setState({ tab: 'comunidade', cmOpen: null, cmView: null, perfil: null, flow: -1, pr: null, share: false, cmAba: 'todos', cmPosts: null, cmErr: '' }); setTimeout(() => this.cmLoad('todos'), 0); return; }
     if (what === 'verso') this.setState({ flow: 0, share: false });
   }
 
@@ -3210,6 +3246,7 @@ class Component extends DCLogic {
     try {
       const j = await this.bgApi('comunidade?aba=' + aba + (mais && this.state.cmMore ? '&antes=' + encodeURIComponent(this.state.cmMore) : ''));
       this._cmAt = Date.now();
+      try { if (window.BGNative && window.BGNative.setPref) window.BGNative.setPref('bg.comVisto', String(Math.max(0, ...(j.posts || []).map(p => +p.t || 0)))); } catch (_) {}
       if ((this.state.cmAba || 'todos') === aba) this.setState({ cmPosts: (mais ? (this.state.cmPosts || []) : []).concat(j.posts || []), cmMore: j.proximo || '', cmBusy: false });
       else this.setState({ cmBusy: false });
     } catch (e) {
@@ -3365,15 +3402,19 @@ class Component extends DCLogic {
         this.setState({ flow: f, flowSh: false });
         await new Promise(r => setTimeout(r, f === 3 ? 900 : 450));
         const card = f === 3 ? document.querySelector('[data-flow-v4]') : document.querySelector('[data-flow-card]');
-        if (card) imgs.push(await this.renderShareImage(card));
+        if (card) imgs.push(...await this.renderSharePages(card));
       }
     } catch (e) {}
     this.setState({ flow: back, flowShBusy: false });
     if (!imgs.length) return this.setState({ flowSh: true, flowShMsg: 'Não foi possível gerar as imagens.' });
+    const msg = await this.flowShareEnvia(imgs);
+    if (msg) this.setState({ flowSh: true, flowShMsg: msg });
+  }
+  async flowShareEnvia(imgs) {
     let msg = '';
     try {
       const N = window.BGNative;
-      if (N && N.shareImages) msg = N.shareImages(imgs.map(u => u.split(',')[1]).join('|')) || '';
+      if (N && N.shareImages && imgs.length > 1) msg = N.shareImages(imgs.map(u => u.split(',')[1]).join('|')) || '';
       else if (N && N.shareImage) msg = N.shareImage(imgs[0].split(',')[1], 'share') || '';
       else {
         const files = await Promise.all(imgs.map(async (u, i) => new File([await (await fetch(u)).blob()], 'devocional-' + (i + 1) + '.jpg', { type: 'image/jpeg' })));
@@ -3381,7 +3422,7 @@ class Component extends DCLogic {
         else files.forEach((fl, i) => { const a = document.createElement('a'); a.href = imgs[i]; a.download = fl.name; document.body.appendChild(a); a.click(); a.remove(); });
       }
     } catch (e) { msg = e && e.name === 'AbortError' ? '' : 'Não foi possível compartilhar.'; }
-    if (msg) this.setState({ flowSh: true, flowShMsg: msg });
+    return msg;
   }
   async flowShareTela() {
     const card = this.state.flow === 3 ? document.querySelector('[data-flow-v4]') : document.querySelector('[data-flow-card]'); if (!card || this.state.flowShBusy) return;
@@ -3389,13 +3430,7 @@ class Component extends DCLogic {
     await new Promise(r => setTimeout(r, 60));
     let msg = '';
     try {
-      const url = await this.renderShareImage(card), N = window.BGNative;
-      if (N && N.shareImage) msg = N.shareImage(url.split(',')[1], 'share') || '';
-      else {
-        const blob = await (await fetch(url)).blob(), file = new File([blob], 'devocional-biblia-graca.jpg', { type: 'image/jpeg' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] });
-        else { const a = document.createElement('a'); a.href = url; a.download = 'devocional-biblia-graca.jpg'; document.body.appendChild(a); a.click(); a.remove(); }
-      }
+      msg = await this.flowShareEnvia(await this.renderSharePages(card));
     } catch (e) { msg = e && e.name === 'AbortError' ? '' : 'Não foi possível gerar a imagem.'; }
     this.setState({ flowShBusy: false, flowShMsg: msg, flowSh: !!msg });
   }
@@ -4250,7 +4285,7 @@ class Component extends DCLogic {
       if (PP) { const dn = Math.max(0, PP.days.findIndex((_, i) => !(plDone[PP.id] || {})[i])); this._planoInfo = { pl: PP.id, d: dn, tit: 'Hora do seu plano · Dia ' + (dn + 1), txt: PP.title + ': ' + PP.days[dn] }; }
       else this._planoInfo = null;
     }
-    const LB = { versoOn: true, versoH: 7, planoOn: true, planoH: 20, ...(s.lemb || {}) };
+    const LB = { versoOn: true, versoH: 7, planoOn: true, planoH: 20, comOn: true, ...(s.lemb || {}) };
     const lembHours = (k, hs) => hs.map(h => ({ h: (h < 10 ? '0' : '') + h + ':00', on: LB[k + 'H'] === h, bg: LB[k + 'H'] === h ? 'var(--accent)' : 'var(--icon)', fg: LB[k + 'H'] === h ? 'var(--on)' : 'var(--text)',
       pick: () => this.setState({ lemb: { ...LB, [k + 'H']: h, [k + 'On']: true } }) }));
     const lembToggle = (k) => () => this.setState({ lemb: { ...LB, [k + 'On']: !LB[k + 'On'] } });
@@ -4441,7 +4476,7 @@ class Component extends DCLogic {
       flowSh: !!s.flowSh, flowShAsk: () => this.setState({ flowSh: true, flowShMsg: '' }), flowShClose: () => this.setState({ flowSh: false }), stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
       flowShTelaLbl: s.flowShBusy ? 'Gerando imagem…' : 'Esta página (imagem)', hasFlowShMsg: !!s.flowShMsg, flowShMsg: s.flowShMsg || '',
       flowShTela: () => this.flowShareTela(), flowShTodas: () => this.flowShareTodas(), flowShBtn: s.flow >= 0 && s.flow < 3,
-      flowShTodasLbl: s.flowShBusy === 'todas' ? 'Gerando as 4 páginas…' : 'Devocional completo (4 imagens)',
+      flowShTodasLbl: s.flowShBusy === 'todas' ? 'Gerando as imagens…' : 'Devocional completo (imagens)',
       flowShTudo: () => { this.setState({ flowSh: false }); this.shareTextOut([cur.title, '', '“' + cur.text + '”', cur.ref, '', (cur.ensino || [cur.devo]).join('\n\n'), '', 'Para refletir: ' + (cur.pergunta || cur.ask), '', 'Oração: ' + cur.prayer, '', '— Devocional do dia · Bíblia Graça', 'https://bibliagraca-62c66c9b.netlify.app/'].join('\n')); },
       flowBtn: s.flow === 2 ? 'Concluir momento' : 'Continuar',
       flowStart: s.done ? 'Concluído hoje ✓ · Refazer' : 'Começar',
@@ -4567,6 +4602,7 @@ class Component extends DCLogic {
       lembVersoHours: lembHours('verso', [6, 7, 8, 12]), lembPlanoHours: lembHours('plano', [7, 12, 19, 20, 21]),
       lembVersoToggle: lembToggle('verso'), lembPlanoToggle: lembToggle('plano'),
       lembShowV: !!LB.versoOn, lembShowP: !!LB.planoOn,
+      lembComOn: LB.comOn ? 'true' : 'false', lembComTrack: LB.comOn ? 'var(--accent)' : 'var(--back)', lembComKnob: LB.comOn ? '21px' : '3px', lembComToggle: lembToggle('com'),
       lembGo: () => this.lembActivate(), lembLater: () => this.setState({ lembAsk: false, lembAsked: true, lembMsg: '' }),
 
       shareHasImg: !!s.shareImg, shareNoImg: !s.shareImg, shareImg: s.shareImg || '',
