@@ -16,7 +16,7 @@ body{margin:0}
   <img src="{{ src }}" alt="{{ alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ pos }}; display: block">
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"n":{"editor":"int","default":1,"min":1,"max":22},"$preview":{"width":400,"height":500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"n":{"editor":"int","default":1,"min":1,"max":26},"$preview":{"width":400,"height":500}}'>
 class Component extends DCLogic {
   renderVals() {
     const FOTOS = [
@@ -41,7 +41,11 @@ class Component extends DCLogic {
       ['img/cena19.jpg', 'Floresta de outono com sol entre as árvores', '50% 50%'],
       ['img/cena20.jpg', 'Luz entrando num cânion de pedra', '50% 50%'],
       ['img/cena21.jpg', 'Gotas de orvalho na grama', '50% 50%'],
-      ['img/cena22.jpg', 'Aurora boreal refletida no lago', '50% 50%']
+      ['img/cena22.jpg', 'Aurora boreal refletida no lago', '50% 50%'],
+      ['img/cena23.jpg', 'Pastores e ovelhas olhando a luz sobre Belém, na noite de Natal', '40% 62%'],
+      ['img/cena24.jpg', 'Belém ao longe sob a estrela', '50% 100%'],
+      ['img/cena25.jpg', 'Pastores a caminho de Belém', '50% 100%'],
+      ['img/cena26.jpg', 'Maria e José ao lado da manjedoura iluminada', '50% 100%']
     ];
     const n = Math.min(FOTOS.length, Math.max(1, Number(this.props.n ?? 1)));
     const f = FOTOS[n - 1];
