@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.24";(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
+<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.25";try{if(!window.BG_LANG&&localStorage.getItem("bg.lang")==="en")location.replace("en.html"+location.search+location.hash)}catch(e){}(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
 <style>html{background:#071224;box-sizing:border-box;padding-top:var(--saT,0);padding-bottom:var(--saB,0);height:100%;overscroll-behavior:none}body{margin:0;background:#071224;overflow:hidden;height:100%;zoom:var(--appZ,1);overscroll-behavior:none;-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}</style>
 <script src="./support.js"></script>
 </head>
@@ -137,6 +137,12 @@ input,textarea{font-family:inherit}
     <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,18,36,0.15) 0%, rgba(7,18,36,0) 35%, {{ authFade }} 100%)"></div>
   </div>
 
+  <sc-if value="{{ langAuth }}" hint-placeholder-val="{{ false }}">
+    <div style="position: relative; z-index: 2; align-self: flex-end; margin: 14px 16px 0 0; display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(7,18,36,0.5)">
+      <button onClick="{{ langPt }}" aria-label="Português (Brasil)" aria-pressed="{{ langPtOn }}" lang="pt-BR" style="height: 44px; padding: 0 12px; border: 2px solid {{ langPtBdA }}; border-radius: 999px; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 7px"><svg width="24" height="17" viewBox="0 0 28 20" aria-hidden="true" style="flex: none; border-radius: 3px"><rect width="28" height="20" fill="#009739"/><path d="M14 2.4L25.4 10L14 17.6L2.6 10Z" fill="#FEDD00"/><circle cx="14" cy="10" r="4.4" fill="#012169"/><path d="M9.8 9.2C12.6 8.6 15.8 9.4 18.2 11.4" fill="none" stroke="#FFFFFF" stroke-width="0.9"/></svg>PT</button>
+      <button onClick="{{ langEn }}" aria-label="English" aria-pressed="{{ langEnOn }}" lang="en" style="height: 44px; padding: 0 12px; border: 2px solid {{ langEnBdA }}; border-radius: 999px; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 7px"><svg width="24" height="17" viewBox="0 0 28 20" aria-hidden="true" style="flex: none; border-radius: 3px"><rect width="28" height="20" fill="#012169"/><path d="M0 0L28 20M28 0L0 20" stroke="#FFFFFF" stroke-width="4"/><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M14 0V20M0 10H28" stroke="#FFFFFF" stroke-width="6.4"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3.8"/></svg>EN</button>
+    </div>
+  </sc-if>
   <sc-if value="{{ authStart }}" hint-placeholder-val="{{ true }}">
     <div style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 24px 22px; gap: 12px">
       <img src="{{ logoH }}" alt="Bíblia Graça" style="align-self: center; width: 190px; height: 30px; margin-bottom: 26px">
@@ -751,6 +757,14 @@ input,textarea{font-family:inherit}
       <button onClick="{{ pulSizeUp }}" aria-label="Aumentar letra" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #F4EFE6; font-size: 19px; font-weight: 800">A+</button>
     </div>
   </div>
+  <sc-if value="{{ pulDndShow }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: rgba(226,184,107,0.12); font-size: 13px; line-height: 1.4; color: #F0DDB8">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span role="status" style="flex: 1">{{ pulDndTxt }}</span>
+      <sc-if value="{{ pulDndAsk }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pulDndGo }}" style="flex: none; height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: #E2B86B; color: #1B1306; font-size: 13px; font-weight: 800">Ativar</button></sc-if>
+      <button onClick="{{ pulDndX }}" aria-label="Fechar aviso" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: #F0DDB8; font-size: 18px">×</button>
+    </div>
+  </sc-if>
   <div class="scroll" style="flex: 1; overflow-y: auto; padding: 22px 22px 60px; display: flex; flex-direction: column; gap: 22px; font-size: {{ pulFs }}; line-height: 1.5">
     <div style="display: flex; flex-direction: column; gap: 6px">
       <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: #E2B86B">Esboço {{ pul.tipo }}</div>
@@ -767,6 +781,38 @@ input,textarea{font-family:inherit}
       </div>
     </sc-for>
   </div>
+</div>
+</sc-if>
+
+<!-- ======================= USUÁRIOS DO APP (só o dono) ======================= -->
+<sc-if value="{{ showAdm }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Usuários do app" class="scroll" style="position: absolute; inset: 0; z-index: 6; background: var(--bg); color: var(--text); overflow-y: auto; padding: 12px 20px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <button onClick="{{ admClose }}" aria-label="Voltar" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--icon); color: var(--text); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span style="font-size: 17px; font-weight: 700">Usuários do app</span>
+    <button onClick="{{ admReload }}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--icon); color: var(--accent); font-size: 13px; font-weight: 800">Atualizar</button>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ admStats }}" as="as" hint-placeholder-count="3">
+      <div style="padding: 12px 6px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); text-align: center; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 22px; font-weight: 800">{{ as.v }}</span><span style="font-size: 12px; color: var(--muted)">{{ as.l }}</span></div>
+    </sc-for>
+  </div>
+  <div role="status" style="font-size: 12px; line-height: 1.5; color: var(--muted)">{{ admNota }}</div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{ admOrdens }}" as="ao" hint-placeholder-count="3"><button onClick="{{ ao.pick }}" aria-pressed="{{ ao.on }}" style="height: 44px; border: 0; border-radius: 14px; background: {{ ao.bg }}; color: {{ ao.fg }}; font-size: 13px; font-weight: 700">{{ ao.l }}</button></sc-for>
+  </div>
+  <sc-for list="{{ admList }}" as="au" hint-placeholder-count="4">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge)">
+      <span style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: {{ au.cor }}; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ au.ini }}</span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">{{ au.nome }}</span>
+        <span style="font-size: 12px; color: var(--muted)">{{ au.criadoTxt }}</span>
+        <span style="font-size: 12px; color: var(--muted)">{{ au.lendo }}</span>
+        <span style="font-size: 12px; font-weight: 700; color: {{ au.vistoCor }}">{{ au.vistoTxt }}</span>
+      </span>
+      <sc-if value="{{ au.pode }}" hint-placeholder-val="{{ false }}"><button onClick="{{ au.bloq }}" style="flex: none; height: 44px; padding: 0 12px; border: 1.5px solid {{ au.bCor }}; border-radius: 999px; background: transparent; color: {{ au.bCor }}; font-size: 12px; font-weight: 800">{{ au.bLbl }}</button></sc-if>
+    </div>
+  </sc-for>
 </div>
 </sc-if>
 
@@ -968,6 +1014,11 @@ input,textarea{font-family:inherit}
         </sc-if>
       </button>
     </sc-for>
+  </div>
+  <div style="font-size: 17px; font-weight: 700; margin-top: 4px">Idioma · Language</div>
+  <div role="radiogroup" aria-label="Idioma · Language" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <button onClick="{{ langPt }}" role="radio" aria-checked="{{ langPtOn }}" lang="pt-BR" style="min-height: 64px; padding: 10px 14px; border: 2px solid {{ langPtBd }}; border-radius: 18px; background: var(--surface); color: var(--text); display: flex; align-items: center; gap: 12px; text-align: left"><svg width="36" height="26" viewBox="0 0 28 20" aria-hidden="true" style="flex: none; border-radius: 3px"><rect width="28" height="20" fill="#009739"/><path d="M14 2.4L25.4 10L14 17.6L2.6 10Z" fill="#FEDD00"/><circle cx="14" cy="10" r="4.4" fill="#012169"/><path d="M9.8 9.2C12.6 8.6 15.8 9.4 18.2 11.4" fill="none" stroke="#FFFFFF" stroke-width="0.9"/></svg><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Português</span><span style="font-size: 12px; color: var(--muted)">Brasil</span></span></button>
+    <button onClick="{{ langEn }}" role="radio" aria-checked="{{ langEnOn }}" lang="en" style="min-height: 64px; padding: 10px 14px; border: 2px solid {{ langEnBd }}; border-radius: 18px; background: var(--surface); color: var(--text); display: flex; align-items: center; gap: 12px; text-align: left"><svg width="36" height="26" viewBox="0 0 28 20" aria-hidden="true" style="flex: none; border-radius: 3px"><rect width="28" height="20" fill="#012169"/><path d="M0 0L28 20M28 0L0 20" stroke="#FFFFFF" stroke-width="4"/><path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M14 0V20M0 10H28" stroke="#FFFFFF" stroke-width="6.4"/><path d="M14 0V20M0 10H28" stroke="#C8102E" stroke-width="3.8"/></svg><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">English</span><span style="font-size: 12px; color: var(--muted)">United Kingdom</span></span></button>
   </div>
   <div style="text-align: center; font-size: 12px; color: var(--muted)">{{ contaLabel }}</div>
   <button onClick="{{ signOut }}" style="height: 52px; border: 1.5px solid #C2513F; border-radius: 999px; background: transparent; color: #C2513F; font-size: 15px; font-weight: 700">Sair da conta</button>
@@ -1426,20 +1477,25 @@ input,textarea{font-family:inherit}
 <sc-if value="{{ showPlanList }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 16px 0 120px; display: flex; flex-direction: column; gap: 18px">
   <div style="padding: 0 20px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em">Planos</div>
+  <sc-if value="{{ semAndamento }}" hint-placeholder-val="{{ false }}">
+    <div style="margin: 0 20px; padding: 16px 18px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); font-size: 14px; line-height: 1.5; color: var(--muted)">Nenhum plano em andamento. Escolha um plano abaixo para começar.</div>
+  </sc-if>
+  <sc-if value="{{ temAndamento }}" hint-placeholder-val="{{ true }}"><div style="padding: 0 20px; font-size: 17px; font-weight: 700">{{ andamentoTit }}</div></sc-if>
+  <sc-for list="{{ andamento }}" as="an" hint-placeholder-count="1">
   <div style="margin: 0 20px; display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 26px; background: var(--accent); color: var(--on)">
-    <div style="position: relative; width: 92px; height: 112px; border-radius: 14px; overflow: hidden; flex: none">
-      <dc-import name="Cena" n="2" hint-size="92px,112px"></dc-import>
+    <div style="position: relative; width: 76px; height: 92px; border-radius: 14px; overflow: hidden; flex: none">
+      <dc-import name="Cena" n="{{ an.n }}" hint-size="76px,92px"></dc-import>
     </div>
     <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-      <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--tint)">Em andamento</div>
-      <div style="font-family: Lora, serif; font-size: 19px; font-weight: 600">21 dias na Graça</div>
-      <div style="height: 6px; border-radius: 6px; background: rgba(255,255,255,0.2); overflow: hidden"><div style="height: 100%; width: {{ planPct }}; background: #FFFFFF"></div></div>
+      <div style="font-family: Lora, serif; font-size: 19px; font-weight: 600">{{ an.title }}</div>
+      <div style="height: 6px; border-radius: 6px; background: rgba(255,255,255,0.2); overflow: hidden"><div style="height: 100%; width: {{ an.pct }}; background: #FFFFFF"></div></div>
       <div style="display: flex; justify-content: space-between; align-items: center">
-        <span style="font-size: 12px; color: #D4D7DF">{{ planDay }}</span>
-        <button onClick="{{ openGraca21 }}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--cta); color: var(--ctaFg); font-size: 13px; font-weight: 700">Continuar</button>
+        <span style="font-size: 12px; color: #D4D7DF">{{ an.dia }}</span>
+        <button onClick="{{ an.open }}" aria-label="Continuar {{ an.title }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--cta); color: var(--ctaFg); font-size: 13px; font-weight: 700">Continuar</button>
       </div>
     </div>
   </div>
+  </sc-for>
 
   <sc-for list="{{ groupPlans }}" as="gp" hint-placeholder-count="1">
     <button onClick="{{ gp.open }}" style="margin: 0 20px; display: flex; align-items: center; gap: 12px; padding: 14px; border: 0; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge), 0 14px 28px -22px var(--softShadow); color: var(--text); text-align: left">
@@ -2297,6 +2353,7 @@ input,textarea{font-family:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["Noite","Claro"],"default":"Noite"},"tela":{"editor":"enum","options":["perfil","perfil-editar","login","login-email","login-enviado","inicio","biblia","leitura","versoes","dia-concluido","dia-amigos","plano-concluido","amem","avaliacao","avaliacao-loja","retrospectiva","retro-numeros","retro-sequencia","retro-versiculo","retro-amigos","retro-final","plano","plano-amigos","convite","comunidade","descobrir","post","publicar","planos","criar","esboco","devocional","graca","momento","reflexao","oracao","compartilhar","compartilhar-devo","atualizacao","atualizacao-baixando"],"default":"inicio"},"$preview":{"width":390,"height":844}}'>
 // ===== Bíblia Graça · dados e motor da Bíblia (v1.0.7) =====
+const BG_EN = typeof window !== 'undefined' && window.BG_LANG === 'en';   // versão em inglês (en.html), gerada por en/traduz.py
 const BG_API = (typeof window !== 'undefined' && (window.BG_API || (window.location && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) && window.location.port === '8899' ? window.location.origin + '/api/' : ''))) || 'https://bibliagraca-62c66c9b.netlify.app/api/';
 // [id USFM, nome, abreviação, nome em inglês, capítulos]
 const BG_BOOKS = [
@@ -2697,6 +2754,7 @@ class Component extends DCLogic {
         }, 1200);
       }
     }
+    if (typeof window !== 'undefined') { this.puxarSair(); window.bgVoltou = () => { if (this.state.pul && this._dndPede) this.dndLiga(); }; }
     if (typeof window !== 'undefined') window.bgBack = () => {
       const st = this.state, S = (o) => { this.setState(o); return true; };
       if (st.upd) { this.setState({ upd: null }); return true; }
@@ -2707,8 +2765,8 @@ class Component extends DCLogic {
       if (st.retro) return S({ retro: false, rs: 0 });
       if (st.compose) return S({ compose: false });
       if (st.invite) return S({ invite: null, inviteSel: {} });
-      if (st.flow > 0) { S({ flow: st.flow - 1 }); setTimeout(() => { const el = document.querySelector('[data-flow-page]'); if (el) el.scrollTop = 0; }, 0); return true; }
-      if (st.flow === 0) return S({ flow: -1 });
+      if (st.adm) return S({ adm: null });
+      if (st.flow >= 0) return st.flowSh ? S({ flowSh: false }) : S({ flow: -1 });   // voltar do celular sai do devocional
       if (st.auth) return st.auth === 'start' ? false : S({ auth: 'start' });
       if (st.perfil === 'editar') return S({ perfil: 'ver', draft: null });
       if (st.perfil) return S({ perfil: null });
@@ -2721,6 +2779,60 @@ class Component extends DCLogic {
       if (st.tab !== 'inicio') { const from = st.tab; this.setState({ tab: 'inicio' }); this.animateNav(from, 'inicio'); return true; }
       return false;
     };
+  }
+  // Puxar o devocional para baixo (a partir do topo da página) fecha a tela
+  puxarSair() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+    let y0 = null, x0 = 0, dy = 0, el = null;
+    const solta = (fecha) => { const c = el; y0 = null; el = null; if (!c) return; c.style.transition = 'transform .22s ease-out, opacity .22s'; if (fecha) { c.style.transform = 'translateY(100%)'; setTimeout(() => { this.setState({ flow: -1 }); c.style.transform = ''; c.style.opacity = ''; }, 200); } else { c.style.transform = ''; c.style.opacity = ''; } };
+    document.addEventListener('touchstart', (e) => {
+      y0 = null; el = null; dy = 0;
+      if (e.touches.length !== 1 || !(this.state.flow >= 0) || this.state.flowSh || !e.target.closest) return;
+      const c = e.target.closest('[data-flow-card]'); if (!c) return;
+      if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      const pg = e.target.closest('[data-flow-page]'); if (pg && pg.scrollTop > 0) return;
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX;
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (y0 == null) return;
+      const d = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
+      if (!el) { if (d < -8 || dx > 24) { y0 = null; return; } if (d < 14 || d < dx * 1.5) return; el = e.target.closest('[data-flow-card]'); if (!el) { y0 = null; return; } }
+      dy = Math.max(0, d - 14); el.style.transition = 'none'; el.style.transform = 'translateY(' + dy + 'px)'; el.style.opacity = String(Math.max(0.5, 1 - dy / 700));
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchend', () => { if (y0 != null) solta(dy > 110); }, { passive: true });
+    document.addEventListener('touchcancel', () => { if (y0 != null) solta(false); }, { passive: true });
+  }
+  // Não Perturbe durante o modo púlpito (Android). No iPhone só o próprio aparelho pode ligar.
+  dndLiga(pede) {
+    const N = window.BGNative;
+    if (!N || !N.dndStatus) return this.setState({ pulDnd: window.BG_WEB ? 'ios' : '' });
+    try {
+      if (N.dndStatus() === 'granted') { N.dndOn(); this._dndPede = false; return this.setState({ pulDnd: 'on' }); }
+      if (pede) { this._dndPede = true; N.dndAsk(); }
+      this.setState({ pulDnd: 'ask' });
+    } catch (_) {}
+  }
+  dndDesliga() { this._dndPede = false; try { if (window.BGNative && window.BGNative.dndOff) window.BGNative.dndOff(); } catch (_) {} }
+  // ===== Painel do dono: quem usa o app =====
+  async admLoad() {
+    this.setState({ adm: { ...(this.state.adm || {}), busy: true, err: '' } });
+    try {
+      let l, novo = true;
+      try { l = (await this.bgApi('admin/usuarios')).usuarios; }
+      catch (e) {
+        if (e.status !== 404) throw e;
+        // servidor ainda sem o painel: monta com as informações que ele já oferece
+        novo = false; l = (await this.bgApi('pessoas?q=')).pessoas || [];
+        const fila = l.slice(); await Promise.all(Array.from({ length: 5 }, async () => { for (let u; (u = fila.shift());) { try { const p = await this.bgApi('perfil/' + u.uid); Object.assign(u, { criado: p.desde, capitulos: p.capitulos, planos: p.planos, nivel: p.nivel, posts: p.posts }); } catch (_) {} } }));
+      }
+      if (this.state.adm) this.setState({ adm: { ...this.state.adm, busy: false, novo, l } });
+    } catch (e) { if (this.state.adm) this.setState({ adm: { ...this.state.adm, busy: false, err: e.message === 'Failed to fetch' ? 'Sem internet. Confira a conexão e tente de novo.' : e.message } }); }
+  }
+  async admBloq(u) {
+    if (!window.confirm(u.bloqueado ? 'Desbloquear ' + u.nome + '?' : 'Bloquear ' + u.nome + '? A pessoa sai da conta e não consegue mais entrar nem publicar. Você pode desbloquear depois.')) return;
+    try { await this.bgApi('admin/bloquear', 'POST', { uid: u.uid, bloquear: !u.bloqueado }); await this.admLoad(); }
+    catch (e) { this.setState({ adm: { ...this.state.adm, err: e.message } }); }
   }
   componentWillUnmount() { cancelAnimationFrame(this.navRaf); Object.values(this.dlRaf || {}).forEach(r => cancelAnimationFrame(r)); }
   startDownload(id) {
@@ -2769,14 +2881,19 @@ class Component extends DCLogic {
     if (pg) { if (pg.scrollHeight > pg.clientHeight + 1) pg.style.justifyContent = 'flex-start'; pg.scrollTop = 0; }
     try { await document.fonts.ready; } catch (_) {}
     try {
-      const paginas = [[]], out = [];
-      await this.renderShareImage(card, { medir: paginas });
-      for (let i = 0; i < paginas.length; i++) out.push(await this.renderShareImage(card, { linhas: paginas[i] }));
+      // a letra encolhe um pouco (até 76%) se isso evitar uma imagem a mais
+      let paginas = null; const out = [];
+      for (const k of [1, 0.95, 0.9, 0.85, 0.8, 0.76]) { const t = [[]]; await this.renderShareImage(card, { medir: t, k }); if (!paginas || t.length < paginas.length) paginas = t; }
+      for (let i = 0; i < paginas.length; i++) {
+        // devocional especial: a continuação do texto sai com outra pintura
+        if (i === 1 && this._flowExtra) { this.setState({ flowX: this._flowExtra }); await new Promise(r => setTimeout(r, 200)); }
+        out.push(await this.renderShareImage(card, { linhas: paginas[i] }));
+      }
       return out;
-    } finally { if (pg) { pg.style.justifyContent = jc0; pg.scrollTop = st0; } }
+    } finally { if (this.state.flowX) this.setState({ flowX: null }); if (pg) { pg.style.justifyContent = jc0; pg.scrollTop = st0; } }
   }
   async renderShareImage(card, op) {
-    const R = card.getBoundingClientRect(), W = 1080, S = W / R.width, H = card.hasAttribute('data-share-fit') ? Math.round(R.height * S) : 1920;
+    const R = card.getBoundingClientRect(), W = 1080, S = W / R.width, H = 1920;   // 9:16, o formato dos Stories e do Status
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d');
     const cbg = getComputedStyle(card).backgroundColor; g.fillStyle = cbg && cbg !== 'rgba(0, 0, 0, 0)' && cbg !== 'transparent' ? cbg : '#123668'; g.fillRect(0, 0, W, H);
@@ -2789,25 +2906,36 @@ class Component extends DCLogic {
       if (im && im.naturalWidth) {
         const pos = (getComputedStyle(photoEl).objectPosition || '50% 50%').split(' ').map(v => parseFloat(v) / 100);
         const sc = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
-        g.drawImage(im, (W - dw) * (isNaN(pos[0]) ? 0.5 : pos[0]), (H - dh) * (isNaN(pos[1]) ? 0.5 : pos[1]), dw, dh);
+        // pinturas dos dias especiais: descem um pouco para as figuras ficarem abaixo do logo
+        const z = /cena(2[3-9]|3\d)\./.test(photoEl.src) ? 1.1 : 1;
+        if (z > 1) g.drawImage(im, (W - dw * z) * (isNaN(pos[0]) ? 0.5 : pos[0]), 0, dw * z, dh * z);
+        else g.drawImage(im, (W - dw) * (isNaN(pos[0]) ? 0.5 : pos[0]), (H - dh) * (isNaN(pos[1]) ? 0.5 : pos[1]), dw, dh);
       }
     }
     const scrim = card.querySelector('[data-share-scrim]');
     if (scrim) { g.fillStyle = getComputedStyle(scrim).backgroundColor; g.fillRect(0, 0, W, H); }
     const blocks = [...card.querySelectorAll('div')].filter(d => d !== scrim && d.textContent.trim() && !d.querySelector('div, img') && !d.closest('[data-noshare]') && d.getBoundingClientRect().height > 0);
     const F = S * (card.offsetWidth ? R.width / card.offsetWidth : 1);   // letra acompanha o zoom da tela
-    let desl = 0;
-    const topo = 70 * S, fundo = H - 64 * S;
+    // Régua oficial da Meta para Stories em 1080x1920: 14% livre no topo (250 px) e 20% embaixo (340 px), sem texto nem logo.
+    // O WhatsApp não publica medidas próprias para o Status; a mesma régua vale para os dois.
+    const topo = 270, fundo = card.hasAttribute('data-share-fit') || !logo ? 1476 : Math.min(1476, 1568 - logo.getBoundingClientRect().height * S - 44), K = (op && op.k) || 1;
+    let cy = topo, ant = null;
+    g.save();
+    if (!op && blocks.length) {
+      // cartão de versículo: texto longo desce (e encolhe, se precisar) para não ficar atrás da foto de perfil
+      const t = Math.min(...blocks.map(b => b.getBoundingClientRect().top - R.top)) * S, b = Math.max(...blocks.map(b => b.getBoundingClientRect().bottom - R.top)) * S;
+      const q = Math.min(1, (fundo - topo) / (b - t)), y = Math.max(topo, Math.min(t, fundo - (b - t) * q)); g.translate(W / 2 * (1 - q), y - t * q); g.scale(q, q);
+    }
     if (op && op.linhas) for (const q of op.linhas) {
       g.font = q.font; try { g.letterSpacing = q.ls; } catch (_) {}
       g.fillStyle = q.cor; g.globalAlpha = q.al; g.textAlign = q.ta; g.textBaseline = 'middle'; g.fillText(q.t, q.x, q.y); g.globalAlpha = 1;
     }
     else for (const el of blocks) {
       const cs = getComputedStyle(el), r = el.getBoundingClientRect();
-      const size = parseFloat(cs.fontSize) * F;
-      const lh = (cs.lineHeight === 'normal' ? parseFloat(cs.fontSize) * 1.2 : parseFloat(cs.lineHeight)) * F;
+      const size = parseFloat(cs.fontSize) * F * K;
+      const lh = (cs.lineHeight === 'normal' ? parseFloat(cs.fontSize) * 1.2 : parseFloat(cs.lineHeight)) * F * K;
       g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily;
-      try { g.letterSpacing = (parseFloat(cs.letterSpacing) || 0) * F + 'px'; } catch (_) {}
+      try { g.letterSpacing = (parseFloat(cs.letterSpacing) || 0) * F * K + 'px'; } catch (_) {}
       g.fillStyle = cs.color; g.globalAlpha = parseFloat(cs.opacity) || 1; g.textBaseline = 'middle';
       let text = el.textContent.replace(/\s+/g, ' ').trim();
       if (cs.textTransform === 'uppercase') text = text.toUpperCase();
@@ -2823,26 +2951,28 @@ class Component extends DCLogic {
       const x0 = (r.left - R.left) * S, x = al === 'center' ? x0 + r.width * S / 2 : al === 'right' ? x0 + r.width * S : x0;
       const y0 = (r.top - R.top) * S;
       if (op && op.medir) {
-        const nova = (y) => {
+        const alt = lh * lines.length, vao = ant == null ? 0 : Math.max(0, Math.min(130, (r.top - ant) * S * K));
+        ant = r.bottom; cy += vao;
+        const nova = () => {
           // rótulo (ex.: "Vozes da graça") nunca fica sozinho no fim da página: vai junto com o texto dele
-          const ult = op.medir[op.medir.length - 1], rot = ult.length > 1 && ult[ult.length - 1].rot ? ult.pop() : null, yo = rot ? rot.y + desl : 0;
-          op.medir.push([]); desl = (rot ? yo - rot.lh / 2 : y) - topo;
-          if (rot) op.medir[op.medir.length - 1].push({ ...rot, y: yo - desl });
+          const ult = op.medir[op.medir.length - 1], rot = ult.length > 1 && ult[ult.length - 1].rot ? ult.pop() : null;
+          op.medir.push([]); cy = topo;
+          if (rot) { op.medir[op.medir.length - 1].push({ ...rot, y: topo + rot.lh / 2 }); cy += rot.lh + vao; }
         };
-        const alt = lh * lines.length;
         // parágrafo que não cabe vai inteiro para a próxima imagem, se isso não deixar um vazio grande
-        if (y0 - desl + alt > fundo && y0 - desl > H * 0.6 && alt < fundo - topo) nova(y0);
-        lines.forEach((ln, i) => {
-          if (y0 + lh * (i + 1) - desl > fundo) nova(y0 + lh * i);
-          op.medir[op.medir.length - 1].push({ t: ln, x, y: y0 + lh * (i + 0.5) - desl, font: g.font, ls: g.letterSpacing || '0px', cor: cs.color, al: g.globalAlpha, ta: g.textAlign, lh, rot: cs.textTransform === 'uppercase' });
-        });
-        desl -= Math.max(0, alt - r.height * S - 2);   // quebrou uma linha a mais que na tela: empurra o resto
+        if (cy + alt > fundo && cy > H * 0.5 && alt < fundo - topo) nova();
+        for (const ln of lines) {
+          if (cy + lh > fundo) nova();
+          op.medir[op.medir.length - 1].push({ t: ln, x, y: cy + lh / 2, font: g.font, ls: g.letterSpacing || '0px', cor: cs.color, al: g.globalAlpha, ta: g.textAlign, lh, rot: cs.textTransform === 'uppercase' });
+          cy += lh;
+        }
       } else lines.forEach((ln, i) => g.fillText(ln, x, y0 + lh * (i + 0.5)));
       g.globalAlpha = 1;
     }
+    g.restore();
     if (logo) {
       const im = await load(logo.currentSrc || logo.src), r = logo.getBoundingClientRect();
-      if (im) g.drawImage(im, (r.left - R.left) * S, (r.top - R.top) * S, r.width * S, r.height * S);
+      if (im) g.drawImage(im, (r.left - R.left) * S, 1568 - r.height * S, r.width * S, r.height * S);
     }
     return cv.toDataURL('image/jpeg', 0.92);
   }
@@ -2931,12 +3061,14 @@ class Component extends DCLogic {
     const d = this.readEsboco(e);
     if (!d) return;
     try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { this._wake = l; }).catch(() => {}); } catch (_) {}
-    this.setState({ pul: { ...d, tipo }, pulT0: 0, pulAcc: 0, pulRun: false, esbMsg: '' });
+    this.setState({ pul: { ...d, tipo }, pulT0: 0, pulAcc: 0, pulRun: false, pulDnd: '', esbMsg: '' });
+    this.dndLiga();
   }
 
   closePulpito() {
     clearInterval(this._pulTick); this._pulTick = null;
     try { if (this._wake) this._wake.release(); } catch (_) {} this._wake = null;
+    this.dndDesliga();
     this.setState({ pul: null, pulRun: false });
   }
 
@@ -2964,13 +3096,13 @@ class Component extends DCLogic {
       try { Object.assign(this.state, JSON.parse(localStorage.getItem('bg.tts') || '{}')); } catch (_) {}
       if (app && !localStorage.getItem('bg.me')) this.state.me = { name: '', user: '', bio: '', church: '', city: '', birth: '', photo: null };
     } catch (_) {}
-    if (!BGB.FILES[this.state.ver] && !['blt', 'nvi', 'naa', 'ara', 'arc'].includes(this.state.ver)) this.state.ver = 'blivre';
+    if (!BGB.FILES[this.state.ver] && !['blt', 'nvi', 'naa', 'ara', 'arc', 'nlt', 'nkjv', 'niv'].includes(this.state.ver)) this.state.ver = 'blivre';
     try { const N = window.BGNative, raw = (N && N.pref && N.pref('bg.pos')) || localStorage.getItem('bg.pos'), p = raw && JSON.parse(raw); if (p && BG_BOOKS[p.b] && p.c >= 1) { this.state.bk = p.b; this.state.ch = Math.min(p.c, BG_BOOKS[p.b][4]); } } catch (_) {}
     if (this.state.bk == null) { this.state.bk = 18; this.state.ch = 23; }
     // Última lista de versões liberadas: vale também para abrir o app sem internet
     let apiSalvo = null; try { apiSalvo = JSON.parse(localStorage.getItem('bg.apiVers') || 'null'); } catch (_) {}
-    if (apiSalvo) { this.state.apiBible = true; this.state.apiVers = apiSalvo; }
-    const ehApi = (v) => ['blt', 'nvi', 'naa', 'ara', 'arc'].includes(v);
+    if (apiSalvo) { apiSalvo = { nlt: false, nkjv: false, niv: false, ...apiSalvo }; this.state.apiBible = true; this.state.apiVers = apiSalvo; }
+    const ehApi = (v) => ['blt', 'nvi', 'naa', 'ara', 'arc', 'nlt', 'nkjv', 'niv'].includes(v);
     if (ehApi(this.state.ver) && !(apiSalvo && apiSalvo[this.state.ver])) { this._verWas = this.state.ver; this.state.ver = 'blivre'; }
     setTimeout(() => BGB.apiLimpa(), 4000);
     fetch(BG_API + 'ping').then(r => r.json()).then(async (j) => {
@@ -2978,7 +3110,7 @@ class Component extends DCLogic {
       if (!j || !j.apiBible) return;
       this.setState({ apiBible: true });
       try {
-        const r = await fetch(BG_API + 'biblia/status'), st = await r.json(), v = st && st.versoes;
+        const r = await fetch(BG_API + 'biblia/status'), st = await r.json(), v = st && st.versoes && { nlt: false, nkjv: false, niv: false, ...st.versoes };
         if (!r.ok || !v) throw new Error('status');
         this.setState({ apiVers: v });
         try { localStorage.setItem('bg.apiVers', JSON.stringify(v)); } catch (_) {}
@@ -3057,7 +3189,7 @@ class Component extends DCLogic {
   async bgApi(path, method, body) {
     const r = await fetch(BG_API + path, { method: method || 'GET', headers: { 'Content-Type': 'application/json', ...(this._token ? { Authorization: 'Bearer ' + this._token } : {}) }, body: body ? JSON.stringify(body) : undefined });
     const j = await r.json().catch(() => ({}));
-    if (r.status === 401 && !/^conta\//.test(path)) { this.needLogin(this._token ? 'Sua sessão expirou. Entre de novo para continuar.' : 'Entre na sua conta para continuar.'); const e = new Error('Entre na sua conta.'); e.status = 401; e.login = true; throw e; }
+    if (r.status === 401 && !/^conta\//.test(path)) { this.needLogin(j.codigo === 'bloqueado' ? j.erro : this._token ? 'Sua sessão expirou. Entre de novo para continuar.' : 'Entre na sua conta para continuar.'); const e = new Error('Entre na sua conta.'); e.status = 401; e.login = true; throw e; }
     if (!r.ok) { const e = new Error(j.erro || 'Sem conexão com o servidor.'); e.status = r.status; throw e; }
     return j;
   }
@@ -3068,6 +3200,7 @@ class Component extends DCLogic {
     const CONTA = { plStarted: {}, plDone: {}, plPriv: {}, plFriends: {}, hlMap: {}, streak: 0, rated: false, lidos: {}, plFim: {}, seq: null };
     Object.keys(CONTA).forEach(k => { patch[k] = d[k] !== undefined ? d[k] : CONTA[k]; });
     (this._persistKeys || []).forEach(k => { if (!(k in CONTA) && d[k] !== undefined) patch[k] = d[k]; });
+    if (BG_EN) delete patch.ver;   // no inglês vale a Bíblia escolhida neste aparelho
     try { localStorage.setItem('bg.uid', j.uid || ''); } catch (_) {}
     if (j.uid) this.bgApi('perfil/' + j.uid).then(p => this.setState({ meNivel: p })).catch(() => {});
     setTimeout(() => this.diaAcesso(), 0);
@@ -3118,6 +3251,19 @@ class Component extends DCLogic {
     } catch (e) {
       this.setState({ authBusy: false, authErr: e.message === 'Failed to fetch' ? 'Sem internet. Confira a conexão e tente de novo.' : e.message });
     }
+  }
+  // Troca o idioma: guarda a escolha, muda para uma Bíblia do idioma e abre o app na outra língua
+  async setLang(l) {
+    if ((l === 'en') === BG_EN || this._langBusy) return;
+    this._langBusy = true; clearTimeout(this._saveT); clearTimeout(this._syncT);
+    const v = (this._VERSOES || []).find(x => x.id === this.state.ver), ver = v && v.lang === l ? v.id : l === 'en' ? 'bsb' : 'blivre';
+    try {
+      const d = JSON.parse(localStorage.getItem('bg.data') || '{}'); this._persistKeys.forEach(k => { d[k] = this.state[k]; }); d.ver = ver;
+      localStorage.setItem('bg.data', JSON.stringify(d)); localStorage.setItem('bg.lang', l);
+      if (window.BGNative && window.BGNative.setPref) window.BGNative.setPref('bg.lang', l);
+      if (this._token) await Promise.race([this.bgApi('eu', 'PUT', { dados: d }).catch(() => {}), new Promise(ok => setTimeout(ok, 2500))]);
+    } catch (_) {}
+    window.location.replace(l === 'en' ? 'en.html' : 'index.html');
   }
   signOutReal() {
     this._token = ''; clearTimeout(this._syncT); clearTimeout(this._perfT); clearTimeout(this._saveT);
@@ -3476,7 +3622,7 @@ class Component extends DCLogic {
     if (!sel.length) return this.shareTextOut('Vamos fazer juntos o plano "' + P.title + '" no app Bíblia Graça? ' + P.days.length + ' dias de leitura. Baixe grátis: https://bibliagraca-62c66c9b.netlify.app/');
     try {
       const j = await this.bgApi('convidar', 'POST', { uids: sel, plano: P.id, titulo: P.title });
-      this.setState({ invMsg: j.enviados === 1 ? 'Convite enviado! Seu amigo vai ver nas notificações.' : j.enviados + ' convites enviados! Eles vão ver nas notificações.', plStarted: { ...(this.state.plStarted || {}), [P.id]: this.state.plStarted && this.state.plStarted[P.id] ? this.state.plStarted[P.id] : 1 } });
+      this.setState({ invMsg: j.enviados === 1 ? 'Convite enviado! Seu amigo vai ver nas notificações.' : j.enviados + ' convites enviados! Eles vão ver nas notificações.', plStarted: { ...(this.state.plStarted || {}), [P.id]: this.state.plStarted && this.state.plStarted[P.id] ? this.state.plStarted[P.id] : Date.now() } });
       setTimeout(() => this.setState({ invite: null, inviteSel: {}, invMsg: '' }), 1600);
     } catch (e) { if (!e.login) this.setState({ invMsg: e.message }); }
   }
@@ -3723,7 +3869,33 @@ class Component extends DCLogic {
         ],
         pergunta: 'Como você quer receber Jesus nesta noite?', ops: ['Quero entregar a Ele o medo que tem me acompanhado.', 'Quero agradecer porque Ele veio até onde eu estou.', 'Quero contar essa boa notícia a alguém que está sozinho hoje.'],
         ask: 'Como você quer receber Jesus nesta noite?',
-        prayer: 'Senhor Jesus, obrigado porque vieste até nós. Não esperaste uma noite perfeita nem corações prontos. Entra hoje na minha casa, na alegria e também na saudade. Acalma os meus medos, como acalmaste os pastores, e abre os meus olhos para a tua luz. Que esta noite não seja só de presentes, mas da tua presença. Em teu nome, amém.' }
+        prayer: 'Senhor Jesus, obrigado porque vieste até nós. Não esperaste uma noite perfeita nem corações prontos. Entra hoje na minha casa, na alegria e também na saudade. Acalma os meus medos, como acalmaste os pastores, e abre os meus olhos para a tua luz. Que esta noite não seja só de presentes, mas da tua presença. Em teu nome, amém.' },
+      '12-25': { n: 27, fundos: [[28, 0.5], [29, 0.34], [33, 0.36]], extra: [34, 0.46], dot: '#F0B56A', cor: '#5A4568', ref: 'João 1:14', alt: 'Isaías 9:6', title: 'Deus veio morar perto',
+        text: 'E a Palavra tornou-Se carne e habitou entre nós, e vimos a Sua glória, como a glória do Unigênito do Pai, cheio de graça e de verdade.',
+        devo: 'Ontem o céu cantou. Hoje a casa acorda, e a boa notícia continua: Deus não veio só visitar. Ele veio morar perto de nós.',
+        ensino: [
+          'A noite dos anjos passou e o dia clareou. O bebê precisava de colo, Maria precisava de descanso e o estábulo continuava simples. Foi ali, na manhã comum depois do milagre, que Deus começou a morar entre nós.',
+          'João não conta o Natal com pastores nem com estrela. Ele resume tudo em uma frase: a Palavra tornou-se carne e habitou entre nós. Aquele que criou todas as coisas escolheu ter endereço, família e nome.',
+          'Isso quer dizer que Jesus conhece a vida por dentro. Ele soube o que é ter fome, cansaço, amigos e lágrimas. Quando você ora, não fala com alguém distante. Fala com quem já andou por aqui.',
+          'João também diz como Ele veio: cheio de graça e de verdade. A verdade mostra quem somos. A graça nos recebe assim mesmo e não nos deixa sozinhos.',
+          'Hoje talvez haja louça na pia, gente na sala ou uma cadeira vazia na mesa. Convide Jesus para esse lugar. O maior presente deste dia não está embrulhado: Deus está com você.'
+        ],
+        pergunta: 'Em que lugar da sua casa e da sua vida você quer que Jesus more hoje?', ops: ['Na minha família, com quem está perto e com quem está longe.', 'Na minha saudade e naquilo que ainda dói.', 'Na minha rotina, depois que a festa passar.'],
+        ask: 'Onde você quer que Jesus more hoje?',
+        prayer: 'Senhor Jesus, obrigado porque não ficaste longe. Tu vieste morar entre nós, cheio de graça e de verdade. Entra na minha casa hoje. Senta à minha mesa, abraça quem está com saudade e cura o que está ferido. Que a alegria deste Natal não termine com o dia, porque Tu continuas comigo. Em teu nome, amém.' },
+      '12-31': { n: 30, fundos: [[31, 0.44], [32, 0.24], [36, 0.3]], extra: [35, 0.4], vq: 0, dot: '#E0A060', cor: '#1B3149', ref: '1 Samuel 7:12', alt: 'Filipenses 1:6', title: 'Até aqui o Senhor nos ajudou',
+        text: 'Até aqui nos ajudou o SENHOR.',
+        devo: 'Antes de fazer planos para o ano novo, pare e olhe para trás. Cada passo deste ano teve a ajuda de Deus, até os que você deu chorando.',
+        ensino: [
+          'Israel tinha acabado de atravessar um tempo difícil. Então Samuel pegou uma pedra, colocou-a de pé no caminho e deu a ela o nome de Ebenézer, que quer dizer “pedra de ajuda”. E disse: “Até aqui nos ajudou o SENHOR”.',
+          'Repare nas palavras. “Até aqui” não diz que o caminho foi fácil. Diz que Deus esteve em cada trecho dele. A pedra não marcava a força de Israel, e sim a fidelidade de Deus.',
+          'Faça o mesmo antes da meia-noite. Lembre-se de uma porta que se abriu, de uma dor que não venceu você, de alguém que Deus colocou ao seu lado. Dê nome a essa ajuda. A gratidão é a nossa pedra no caminho.',
+          'E o que ficou inacabado? Também cabe nas mãos dele. Deus não termina o ano decepcionado com você. A graça que sustentou os dias difíceis é a mesma que já espera por você amanhã.',
+          '“Até aqui” também aponta para a frente. Quem ajudou até aqui vai continuar ajudando. Você não sabe o que o ano novo traz, mas sabe quem vai com você.'
+        ],
+        pergunta: 'Qual é a sua “pedra de ajuda” deste ano?', ops: ['Deus me sustentou em uma perda ou em um tempo difícil.', 'Deus abriu uma porta que eu não conseguiria abrir.', 'Deus me deu pessoas que caminharam comigo.'],
+        ask: 'Qual foi a ajuda de Deus que marcou o seu ano?',
+        prayer: 'Senhor, até aqui Tu me ajudaste. Obrigado pelos dias alegres e também pelos dias em que só consegui continuar porque Tu me carregaste. Perdoa o que fiz de errado e recebe o que ficou pela metade. Entrego em tuas mãos o ano que termina e o ano que começa. Vai comigo, e que eu nunca caminhe sem a tua graça. Em nome de Jesus, amém.' }
     };
     const especialDe = (dt) => ESPECIAIS[String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0')];
     let DAYSX = DAYS, dSel = s.day;
@@ -3818,13 +3990,16 @@ class Component extends DCLogic {
       { id: 'nva', abbr: 'NVA', short: 'Nova Versão de Acesso Livre', name: 'Nova Versão de Acesso Livre', lang: 'pt', meta: 'Licença livre · linguagem atual · 8 MB', mb: 8, text: PT23 },
       { id: 'onbv', abbr: 'NBV', short: 'Nova Bíblia Viva', name: 'Nova Bíblia Viva (Biblica Open)', lang: 'pt', meta: 'Licença livre · linguagem atual · 5 MB', mb: 5, text: PT23 },
       { id: 'blt', abbr: 'BLT', short: 'Bíblia Livre Para Todos', name: 'Bíblia Livre Para Todos', lang: 'pt', meta: 'Online · API.Bible · acesso aberto', mb: 0, api: true, text: PT23 },
+      { id: 'nlt', abbr: 'NLT', short: 'NLT', name: 'New Living Translation', lang: 'en', meta: 'Online · linguagem atual', mb: 0, api: true, text: BSB23 },
+      { id: 'nkjv', abbr: 'NKJV', short: 'NKJV', name: 'New King James Version', lang: 'en', meta: 'Online · linguagem atual', mb: 0, api: true, text: BSB23 },
+      { id: 'niv', abbr: 'NIV', short: 'NIV', name: 'New International Version', lang: 'en', meta: 'Online · linguagem atual', mb: 0, api: true, text: BSB23 },
       { id: 'kjv', abbr: 'KJV', short: 'KJV', name: 'King James Version', lang: 'en', meta: 'Public domain · 8 MB', mb: 8, text: KJV23 },
       { id: 'bsb', abbr: 'BSB', short: 'BSB', name: 'Berean Standard Bible', lang: 'en', meta: 'Public domain · 8 MB', mb: 8, text: BSB23 },
       { id: 'nheb', abbr: 'NHEB', short: 'NHEB', name: 'New Heart English Bible', lang: 'en', meta: 'Public domain · 8 MB', mb: 8, text: WEB23 },
       { id: 'asv', abbr: 'ASV', short: 'ASV', name: 'American Standard Version (1901)', lang: 'en', meta: 'Public domain · 8 MB', mb: 8, text: ASV23 },
       { id: 'ylt', abbr: 'YLT', short: 'YLT', name: "Young's Literal Translation", lang: 'en', meta: 'Public domain · 8 MB', mb: 8, text: KJV23 },
       { id: 'bbe', abbr: 'BBE', short: 'BBE', name: 'Bible in Basic English', lang: 'en', meta: 'Public domain · 8 MB', mb: 8, text: KJV23 }
-    ];
+    ]; this._VERSOES = VERSIONS;
     const VER = VERSIONS.find(v => v.id === s.ver) || VERSIONS.find(v => v.id === 'blivre');
     const en = VER.lang === 'en';
     const V = VER.text;
@@ -3940,7 +4115,9 @@ class Component extends DCLogic {
       return { title: P.title, open: openPlan(P.id), sub: 'Você e ' + fr.length + (fr.length === 1 ? ' amigo' : ' amigos') + ' · Dia ' + Math.min(P.days.length, doneCount(P.id) + 1) + ' de ' + P.days.length,
         people: ['me'].concat(fr).slice(0, 4).map(k => PEOPLE[k]) };
     });
-    const mlPlanId = Object.keys(plStarted).find(id => { const P = PLANS.find(x => x.id === id); return P && doneCount(id) < P.days.length; }) || 'graca21';
+    // Todos os planos começados e não terminados, do mais recente para o mais antigo
+    const andamento = Object.keys(plStarted).map(id => PLANS.find(x => x.id === id)).filter(P => P && plStarted[P.id] && doneCount(P.id) < P.days.length).sort((a, b) => plStarted[b.id] - plStarted[a.id]);
+    const mlPlanId = andamento.length ? andamento[0].id : 'graca21';
     const MLP = PLANS.find(P => P.id === mlPlanId);
     const mlDone = doneCount(MLP.id), mlN = MLP.days.length;
     const mlI = ((s.ml || 0) % 3 + 3) % 3, mlDx = s.mlDx || 0;
@@ -3949,7 +4126,7 @@ class Component extends DCLogic {
       { aria: 'Continuar lendo ' + BG_BOOKS[s.bk == null ? 18 : s.bk][1] + ' ' + (s.ch || 23), bg: 'radial-gradient(130% 90% at 0% 0%, rgba(255,255,255,0.22), rgba(255,255,255,0) 55%), linear-gradient(160deg, var(--c1), var(--c2))', photo: false, logo: true,
         label: 'Continuar lendo', title: BG_BOOKS[s.bk == null ? 18 : s.bk][1], sub: 'Capítulo ' + (s.ch || 23) + ' de ' + BG_BOOKS[s.bk == null ? 18 : s.bk][4], bar: true, pct: Math.round((s.ch || 23) / BG_BOOKS[s.bk == null ? 18 : s.bk][4] * 100) + '%', font: 'inherit', size: '22px', lines: 1, open: () => go('biblia')() },
       { aria: 'Meu plano: ' + MLP.title, bg: '#123668', photo: true, n: MLP.n, logo: false,
-        label: 'Meu plano · Dia ' + Math.min(mlN, mlDone + 1) + ' de ' + mlN, title: MLP.title, sub: 'Hoje: ' + MLP.days[Math.min(mlN - 1, mlDone)], bar: true, pct: Math.round(mlDone / mlN * 100) + '%', font: 'inherit', size: '20px', lines: 2,
+        label: 'Meu plano · Dia ' + Math.min(mlN, mlDone + 1) + ' de ' + mlN, title: MLP.title, sub: 'Hoje: ' + MLP.days[Math.min(mlN - 1, mlDone)] + (andamento.length > 1 ? ' · mais ' + (andamento.length - 1) + ' em andamento' : ''), bar: true, pct: Math.round(mlDone / mlN * 100) + '%', font: 'inherit', size: '20px', lines: 2,
         open: (e) => { topEl(e); this.setState({ tab: 'planos', pl: MLP.id, plAll: false, chatDraft: '' }); this.animateNav(this.state.tab, 'planos'); } },
       { aria: 'Versículo do dia: ' + cur.ref, bg: '#123668', photo: true, n: cur.n === MLP.n ? (cur.n % 22) + 1 : cur.n, logo: false,
         label: 'Versículo do dia', title: '“' + cur.text + '”', sub: cur.ref, bar: false, pct: '0%', font: 'Lora, serif', size: '17px', lines: 4,
@@ -3997,13 +4174,13 @@ class Component extends DCLogic {
         meta: N + ' dias · ' + PL.min + ' min por dia' + (PL.sub ? ' · ' + PL.sub : ''),
         notStarted: !started, started, solo: started && !fr.length, hasFriends: fr.length > 0,
         progressLabel: done >= N ? 'Plano concluído' : 'Dia ' + (done + 1) + ' de ' + N, pct: pctNum + '%', pctNum,
-        start: set({ plStarted: { ...plStarted, [PL.id]: 1 } }),
+        start: set({ plStarted: { ...plStarted, [PL.id]: Date.now() } }),
         invite: set({ invite: PL.id, inviteSel: {} }),
         friends: fr.map((k, i) => { const d = Math.max(0, Math.min(N, done + OFF[i % OFF.length])); return { ...PEOPLE[k], status: d >= N ? 'concluiu' : d > done ? 'Dia ' + (d + 1) + ' · à frente' : 'Dia ' + (d + 1), pct: Math.round(d / N * 100) + '%' }; }),
         chat,
         days: PL.days.slice(0, LIM).map((refs, i) => { const dn = !!(plDone[PL.id] || {})[i]; return { n: i + 1, refs, done: dn, doneAria: dn ? 'true' : 'false',
           ring: dn ? 'var(--accent)' : 'var(--line)', fill: dn ? 'var(--accent)' : 'transparent',
-          toggle: () => { const cur = { ...((this.state.plDone || {})[PL.id] || {}) }; const on = !cur[i]; if (on) cur[i] = 1; else delete cur[i]; const next = { plDone: { ...(this.state.plDone || {}), [PL.id]: cur }, plStarted: { ...(this.state.plStarted || {}), [PL.id]: 1 } }; if (on) { const all = Object.keys(cur).length >= N; Object.assign(next, bumpStreak(), { cel: all ? { k: 'plano', pl: PL.id } : { k: 'dia', pl: PL.id, i } }); } this.setState(next); } }; }),
+          toggle: () => { const cur = { ...((this.state.plDone || {})[PL.id] || {}) }; const on = !cur[i]; if (on) cur[i] = 1; else delete cur[i]; const next = { plDone: { ...(this.state.plDone || {}), [PL.id]: cur }, plStarted: { ...(this.state.plStarted || {}), [PL.id]: Date.now() } }; if (on) { const all = Object.keys(cur).length >= N; Object.assign(next, bumpStreak(), { cel: all ? { k: 'plano', pl: PL.id } : { k: 'dia', pl: PL.id, i } }); } this.setState(next); } }; }),
         hasMore: N > 7, moreLabel: s.plAll ? 'Mostrar menos' : 'Ver todos os ' + N + ' dias', showAll: set({ plAll: !s.plAll }) };
     }
     const INV = PLANS.find(P => P.id === s.invite);
@@ -4179,7 +4356,21 @@ class Component extends DCLogic {
     const toggleRow = (label, on, sub, icon, go) => ({ label, sub, icon, go, role: 'switch', checked: on ? 'true' : 'false', isToggle: true, isLink: false, trackBg: on ? 'var(--accent)' : 'var(--back)', knobLeft: on ? '21px' : '3px' });
     const linkRow = (label, sub, icon, go) => ({ label, sub, icon, go, role: 'button', checked: 'false', isToggle: false, isLink: true, trackBg: '', knobLeft: '' });
     const openVer = () => this.setState({ perfil: null, tab: 'biblia', vpick: true, picker: false, sel: {} });
+    const ehDono = APPD && !!s.myUid && !!(s.meNivel && s.meNivel.mestre), AD = s.adm || {}, admL = AD.l || [], DIA1 = 864e5;
+    const admT = (x) => x ? new Date(x).getTime() : 0, admD = (x) => new Date(x).toLocaleDateString('pt-BR');
+    const admVisto = (t) => { const d = Date.now() - t; return d < 3600e3 ? 'há poucos minutos' : d < DIA1 ? 'há ' + Math.floor(d / 3600e3) + ' h' : 'em ' + admD(t); };
+    const admOrd = AD.ord || 'novos';
+    const admV = { showAdm: !!s.adm && ehDono, admClose: () => this.setState({ adm: null }), admReload: () => this.admLoad(),
+      admStats: [{ v: AD.l ? admL.length : '…', l: 'contas criadas' }, { v: AD.l ? admL.filter(u => Date.now() - admT(u.criado) < 7 * DIA1).length : '…', l: 'novas em 7 dias' },
+        AD.novo === false ? { v: admL.filter(u => u.capitulos > 0 || u.planos > 0).length, l: 'já leram no app' } : { v: AD.l ? admL.filter(u => Date.now() - (u.visto || 0) < 7 * DIA1).length : '…', l: 'ativas em 7 dias' }],
+      admNota: AD.err ? AD.err : AD.busy ? 'Carregando…' : AD.novo === false ? 'Só aparecem pessoas que criaram conta' + (admL.length >= 40 ? ' (as primeiras 40)' : '') + '. O último acesso e o botão de bloquear começam a funcionar quando o servidor do app for atualizado.' : 'Só aparecem pessoas que criaram conta. Quem usa sem entrar não é contado.',
+      admOrdens: [['novos', 'Mais novos'], ['leitura', 'Mais leitura'], ['ativos', 'Mais ativos']].filter(([k]) => k !== 'ativos' || AD.novo).map(([k, l]) => ({ l, on: admOrd === k ? 'true' : 'false', bg: admOrd === k ? 'var(--accent)' : 'var(--icon)', fg: admOrd === k ? 'var(--on)' : 'var(--text)', pick: () => this.setState({ adm: { ...this.state.adm, ord: k } }) })),
+      admList: admL.slice().sort((a, b) => admOrd === 'leitura' ? (b.capitulos || 0) - (a.capitulos || 0) : admOrd === 'ativos' ? (b.visto || 0) - (a.visto || 0) : admT(b.criado) - admT(a.criado)).map(u => ({ nome: u.nome + (u.eu ? ' (você)' : ''), cor: u.cor || '#3C6FB4', ini: iniOf(u.nome || '?'),
+        criadoTxt: u.criado ? 'Conta criada em ' + admD(u.criado) : '', lendo: (u.capitulos || 0) + (u.capitulos === 1 ? ' capítulo lido' : ' capítulos lidos') + (u.nivel ? ' · ' + u.nivel : ''),
+        vistoTxt: u.bloqueado ? 'Bloqueado' : u.visto ? 'Último acesso ' + admVisto(u.visto) : '', vistoCor: u.bloqueado ? '#C2513F' : 'var(--accent)',
+        pode: !!AD.novo && !u.eu && !u.mestre, bloq: () => this.admBloq(u), bLbl: u.bloqueado ? 'Desbloquear' : 'Bloquear', bCor: u.bloqueado ? 'var(--accent)' : '#C2513F' })) };
     const meSettings = [
+      ...(ehDono ? [linkRow('Usuários do app', 'Quem usa, quando entrou e quanto leu', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', () => { this.setState({ adm: {} }); setTimeout(() => this.admLoad(), 0); })] : []),
       toggleRow('Tema escuro', noite, noite ? 'Ligado' : 'Desligado', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', () => { const t = noite ? 'Claro' : 'Noite'; this.setState({ theme: t }); try { localStorage.setItem('bg.theme', t); } catch (e) {} }),
       toggleRow('Lembretes', !!(s.lemb && (s.lemb.versoOn || s.lemb.planoOn)), s.lemb && (s.lemb.versoOn || s.lemb.planoOn) ? [s.lemb.versoOn ? 'Versículo às ' + s.lemb.versoH + 'h' : '', s.lemb.planoOn ? 'Plano às ' + s.lemb.planoH + 'h' : ''].filter(Boolean).join(' · ') : 'Toque para ativar', 'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0', () => this.setState({ lembAsk: true, lembMsg: '', perfil: null })),
       linkRow('Versão da Bíblia', VER.name, 'M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z', openVer),
@@ -4382,7 +4573,7 @@ class Component extends DCLogic {
           this.stopTts();
           const selN2 = Object.keys(this.state.prSel || {}).filter(k => this.state.prSel[k]).map(Number);
           const pv = (selN2.length ? vs.filter(x => selN2.includes(x.n)) : vs.slice(0, 2)), svC = st.b != null && pv.length ? { t: pv.map(x => x.t).join(' '), r: BG_BOOKS[st.b][1] + ' ' + st.c + ':' + pv[0].n + (pv.length > 1 ? '-' + pv[pv.length - 1].n : '') } : null;
-          this.setState({ pr: null, prSel: {}, lidos: L2, plDone: { ...(this.state.plDone || {}), [prS.id]: cur2 }, plStarted: { ...(this.state.plStarted || {}), [prS.id]: 1 }, ...bumpStreak(),
+          this.setState({ pr: null, prSel: {}, lidos: L2, plDone: { ...(this.state.plDone || {}), [prS.id]: cur2 }, plStarted: { ...(this.state.plStarted || {}), [prS.id]: Date.now() }, ...bumpStreak(),
             cel: all ? { k: 'plano', pl: prS.id, sv: svC } : { k: 'dia', pl: prS.id, i: d, sv: svC } });
         },
         close: () => { this.stopTts(); this.setState({ pr: null, prDx: 0, prSel: {} }); } };
@@ -4414,7 +4605,7 @@ class Component extends DCLogic {
     const privStart = () => {
       const a = this.state.plAsk; if (!a) return;
       const priv = a.priv || 'privado';
-      const patch = { plAsk: null, plStarted: { ...(this.state.plStarted || {}), [a.pl]: 1 }, plPriv: { ...(this.state.plPriv || {}), [a.pl]: priv } };
+      const patch = { plAsk: null, plStarted: { ...(this.state.plStarted || {}), [a.pl]: Date.now() }, plPriv: { ...(this.state.plPriv || {}), [a.pl]: priv } };
       if (priv === 'amigos') Object.assign(patch, { invite: a.pl, inviteSel: {} });
       else if (a.d != null) patch.pr = { pl: a.pl, d: a.d, i: 0 };
       if (!this.state.lembAsked) patch.lembAsk = true;
@@ -4442,7 +4633,7 @@ class Component extends DCLogic {
     // ===== v1.0.7: lembretes =====
     if (typeof window !== 'undefined') {
       this._versos = DAYS.map(x => ({ text: x.text, ref: x.ref })); this._versoEsp = (d) => especialDe(d);
-      const pid = Object.keys(plStarted).find(id => { const P = PLANS.find(x => x.id === id); return P && doneCount(id) < P.days.length; });
+      const pid = andamento.length ? andamento[0].id : null;
       const PP = pid && PLANS.find(x => x.id === pid);
       if (PP) { const dn = Math.max(0, PP.days.findIndex((_, i) => !(plDone[PP.id] || {})[i])); this._planoInfo = { pl: PP.id, d: dn, tit: 'Hora do seu plano · Dia ' + (dn + 1), txt: PP.title + ': ' + PP.days[dn] }; }
       else this._planoInfo = null;
@@ -4457,7 +4648,7 @@ class Component extends DCLogic {
 
     // ===== v1.0.8: frase do dia (homens de Deus) junto com o devocional =====
     const QD = Q.filter(x => !/^\[/.test(x.text));
-    const dq = QD.length ? QD[((s.day || 0) + (APPM ? Math.floor(Date.now() / 864e5) : 0)) % QD.length] : { text: '', author: '', source: '' };
+    const dq = QD.length ? QD[(cur.vq != null ? cur.vq : (s.day || 0) + (APPM ? Math.floor(Date.now() / 864e5) : 0)) % QD.length] : { text: '', author: '', source: '' };
 
     // ===== v1.0.8: Comunidade real =====
     const CMA = s.cmAba || 'todos';
@@ -4574,6 +4765,8 @@ class Component extends DCLogic {
       signOut: () => { this.setState({ auth: 'start', perfil: null }); try { localStorage.setItem('bg.logged', '0'); } catch (e) {} },
       appVersion: (typeof window !== 'undefined' && window.BG_VERSION) || '1.0.0',
       greeting: hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite',
+      langPt: () => this.setLang('pt'), langEn: () => this.setLang('en'), langPtOn: BG_EN ? 'false' : 'true', langEnOn: BG_EN ? 'true' : 'false', langAuth: s.auth === 'start' && APPM,
+      langPtBd: BG_EN ? 'var(--line)' : 'var(--accent)', langEnBd: BG_EN ? 'var(--accent)' : 'var(--line)', langPtBdA: BG_EN ? 'transparent' : '#FFFFFF', langEnBdA: BG_EN ? '#FFFFFF' : 'transparent',
       showAuth: !!s.auth, authStart: s.auth === 'start', authEmailStep: s.auth === 'email', authSent: s.auth === 'sent',
       authPhotoH: s.auth === 'start' ? '560px' : '300px', authFade: noite ? 'rgba(7,18,36,1)' : 'rgba(247,247,247,1)',
       authMethods, noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
@@ -4585,13 +4778,13 @@ class Component extends DCLogic {
       showPlanList: s.tab === 'planos' && !inFull && !PL, showPlanDetail: s.tab === 'planos' && !inFull && !!PL,
       mlCards, mlDots, mlDown, mlMove, mlUp: (e) => mlEnd(e, false), mlCancel: (e) => mlEnd(e, true),
       mlKey: (e) => { if (e.key === 'ArrowRight') mlStep(1); else if (e.key === 'ArrowLeft') mlStep(-1); },
-      plan, bigPlans, groupPlans, openGraca21: openPlan('graca21'), closePlan: set({ pl: null, plAll: false }),
+      plan, bigPlans, groupPlans, closePlan: set({ pl: null, plAll: false }),
       chatDraft: s.chatDraft || '', setChatDraft: (e) => this.setState({ chatDraft: e.target.value }),
       sendChat: () => { const t = (this.state.chatDraft || '').trim(); if (!t || !PL) return; const c = { ...(this.state.chat || {}) }; c[PL.id] = (c[PL.id] || []).concat([{ who: 'me', when: 'agora', text: t }]); this.setState({ chat: c, chatDraft: '' }); },
       showInvite: !!INV && !inFull, closeInvite: set({ invite: null, inviteSel: {} }), inviteList,
       inviteSub: INV ? 'Leiam "' + INV.title + '" no mesmo ritmo, acompanhem o progresso uns dos outros e conversem sobre cada dia.' : '',
       inviteCta: nSel ? 'Começar com ' + nSel + (nSel === 1 ? ' amigo' : ' amigos') : 'Escolha pelo menos um amigo', inviteCtaBg: nSel ? 'var(--accent)' : 'var(--back)',
-      confirmInvite: () => { if (!nSel || !INV) return; const add = Object.keys(inviteSel).filter(k => inviteSel[k]); this.setState({ plFriends: { ...plFriends, [INV.id]: (plFriends[INV.id] || []).concat(add) }, plStarted: { ...plStarted, [INV.id]: 1 }, invite: null, inviteSel: {} }); },
+      confirmInvite: () => { if (!nSel || !INV) return; const add = Object.keys(inviteSel).filter(k => inviteSel[k]); this.setState({ plFriends: { ...plFriends, [INV.id]: (plFriends[INV.id] || []).concat(add) }, plStarted: { ...plStarted, [INV.id]: Date.now() }, invite: null, inviteSel: {} }); },
       showFeed: s.tab === 'comunidade' && !inFull && !OPEN, showPost: s.tab === 'comunidade' && !inFull && !!OPEN,
       feed, feedEmpty: feed.length === 0, suggest, showSuggest: s.comm === 'descobrir', postOne, postComments,
       followingCount: Object.keys(follows).filter(k => follows[k]).length, myPostCount: 12 + (s.myPosts || []).length,
@@ -4626,7 +4819,7 @@ class Component extends DCLogic {
         v4 = v4 || cur.text;
         const refAlt = g ? bgSegLabel(g).replace(' (a partir do v. ', ':').replace(/\)$/, '') : cur.ref;
         return {
-          flowTemFundo: !!(cur.fundos && cur.fundos[s.flow]), flowFundoN: (cur.fundos && cur.fundos[s.flow] || [1])[0], flowVeu: 'rgba(16,10,24,' + (cur.fundos && cur.fundos[s.flow] || [1, 0])[1] + ')',
+          flowTemFundo: !!(cur.fundos && cur.fundos[s.flow]), flowFundoN: ((this._flowExtra = s.flow === 0 && cur.extra) && s.flowX || cur.fundos && cur.fundos[s.flow] || [1])[0], flowVeu: 'rgba(16,10,24,' + (s.flow === 0 && s.flowX || cur.fundos && cur.fundos[s.flow] || [1, 0])[1] + ')',
           flowCor: cur.cor || '#123668', flowJust: s.flow === 0 ? 'flex-start' : 'center',
           flowEnsino: (cur.ensino || [cur.devo]).map(t => ({ t })),
           flowPergunta: cur.pergunta || cur.ask,
@@ -4663,7 +4856,8 @@ class Component extends DCLogic {
       toggleSave: set({ saved: !s.saved }),
       saveBg: s.saved ? '#FFFFFF' : 'transparent', saveColor: s.saved ? 'var(--accent)' : 'var(--surface)',
       goBiblia: go('biblia'), goGraca: go('perfil'), goPlanos: go('planos'),
-      planPct: s.done ? '29%' : '24%', planDay: s.done ? 'Dia 6/21' : 'Dia 5/21',
+      semAndamento: !andamento.length, temAndamento: andamento.length > 0, andamentoTit: andamento.length > 1 ? 'Em andamento (' + andamento.length + ')' : 'Em andamento',
+      andamento: andamento.map(P => { const d = doneCount(P.id), N = P.days.length; return { n: P.n, title: P.title, pct: Math.round(d / N * 100) + '%', dia: 'Dia ' + (d + 1) + ' de ' + N, open: openPlan(P.id) }; }),
       openPicker: set({ picker: !s.picker, vpick: false, sel: {} }), closePicker: set({ picker: false }),
       pickAT: set({ nt: false }), pickNT: set({ nt: true }),
       atBg: s.nt ? 'transparent' : '#FFFFFF', ntBg: s.nt ? '#FFFFFF' : 'transparent',
@@ -4685,6 +4879,9 @@ class Component extends DCLogic {
       updLater: () => { try { window.BGNative && window.BGNative.laterUpdate && window.BGNative.laterUpdate(); } catch (_) {} this.setState({ upd: null }); },
 
       openPulpito: (e) => this.openPulpito(e, ex.name), exportPdf: (e) => this.exportPdf(e, ex.name), esbMsg: s.esbMsg || '',
+      pulDndShow: !!s.pulDnd, pulDndAsk: s.pulDnd === 'ask', pulDndGo: () => this.dndLiga(true), pulDndX: () => this.setState({ pulDnd: '' }),
+      pulDndTxt: s.pulDnd === 'on' ? 'Não Perturbe ligado. Ele desliga quando você sair do modo púlpito.' : s.pulDnd === 'ask' ? 'Para não ser interrompido, permita que o Bíblia Graça ligue o Não Perturbe.' : 'Antes de pregar, abra a Central de Controle do iPhone, toque em Foco e escolha Não Perturbe.',
+      ...admV,
       showPulpito: !!s.pul, closePulpito: () => this.closePulpito(), pulTimerToggle: () => this.pulTimerToggle(),
       pulSizeUp: () => this.setState({ pulSize: Math.min(30, (s.pulSize || 20) + 2) }), pulSizeDown: () => this.setState({ pulSize: Math.max(14, (s.pulSize || 20) - 2) }),
       pulFs: (s.pulSize || 20) + 'px',

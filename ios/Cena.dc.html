@@ -16,7 +16,7 @@ body{margin:0}
   <img src="{{ src }}" alt="{{ alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ pos }}; display: block">
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"n":{"editor":"int","default":1,"min":1,"max":26},"$preview":{"width":400,"height":500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"n":{"editor":"int","default":1,"min":1,"max":36},"$preview":{"width":400,"height":500}}'>
 class Component extends DCLogic {
   renderVals() {
     const FOTOS = [
@@ -45,11 +45,21 @@ class Component extends DCLogic {
       ['img/cena23.jpg', 'Pastores e ovelhas olhando a luz sobre Belém, na noite de Natal', '40% 62%'],
       ['img/cena24.jpg', 'Belém ao longe sob a estrela', '50% 100%'],
       ['img/cena25.jpg', 'Pastores a caminho de Belém', '50% 100%'],
-      ['img/cena26.jpg', 'Maria e José ao lado da manjedoura iluminada', '50% 100%']
+      ['img/cena26.jpg', 'Maria e José ao lado da manjedoura iluminada', '50% 100%'],
+      ['img/cena27.jpg', 'Estábulo na manhã de Natal', '50% 100%'],
+      ['img/cena28.jpg', 'Casas com janelas acesas ao amanhecer', '50% 100%'],
+      ['img/cena29.jpg', 'Pastores voltando cheios de alegria', '50% 100%'],
+      ['img/cena30.jpg', 'Pessoa ao lado de uma pilha de pedras ao amanhecer', '50% 100%'],
+      ['img/cena31.jpg', 'Estrada em direção ao amanhecer', '50% 100%'],
+      ['img/cena32.jpg', 'Família vendo a virada do ano', '50% 100%'],
+      ['img/cena33.jpg', 'Família à mesa diante da janela ao amanhecer', '50% 100%'],
+      ['img/cena34.jpg', 'Casa com a porta aberta ao lado de uma árvore', '50% 100%'],
+      ['img/cena35.jpg', 'Duas pessoas caminhando na serra ao amanhecer', '50% 100%'],
+      ['img/cena36.jpg', 'Pessoa de braços erguidos à beira do lago', '50% 100%']
     ];
     const n = Math.min(FOTOS.length, Math.max(1, Number(this.props.n ?? 1)));
     const f = FOTOS[n - 1];
-    return { src: f[0], alt: f[1], pos: f[2] };
+    return { src: f[0], alt: typeof window !== 'undefined' && window.BG_LANG === 'en' ? '' : f[1], pos: f[2] };
   }
 }
 </script>
