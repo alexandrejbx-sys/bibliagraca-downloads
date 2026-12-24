@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.23";(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
+<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.24";(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
 <style>html{background:#071224;box-sizing:border-box;padding-top:var(--saT,0);padding-bottom:var(--saB,0);height:100%;overscroll-behavior:none}body{margin:0;background:#071224;overflow:hidden;height:100%;zoom:var(--appZ,1);overscroll-behavior:none;-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}</style>
 <script src="./support.js"></script>
 </head>
@@ -35,6 +35,10 @@ input,textarea{font-family:inherit}
 <!-- ======================= MOMENTO COM DEUS (fluxo guiado, tela cheia) ======================= -->
 <sc-if value="{{ showFlow }}" hint-placeholder-val="{{ false }}">
 <div data-flow-card="1" data-share-fit="1" style="position: absolute; inset: 0; z-index: 5; color: #FFFFFF; background: {{ flowCor }}; transition: background 0.4s">
+  <sc-if value="{{ flowTemFundo }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><dc-import name="Cena" n="{{ flowFundoN }}" hint-size="390px,844px"></dc-import></div>
+    <div data-share-scrim="1" style="position: absolute; inset: 0; background: {{ flowVeu }}; pointer-events: none"></div>
+  </sc-if>
   <img data-share-logo="1" src="img/horizontal-fundo-escuro.png" alt="" style="position: absolute; left: 50%; bottom: 14px; width: 104px; height: 17px; margin-left: -52px; opacity: {{ flowLogoOp }}; pointer-events: none">
   <div onClick="{{ flowTap }}" style="position: absolute; inset: 0; padding: 20px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; align-items: center; gap: 12px">
@@ -2819,13 +2823,18 @@ class Component extends DCLogic {
       const x0 = (r.left - R.left) * S, x = al === 'center' ? x0 + r.width * S / 2 : al === 'right' ? x0 + r.width * S : x0;
       const y0 = (r.top - R.top) * S;
       if (op && op.medir) {
-        const nova = (y) => { op.medir.push([]); desl = y - topo; };
+        const nova = (y) => {
+          // rótulo (ex.: "Vozes da graça") nunca fica sozinho no fim da página: vai junto com o texto dele
+          const ult = op.medir[op.medir.length - 1], rot = ult.length > 1 && ult[ult.length - 1].rot ? ult.pop() : null, yo = rot ? rot.y + desl : 0;
+          op.medir.push([]); desl = (rot ? yo - rot.lh / 2 : y) - topo;
+          if (rot) op.medir[op.medir.length - 1].push({ ...rot, y: yo - desl });
+        };
         const alt = lh * lines.length;
         // parágrafo que não cabe vai inteiro para a próxima imagem, se isso não deixar um vazio grande
         if (y0 - desl + alt > fundo && y0 - desl > H * 0.6 && alt < fundo - topo) nova(y0);
         lines.forEach((ln, i) => {
           if (y0 + lh * (i + 1) - desl > fundo) nova(y0 + lh * i);
-          op.medir[op.medir.length - 1].push({ t: ln, x, y: y0 + lh * (i + 0.5) - desl, font: g.font, ls: g.letterSpacing || '0px', cor: cs.color, al: g.globalAlpha, ta: g.textAlign });
+          op.medir[op.medir.length - 1].push({ t: ln, x, y: y0 + lh * (i + 0.5) - desl, font: g.font, ls: g.letterSpacing || '0px', cor: cs.color, al: g.globalAlpha, ta: g.textAlign, lh, rot: cs.textTransform === 'uppercase' });
         });
         desl -= Math.max(0, alt - r.height * S - 2);   // quebrou uma linha a mais que na tela: empurra o resto
       } else lines.forEach((ln, i) => g.fillText(ln, x, y0 + lh * (i + 0.5)));
@@ -3276,7 +3285,7 @@ class Component extends DCLogic {
     const t0 = new Date();
     for (let i = 0; i < 30 && V.length; i++) {
       const d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i);
-      const v = V[(Math.floor(d.getTime() / 864e5)) % V.length];
+      const v = (this._versoEsp && this._versoEsp(d)) || V[(Math.floor(d.getTime() / 864e5)) % V.length];
       versos.push({ d: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), t: v.text, r: v.ref });
     }
     const pi = this._planoInfo || {};
@@ -3700,12 +3709,29 @@ class Component extends DCLogic {
     ];
     DAYS.forEach((d, i) => Object.assign(d, DEVX[i] || {}));
     const APPD = typeof window !== 'undefined' && !!window.BG_APP;
+    // Devocionais de datas especiais (mês-dia): entram no lugar do devocional da semana só naquele dia
+    const ESPECIAIS = {
+      '12-24': { n: 23, fundos: [[24, 0.5], [25, 0.2], [26, 0.42]], dot: '#D9A05B', cor: '#3A2B49', ref: 'Lucas 2:11', alt: 'Lucas 2:10-11', title: 'A noite em que a graça chegou',
+        text: 'Hoje, na cidade de Davi, vos nasceu o Salvador. Ele é Cristo, o Senhor!',
+        devo: 'Era uma noite comum de trabalho quando os pastores ouviram a notícia mais importante da história. A graça não esperou uma noite perfeita. Ela chegou onde eles estavam, e chega hoje onde você está.',
+        ensino: [
+          'Era uma noite como as outras. Os pastores estavam no campo, cuidando do rebanho, como em tantas noites antes daquela. Nada indicava que o céu se abriria. Foi nessa noite comum que Deus deu a notícia mais importante da história.',
+          'Repare em quem ouviu o anúncio dos anjos. A notícia não foi levada ao palácio de Herodes, mas a trabalhadores no turno da noite. Eles não precisaram subir até Deus. A graça desceu até onde eles estavam.',
+          'Antes da novidade, o anjo cuidou do medo: “Não temais”. Depois veio a alegria: “vos nasceu o Salvador”. Ele nasceu para eles, e nasceu para você.',
+          'O sinal também surpreende: um menino envolvido em panos e deitado em uma manjedoura. O Rei prometido chegou sem trono, e na hospedaria não havia lugar para a sua família. Deus veio tão perto que coube nos braços de Maria.',
+          'Talvez a sua véspera de Natal seja de mesa cheia. Talvez seja de saudade, de cansaço ou de silêncio. Cristo não esperou uma noite perfeita para nascer, e não espera uma vida arrumada para se aproximar. Como os pastores, você pode ir até Ele do jeito que está.'
+        ],
+        pergunta: 'Como você quer receber Jesus nesta noite?', ops: ['Quero entregar a Ele o medo que tem me acompanhado.', 'Quero agradecer porque Ele veio até onde eu estou.', 'Quero contar essa boa notícia a alguém que está sozinho hoje.'],
+        ask: 'Como você quer receber Jesus nesta noite?',
+        prayer: 'Senhor Jesus, obrigado porque vieste até nós. Não esperaste uma noite perfeita nem corações prontos. Entra hoje na minha casa, na alegria e também na saudade. Acalma os meus medos, como acalmaste os pastores, e abre os meus olhos para a tua luz. Que esta noite não seja só de presentes, mas da tua presença. Em teu nome, amém.' }
+    };
+    const especialDe = (dt) => ESPECIAIS[String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0')];
     let DAYSX = DAYS, dSel = s.day;
     if (APPD) {
       const now = new Date(s.tick || Date.now()), dn = (d) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
       const ti = (now.getDay() + 6) % 7, wd = new Date(now); if (now.getHours() < 6) wd.setDate(wd.getDate() - 1);
       const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], DOW = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
-      DAYSX = DOW.map((dow, i) => { const dt = new Date(now); dt.setDate(now.getDate() + i - ti); const k = i === ti ? dn(wd) : dn(dt); return { ...DAYS[((k % 7) + 7) % 7], dow, d: dt.getDate(), mes: MES[dt.getMonth()] }; });
+      DAYSX = DOW.map((dow, i) => { const dt = new Date(now); dt.setDate(now.getDate() + i - ti); const k = i === ti ? dn(wd) : dn(dt); return { ...(especialDe(i === ti ? wd : dt) || DAYS[((k % 7) + 7) % 7]), dow, d: dt.getDate(), mes: MES[dt.getMonth()] }; });
       dSel = s.dayAt === now.toDateString() && s.day != null ? s.day : ti;
     }
     const cur = { ...DAYSX[dSel], dateLabel: DAYSX[dSel].dow + ', ' + DAYSX[dSel].d + ' ' + (DAYSX[dSel].mes || 'dez') };
@@ -4415,7 +4441,7 @@ class Component extends DCLogic {
 
     // ===== v1.0.7: lembretes =====
     if (typeof window !== 'undefined') {
-      this._versos = DAYS.map(x => ({ text: x.text, ref: x.ref }));
+      this._versos = DAYS.map(x => ({ text: x.text, ref: x.ref })); this._versoEsp = (d) => especialDe(d);
       const pid = Object.keys(plStarted).find(id => { const P = PLANS.find(x => x.id === id); return P && doneCount(id) < P.days.length; });
       const PP = pid && PLANS.find(x => x.id === pid);
       if (PP) { const dn = Math.max(0, PP.days.findIndex((_, i) => !(plDone[PP.id] || {})[i])); this._planoInfo = { pl: PP.id, d: dn, tit: 'Hora do seu plano · Dia ' + (dn + 1), txt: PP.title + ': ' + PP.days[dn] }; }
@@ -4600,6 +4626,7 @@ class Component extends DCLogic {
         v4 = v4 || cur.text;
         const refAlt = g ? bgSegLabel(g).replace(' (a partir do v. ', ':').replace(/\)$/, '') : cur.ref;
         return {
+          flowTemFundo: !!(cur.fundos && cur.fundos[s.flow]), flowFundoN: (cur.fundos && cur.fundos[s.flow] || [1])[0], flowVeu: 'rgba(16,10,24,' + (cur.fundos && cur.fundos[s.flow] || [1, 0])[1] + ')',
           flowCor: cur.cor || '#123668', flowJust: s.flow === 0 ? 'flex-start' : 'center',
           flowEnsino: (cur.ensino || [cur.devo]).map(t => ({ t })),
           flowPergunta: cur.pergunta || cur.ask,
