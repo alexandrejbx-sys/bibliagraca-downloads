@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.BG_LANG="en";window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.25";try{if(!window.BG_LANG&&localStorage.getItem("bg.lang")==="en")location.replace("en.html"+location.search+location.hash)}catch(e){}(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
+<script>window.BG_LANG="en";window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.26";try{if(!window.BG_LANG&&localStorage.getItem("bg.lang")==="en")location.replace("en.html"+location.search+location.hash)}catch(e){}(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
 <style>html{background:#071224;box-sizing:border-box;padding-top:var(--saT,0);padding-bottom:var(--saB,0);height:100%;overscroll-behavior:none}body{margin:0;background:#071224;overflow:hidden;height:100%;zoom:var(--appZ,1);overscroll-behavior:none;-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}</style>
 <script src="./support.js"></script>
 </head>
@@ -27,7 +27,7 @@ button{font-family:inherit;cursor:pointer}
 input,textarea{font-family:inherit}
 .scroll{scrollbar-width:none}
 .bgKnob{transition:transform .35s cubic-bezier(.45,1.4,.5,1)}
-@keyframes ringIn{from{stroke-dashoffset:377}}@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-300px);opacity:0}}@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}.celRing{animation:ringIn 1.1s cubic-bezier(.2,.8,.2,1) .15s both}.celPop{animation:popIn .6s cubic-bezier(.2,.9,.3,1.3) .9s both}.celUp{animation:fadeUp .5s ease both}.spark{position:absolute;border-radius:999px;background:#F3D9A4;box-shadow:0 0 10px #F3D9A4;animation:rise 3.4s ease-out infinite}@media (prefers-reduced-motion: reduce){.bgKnob{transition:none}.celRing,.celPop,.celUp{animation:none}.spark{display:none}}.scroll::-webkit-scrollbar{display:none}
+@keyframes ringIn{from{stroke-dashoffset:377}}@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-300px);opacity:0}}@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}.celRing{animation:ringIn 1.1s cubic-bezier(.2,.8,.2,1) .15s both}.celPop{animation:popIn .6s cubic-bezier(.2,.9,.3,1.3) .9s both}.celUp{animation:fadeUp .5s ease both}.spark{position:absolute;border-radius:999px;background:#F3D9A4;box-shadow:0 0 10px #F3D9A4;animation:rise 3.4s ease-out infinite}@keyframes bgPul{50%{opacity:.45}}.bgPul{animation:bgPul 1.2s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.bgPul{animation:none}.bgKnob{transition:none}.celRing,.celPop,.celUp{animation:none}.spark{display:none}}.scroll::-webkit-scrollbar{display:none}
 </style>
 </helmet>
 <div style="width: 390px; height: var(--appH, 844px); position: relative; box-sizing: border-box; {{ themeVars }} background: linear-gradient(180deg, var(--glow) 0px, var(--bg) 320px); color: var(--text); font-family: Manrope, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
@@ -39,7 +39,7 @@ input,textarea{font-family:inherit}
     <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none"><dc-import name="Cena" n="{{ flowFundoN }}" hint-size="390px,844px"></dc-import></div>
     <div data-share-scrim="1" style="position: absolute; inset: 0; background: {{ flowVeu }}; pointer-events: none"></div>
   </sc-if>
-  <img data-share-logo="1" src="img/horizontal-fundo-escuro.png" alt="" style="position: absolute; left: 50%; bottom: 14px; width: 104px; height: 17px; margin-left: -52px; opacity: {{ flowLogoOp }}; pointer-events: none">
+  <img data-share-logo="1" src="img/en-horizontal-fundo-escuro.png" alt="" style="position: absolute; left: 50%; bottom: 14px; width: 104px; height: 17px; margin-left: -52px; opacity: {{ flowLogoOp }}; pointer-events: none">
   <div onClick="{{ flowTap }}" style="position: absolute; inset: 0; padding: 20px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; align-items: center; gap: 12px">
       <button onClick="{{ closeFlow }}" aria-label="Close" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none">
@@ -100,7 +100,7 @@ input,textarea{font-family:inherit}
             <div style="font-family: Lora, serif; font-size: {{ flowV4size }}; font-weight: 600; line-height: 1.45; color: #FFFFFF">{{ flowV4text }}</div>
             <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: #FFFFFF">{{ flowV4ref }}</div>
           </div>
-          <img data-share-logo="1" src="img/horizontal-fundo-escuro.png" alt="" style="position: absolute; left: 50%; bottom: 16px; width: 92px; height: 15px; margin-left: -46px; opacity: 0.9">
+          <img data-share-logo="1" src="img/en-horizontal-fundo-escuro.png" alt="" style="position: absolute; left: 50%; bottom: 16px; width: 92px; height: 15px; margin-left: -46px; opacity: 0.9">
         </div>
         <button data-noshare="1" onClick="{{ flowShAsk }}" style="align-self: center; height: 44px; padding: 0 18px; border: 1.5px solid #FFFFFF; border-radius: 999px; background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg>{{ flowV4Lbl }}
@@ -145,7 +145,7 @@ input,textarea{font-family:inherit}
   </sc-if>
   <sc-if value="{{ authStart }}" hint-placeholder-val="{{ true }}">
     <div style="position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 24px 22px; gap: 12px">
-      <img src="{{ logoH }}" alt="Bíblia Graça" style="align-self: center; width: 190px; height: 30px; margin-bottom: 26px">
+      <img src="{{ logoH }}" alt="Grace Bible" style="align-self: center; width: 190px; height: 30px; margin-bottom: 26px">
       <sc-for list="{{ authMethods }}" as="am" hint-placeholder-count="3">
         <div style="position: relative">
           <button onClick="{{ am.go }}" style="width: 100%; height: 54px; border: {{ am.border }}; border-radius: 999px; background: {{ am.bg }}; color: {{ am.fg }}; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: {{ am.shadow }}">
@@ -200,12 +200,30 @@ input,textarea{font-family:inherit}
       <sc-if value="{{ hasAuthErr }}" hint-placeholder-val="{{ false }}">
         <div role="alert" style="font-size: 13px; line-height: 1.4; color: #E0705E; font-weight: 600">{{ authErr }}</div>
       </sc-if>
+      <sc-if value="{{ podeEsqueci }}" hint-placeholder-val="{{ false }}"><button onClick="{{ esqueciGo }}" style="align-self: flex-end; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--accent); font-size: 14px; font-weight: 700">Forgot password</button></sc-if>
       <button onClick="{{ authGo }}" style="flex: none; height: 54px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); font-size: 16px; font-weight: 700; opacity: {{ authBusyOp }}">{{ authGoLbl }}</button>
       <sc-if value="{{ hasGoogle }}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px"><span style="flex: 1; height: 1px; background: var(--line)"></span>or<span style="flex: 1; height: 1px; background: var(--line)"></span></div>
         <button onClick="{{ googleGo }}" style="height: 54px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"/><path fill="#34A853" d="M12 23.5c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0 0 12 23.5z"/><path fill="#FBBC05" d="M5.6 14.2a6.9 6.9 0 0 1 0-4.4v-3H1.8a11.5 11.5 0 0 0 0 10.4z"/><path fill="#EA4335" d="M12 5.1c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 0 0 1.8 6.8l3.8 3C6.5 7.1 9 5.1 12 5.1z"/></svg>{{ googleLbl }}</button>
       </sc-if>
       <div style="font-size: 11px; line-height: 1.5; color: var(--muted); text-align: center">Your password is stored encrypted. You can delete your account at any time in Profile.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ authCod }}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="position: relative; flex: 1; display: flex; flex-direction: column; padding: 14px 24px 22px; gap: 12px; overflow-y: auto">
+      <button onClick="{{ codVolta }}" aria-label="Back" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(7,18,36,0.45); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div style="flex: 1; min-height: 90px"></div>
+      <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em">{{ codTit }}</div>
+      <div style="font-size: 15px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere">{{ codTxt }}</div>
+      <sc-if value="{{ codPedeEmail }}" hint-placeholder-val="{{ false }}"><input type="email" aria-label="Email" autocomplete="email" inputmode="email" value="{{ authEmail }}" onInput="{{ setAuthEmail }}" placeholder="you@email.com" style="height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 16px; color: var(--text); background: var(--surface)"></sc-if>
+      <sc-if value="{{ codPedeCod }}" hint-placeholder-val="{{ true }}"><input type="text" aria-label="6-digit code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="{{ codV }}" onInput="{{ setCodV }}" placeholder="000000" style="height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 26px; font-weight: 800; letter-spacing: 0.3em; text-align: center; color: var(--text); background: var(--surface)"></sc-if>
+      <sc-if value="{{ codPedeSenha }}" hint-placeholder-val="{{ false }}"><input type="password" aria-label="New password" autocomplete="new-password" value="{{ authPass }}" onInput="{{ setAuthPass }}" placeholder="New password (min. 6 characters)" style="height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 16px; color: var(--text); background: var(--surface)"></sc-if>
+      <sc-if value="{{ hasAuthErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 14px; line-height: 1.4; color: #E0705E; font-weight: 600">{{ authErr }}</div></sc-if>
+      <sc-if value="{{ hasCodMsg }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 14px; line-height: 1.4; color: var(--accent); font-weight: 600">{{ codMsg }}</div></sc-if>
+      <button onClick="{{ codGo }}" style="flex: none; height: 54px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); font-size: 16px; font-weight: 700; opacity: {{ authBusyOp }}">{{ codLbl }}</button>
+      <sc-if value="{{ codPedeCod }}" hint-placeholder-val="{{ true }}"><button onClick="{{ codDeNovo }}" style="flex: none; height: 46px; border: 0; background: transparent; color: var(--text); font-size: 14px; font-weight: 600">Did not arrive? Send again</button></sc-if>
+      <sc-if value="{{ codDepois }}" hint-placeholder-val="{{ false }}"><button onClick="{{ codVolta }}" style="flex: none; height: 46px; border: 0; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600">Confirm later</button></sc-if>
     </div>
   </sc-if>
 
@@ -417,7 +435,7 @@ input,textarea{font-family:inherit}
         <dc-import name="Cena" n="22" hint-size="250px,444px"></dc-import>
         <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,18,36,0.3), rgba(7,18,36,0.85))"></div>
         <div style="position: absolute; inset: 0; padding: 24px 20px; display: flex; flex-direction: column; gap: 12px">
-          <img src="img/simbolo-reduzido-branco.png" alt="Bíblia Graça" style="width: 40px; height: 27px">
+          <img src="img/simbolo-reduzido-branco.png" alt="Grace Bible" style="width: 40px; height: 27px">
           <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: #F3D9A4">My year in Grace</div>
           <div style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 0.95">2026</div>
           <div style="flex: 1"></div>
@@ -719,6 +737,35 @@ input,textarea{font-family:inherit}
 </div>
 </sc-if>
 
+<!-- ======================= COMUNIDADE: ver em tela cheia ======================= -->
+<sc-if value="{{ showSt }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Posts by {{ stV.nome }}" style="position: absolute; inset: 0; z-index: 14; background: #050D1A; color: #FFFFFF; overflow: hidden; user-select: none">
+  <sc-if value="{{ stV.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ stV.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) brightness(0.45); transform: scale(1.15)"><img src="{{ stV.img }}" alt="Photo by {{ stV.nome }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain"></sc-if>
+  <sc-if value="{{ stV.semImg }}" hint-placeholder-val="{{ true }}"><dc-import name="Cena" n="{{ stV.cena }}" hint-size="390px,844px"></dc-import></sc-if>
+  <div style="position: absolute; inset: 0; background: {{ stV.veu }}"></div>
+  <sc-if value="{{ stV.semImg }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; left: 28px; right: 28px; top: 110px; bottom: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center">
+      <div style="font-family: Lora, serif; font-size: {{ stV.fs }}; font-weight: 600; line-height: 1.45; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: {{ stV.linhas }}; -webkit-box-orient: vertical; overflow: hidden">{{ stV.frase }}</div>
+      <sc-if value="{{ stV.hasRef }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; color: #F3D9A4">{{ stV.ref }}</div></sc-if>
+    </div>
+  </sc-if>
+  <div onPointerDown="{{ stDown }}" onPointerUp="{{ stUp }}" onPointerCancel="{{ stSolta }}" style="position: absolute; inset: 0; touch-action: none"></div>
+  <div style="position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 4px; pointer-events: none">
+    <sc-for list="{{ stBars }}" as="sb" hint-placeholder-count="2"><span style="flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.35); overflow: hidden"><span data-st-bar="{{ sb.on }}" style="display: block; height: 100%; width: {{ sb.w }}; background: #FFFFFF"></span></span></sc-for>
+  </div>
+  <div style="position: absolute; left: 12px; right: 6px; top: 20px; display: flex; align-items: center; gap: 8px">
+    <button onClick="{{ stPerfil }}" style="flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; color: #FFFFFF; padding: 0; display: flex; align-items: center; gap: 10px; text-align: left"><span style="position: relative; flex: none; width: 36px; height: 36px; border-radius: 999px; overflow: hidden; background: {{ stV.cor }}; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center"><sc-if value="{{ stV.avNo }}" hint-placeholder-val="{{ true }}"><span>{{ stV.ini }}</span></sc-if><sc-if value="{{ stV.avHas }}" hint-placeholder-val="{{ false }}"><img src="{{ stV.avImg }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if></span><span style="min-width: 0; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 5px"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ stV.nome }}</span><span style="flex: none; font-weight: 500; opacity: 0.8">{{ stV.when }}</span></span></button>
+    <button onClick="{{ stFechar }}" aria-label="Close" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <sc-if value="{{ stV.temLegFoto }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 20px; right: 20px; bottom: 84px; font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; pointer-events: none">{{ stV.leg }}</div></sc-if>
+  <div style="position: absolute; left: 14px; right: 8px; bottom: 18px; display: flex; align-items: center; gap: 2px">
+    <button onClick="{{ stComenta }}" style="flex: 1; height: 48px; padding: 0 18px; border: 1.5px solid rgba(255,255,255,0.55); border-radius: 999px; background: rgba(7,18,36,0.25); color: #FFFFFF; font-size: 14px; text-align: left">{{ stComLbl }}</button>
+    <button onClick="{{ stV.like }}" aria-pressed="{{ stV.likedAria }}" aria-label="Like, {{ stV.curtidas }} likes" style="width: 44px; height: 44px; border: 0; background: transparent; color: {{ stV.likeCorEsc }}; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="27" height="27" viewBox="0 0 24 24" fill="{{ stV.likeFill }}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+    <button onClick="{{ stEnviar }}" aria-label="Share" style="width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></button>
+  </div>
+</div>
+</sc-if>
+
 <!-- ======================= ATUALIZAÇÃO DO APP ======================= -->
 <sc-if value="{{ showUpd }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30; background: rgba(4,10,22,0.62); display: flex; align-items: flex-end; justify-content: center; padding: 16px; box-sizing: border-box">
@@ -773,7 +820,7 @@ input,textarea{font-family:inherit}
     </div>
     <sc-for list="{{ pul.sections }}" as="sec" hint-placeholder-count="4">
       <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 14px; border-left: 3px solid {{ sec.bar }}">
-        <div style="font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: #9FB3D1">{{ sec.label }}</div>
+        <sc-if value="{{ sec.label }}" hint-placeholder-val="{{ true }}"><div style="font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: #9FB3D1">{{ sec.label }}</div></sc-if>
         <sc-if value="{{ sec.head }}" hint-placeholder-val="{{ false }}">
           <div style="font-weight: 800; font-size: 1.15em; line-height: 1.3">{{ sec.head }}</div>
         </sc-if>
@@ -808,6 +855,7 @@ input,textarea{font-family:inherit}
         <span style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">{{ au.nome }}</span>
         <span style="font-size: 12px; color: var(--muted)">{{ au.criadoTxt }}</span>
         <span style="font-size: 12px; color: var(--muted)">{{ au.lendo }}</span>
+        <sc-if value="{{ au.temVer }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--muted)">{{ au.verTxt }}</span></sc-if>
         <span style="font-size: 12px; font-weight: 700; color: {{ au.vistoCor }}">{{ au.vistoTxt }}</span>
       </span>
       <sc-if value="{{ au.pode }}" hint-placeholder-val="{{ false }}"><button onClick="{{ au.bloq }}" style="flex: none; height: 44px; padding: 0 12px; border: 1.5px solid {{ au.bCor }}; border-radius: 999px; background: transparent; color: {{ au.bCor }}; font-size: 12px; font-weight: 800">{{ au.bLbl }}</button></sc-if>
@@ -848,7 +896,7 @@ input,textarea{font-family:inherit}
       </sc-if>
       <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em">{{ shareRef }}</div>
     </div>
-    <img data-share-logo="1" src="img/horizontal-fundo-escuro.png" alt="Bíblia Graça" style="position: absolute; left: 50%; bottom: 18px; width: 112px; height: 18px; margin-left: -56px; opacity: 0.95">
+    <img data-share-logo="1" src="img/en-horizontal-fundo-escuro.png" alt="Grace Bible" style="position: absolute; left: 50%; bottom: 18px; width: 112px; height: 18px; margin-left: -56px; opacity: 0.95">
   </div>
 
   <div style="display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 500">
@@ -996,6 +1044,7 @@ input,textarea{font-family:inherit}
       </sc-for>
     </div>
   </sc-if>
+  <sc-if value="{{ emailPend }}" hint-placeholder-val="{{ false }}"><button onClick="{{ confirmaGo }}" style="min-height: 60px; padding: 12px 16px; border: 1.5px solid var(--accent); border-radius: 18px; background: var(--surface); color: var(--text); text-align: left; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Confirm your email</span><span style="font-size: 13px; line-height: 1.4; color: var(--muted)">This lets you recover your password and post in the Community.</span></button></sc-if>
   <div style="font-size: 17px; font-weight: 700; margin-top: 4px">Settings</div>
   <div style="border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); overflow: hidden">
     <sc-for list="{{ meSettings }}" as="ss" hint-placeholder-count="6">
@@ -1073,7 +1122,7 @@ input,textarea{font-family:inherit}
 <sc-if value="{{ showInicio }}" hint-placeholder-val="{{ true }}">
 <div style="padding: 14px 20px 120px; display: flex; flex-direction: column; gap: 22px">
   <div style="display: flex; align-items: center; justify-content: space-between">
-    <img src="{{ logoH }}" alt="Bíblia Graça" style="width: 150px; height: 24px; display: block">
+    <img src="{{ logoH }}" alt="Grace Bible" style="width: 150px; height: 24px; display: block">
     <div style="display: flex; gap: 8px">
       <button onClick="{{ goNotif }}" aria-label="Notifications" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge), 0 10px 24px -12px var(--softShadow); color: var(--text); display: flex; align-items: center; justify-content: center">
         <sc-if value="{{ hasNaoLidas }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 10px; background: #E0526B; box-shadow: 0 0 0 2px var(--surface)"></span></sc-if>
@@ -1673,18 +1722,30 @@ input,textarea{font-family:inherit}
       <span style="position: absolute; left: 16px; right: 16px; bottom: 16px"><span style="display: block; font-size: 16px; font-weight: 700">New devotional</span><span style="display: block; font-size: 12px; color: #F1EEE8; margin-top: 2px">Text + image</span></span>
     </button>
   </div>
-  <div style="font-size: 17px; font-weight: 700">My outlines</div>
+  <label style="position: relative; min-height: 76px; padding: 12px 16px; box-sizing: border-box; border: 1.5px dashed var(--accent); border-radius: 22px; background: var(--surface); display: flex; align-items: center; gap: 14px; cursor: pointer">
+    <span style="flex: none; width: 48px; height: 48px; border-radius: 16px; background: var(--icon); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">{{ impLbl }}</span><span style="font-size: 13px; line-height: 1.4; color: var(--muted)">The text is saved and opens in pulpit mode</span></span>
+    <input type="file" accept="{{ impAccept }}" aria-label="Upload a Word or PDF file" onClick="{{ impAntes }}" onChange="{{ impArquivo }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer">
+  </label>
+  <sc-if value="{{ hasImpMsg }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 14px; border-radius: 16px; background: var(--icon); font-size: 14px; line-height: 1.5">{{ impMsg }}</div></sc-if>
+  <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 700">My outlines</span><span style="font-size: 13px; color: var(--muted)">{{ esbQtd }}</span></div>
+  <sc-if value="{{ esbTemBusca }}" hint-placeholder-val="{{ false }}"><input type="search" aria-label="Search my outlines" value="{{ esbQ }}" onInput="{{ setEsbQ }}" placeholder="Search by title or text" style="height: 46px; border: 1px solid var(--line); border-radius: 999px; padding: 0 18px; font-size: 15px; color: var(--text); background: var(--surface)"></sc-if>
+  <sc-if value="{{ esbVazio }}" hint-placeholder-val="{{ false }}"><div style="padding: 18px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); font-size: 14px; line-height: 1.55; color: var(--muted)">{{ esbVazioTxt }}</div></sc-if>
   <div style="display: flex; flex-direction: column; gap: 10px">
     <sc-for list="{{ myOutlines }}" as="o" hint-placeholder-count="3">
-      <button onClick="{{ newEsboco }}" style="display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); text-align: left">
-        <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--icon); color: var(--accent); font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{ o.pts }}</div>
-        <div style="flex: 1; min-width: 0">
-          <div style="font-size: 15px; font-weight: 600">{{ o.title }}</div>
-          <div style="font-size: 13px; color: var(--muted); margin-top: 2px">{{ o.sub }}</div>
-        </div>
-      </button>
+      <div style="display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge)">
+        <button onClick="{{ o.open }}" style="flex: 1; min-width: 0; min-height: 60px; border: 0; background: transparent; color: var(--text); text-align: left; display: flex; align-items: center; gap: 12px; padding: 4px 6px">
+          <span style="flex: none; width: 46px; height: 46px; border-radius: 14px; background: {{ o.corBg }}; color: {{ o.corFg }}; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ o.pts }}</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 15px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ o.title }}</span>
+            <span style="font-size: 13px; color: var(--muted)">{{ o.sub }}</span>
+          </span>
+        </button>
+        <button onClick="{{ o.pulp }}" aria-label="Open {{ o.title }} in pulpit mode" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v9H5zM12 14v6M8 20h8M9 9h6"/></svg></button>
+      </div>
     </sc-for>
   </div>
+  <sc-if value="{{ temDevos }}" hint-placeholder-val="{{ true }}">
   <div style="font-size: 17px; font-weight: 700">My devotionals</div>
   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
     <sc-for list="{{ myDevos }}" as="md" hint-placeholder-count="2">
@@ -1697,12 +1758,13 @@ input,textarea{font-family:inherit}
       </div>
     </sc-for>
   </div>
+  </sc-if>
 </div>
 </sc-if>
 
 <!-- ======================= CRIAR: esboço ======================= -->
 <sc-if value="{{ showEsboco }}" hint-placeholder-val="{{ false }}">
-<div data-esboco-root="1" style="display: flex; flex-direction: column">
+<div data-esboco-root="1" onInput="{{ esbEdita }}" style="display: flex; flex-direction: column">
   <div style="position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; align-items: center; justify-content: space-between">
     <button onClick="{{ backCriar }}" style="height: 44px; border: 0; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 4px; padding: 0">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> Create
@@ -1767,11 +1829,31 @@ input,textarea{font-family:inherit}
       <button onClick="{{ publishEsboco }}" style="height: 50px; border: 1.5px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font-size: 14px; font-weight: 700">Share in the Community</button>
     </div>
     </sc-if>
-    <div style="display: none">
-    </div>
+    <sc-if value="{{ esbTemId }}" hint-placeholder-val="{{ false }}"><button onClick="{{ esbDel }}" style="height: 48px; border: 0; background: transparent; color: #C2513F; font-size: 14px; font-weight: 700">Delete outline</button></sc-if>
     <sc-if value="{{ esbMsg }}" hint-placeholder-val="{{ false }}">
       <div role="status" style="text-align: center; font-size: 13px; color: var(--muted); font-weight: 600">{{ esbMsg }}</div>
     </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ======================= CRIAR: arquivo Word ou PDF ======================= -->
+<sc-if value="{{ showDoc }}" hint-placeholder-val="{{ false }}">
+<div data-doc-root="1" onInput="{{ docEdita }}" style="display: flex; flex-direction: column">
+  <div style="position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; align-items: center; justify-content: space-between">
+    <button onClick="{{ backCriar }}" style="height: 44px; border: 0; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 4px; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> Create</button>
+    <button onClick="{{ docPulp }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v9H5zM12 14v6M8 20h8M9 9h6"/></svg>Pulpit mode</button>
+  </div>
+  <div style="padding: 18px 20px 120px; display: flex; flex-direction: column; gap: 14px">
+    <div style="font-size: 13px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere">{{ docInfo }}</div>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted)">Title
+      <input data-f="title" type="text" style="height: 50px; border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; font-family: Lora, serif; font-size: 18px; color: var(--text); background: var(--surface)">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted)">Text
+      <textarea data-f="txt" rows="18" style="border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 16px; line-height: 1.6; color: var(--text); background: var(--surface); resize: vertical"></textarea>
+    </label>
+    <div role="status" style="text-align: center; font-size: 13px; color: var(--muted)">{{ docSalvo }}</div>
+    <button onClick="{{ esbDel }}" style="height: 48px; border: 0; background: transparent; color: #C2513F; font-size: 14px; font-weight: 700">Delete outline</button>
   </div>
 </div>
 </sc-if>
@@ -1844,40 +1926,45 @@ input,textarea{font-family:inherit}
 
 <!-- ======================= COMUNIDADE (real) ======================= -->
 <sc-if value="{{ showCm }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 16px 20px 130px; display: flex; flex-direction: column; gap: 14px">
-  <div style="display: flex; align-items: center; justify-content: space-between">
-    <div style="display: flex; flex-direction: column">
-      <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Community</div>
-      <div style="font-size: 13px; color: var(--muted)">{{ cmSoc }}</div>
-    </div>
-    <div style="display: flex; gap: 5px; flex: none">
-      <button onClick="{{ cmOpenBusca }}" aria-label="Search people" style="width: 42px; height: 42px; border: 0; border-radius: 999px; background: var(--icon); color: var(--text); display: flex; align-items: center; justify-content: center">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<div style="padding: 8px 0 120px; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px">
+    <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em">Community</div>
+    <div style="display: flex; flex: none">
+      <button onClick="{{ cmOpenBusca }}" aria-label="Search people" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <button onClick="{{ cmOpenNotif }}" aria-label="Notifications" style="position: relative; width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16zM10 21h4"/></svg>
+        <sc-if value="{{ hasNaoLidas }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #E0526B; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ cmNaoLidasTxt }}</span></sc-if>
       </button>
-      <button onClick="{{ cmOpenNotif }}" aria-label="Notifications" style="position: relative; width: 42px; height: 42px; border: 0; border-radius: 999px; background: var(--icon); color: var(--text); display: flex; align-items: center; justify-content: center">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16zM10 21h4"/></svg>
-        <sc-if value="{{ hasNaoLidas }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #E0526B; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ cmNaoLidasTxt }}</span></sc-if>
-      </button>
-      <button onClick="{{ cmNewFoto }}" aria-label="Share photo" style="width: 42px; height: 42px; border: 0; border-radius: 999px; background: var(--icon); color: var(--accent); display: flex; align-items: center; justify-content: center">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
-      </button>
-      <button onClick="{{ cmNew }}" aria-label="New post" style="width: 42px; height: 42px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px -10px var(--accent)">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      </button>
+      <button onClick="{{ cmNew }}" aria-label="New post" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; padding: 0"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
     </div>
   </div>
-  <div role="tablist" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--icon); border-radius: 999px; padding: 4px">
+  <div class="scroll" data-no-swipe="1" style="display: flex; gap: 12px; overflow-x: auto; padding: 10px 16px 12px">
+    <button onClick="{{ cmNew }}" style="flex: none; width: 72px; border: 0; background: transparent; color: var(--text); padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <span style="position: relative; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center"><span style="position: relative; flex: none; width: 66px; height: 66px; border-radius: 999px; overflow: hidden; background: {{ stEu.cor }}; color: #FFFFFF; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center"><sc-if value="{{ stEu.avNo }}" hint-placeholder-val="{{ true }}"><span>{{ stEu.ini }}</span></sc-if><sc-if value="{{ stEu.avHas }}" hint-placeholder-val="{{ false }}"><img src="{{ stEu.avImg }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if></span><span style="position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; box-sizing: border-box; border: 2.5px solid var(--bg); border-radius: 999px; background: var(--accent); color: var(--on); display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></span>
+      <span style="font-size: 12px; max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Post</span>
+    </button>
+    <button onClick="{{ openFlow }}" style="flex: none; width: 72px; border: 0; background: transparent; color: var(--text); padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <span style="width: 72px; height: 72px; box-sizing: border-box; padding: 3px; border-radius: 999px; background: linear-gradient(135deg, #F3D9A4, #C9973F)"><span style="position: relative; display: block; width: 100%; height: 100%; box-sizing: border-box; border: 3px solid var(--bg); border-radius: 999px; overflow: hidden"><dc-import name="Cena" n="{{ stHojeN }}" hint-size="60px,60px"></dc-import></span></span>
+      <span style="font-size: 12px; white-space: nowrap">Today</span>
+    </button>
+    <sc-for list="{{ cmSts }}" as="st" hint-placeholder-count="4">
+      <button onClick="{{ st.open }}" aria-label="See posts by {{ st.nome }}" style="flex: none; width: 72px; border: 0; background: transparent; color: var(--text); padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px">
+        <span style="width: 72px; height: 72px; box-sizing: border-box; padding: 3px; border-radius: 999px; background: {{ st.anel }}"><span style="display: block; border: 3px solid var(--bg); border-radius: 999px"><span style="position: relative; flex: none; width: 60px; height: 60px; border-radius: 999px; overflow: hidden; background: {{ st.cor }}; color: #FFFFFF; font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center"><sc-if value="{{ st.avNo }}" hint-placeholder-val="{{ true }}"><span>{{ st.ini }}</span></sc-if><sc-if value="{{ st.avHas }}" hint-placeholder-val="{{ false }}"><img src="{{ st.avImg }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if></span></span></span>
+        <span style="font-size: 12px; max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{ st.nomeCor }}">{{ st.curto }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div role="tablist" style="position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--bg); border-bottom: 1px solid var(--line)">
     <sc-for list="{{ cmSegs }}" as="sg" hint-placeholder-count="3">
-      <button role="tab" aria-selected="{{ sg.on }}" onClick="{{ sg.pick }}" style="height: 40px; border: 0; border-radius: 999px; background: {{ sg.bg }}; color: {{ sg.fg }}; font-size: 14px; font-weight: 700">{{ sg.label }}</button>
+      <button role="tab" aria-selected="{{ sg.on }}" onClick="{{ sg.pick }}" style="height: 46px; border: 0; border-bottom: 2px solid {{ sg.linha }}; background: transparent; color: {{ sg.fg }}; font-size: 14px; font-weight: 700">{{ sg.label }}</button>
     </sc-for>
   </div>
   <sc-if value="{{ hasCmErr }}" hint-placeholder-val="{{ false }}">
-    <button onClick="{{ cmReload }}" style="padding: 12px 14px; border: 0; border-radius: 16px; background: var(--icon); color: var(--text); font-size: 13px; text-align: left">{{ cmErr }} · <b style="color: var(--accent)">Try again</b></button>
+    <button onClick="{{ cmReload }}" style="margin: 14px 16px; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--icon); color: var(--text); font-size: 13px; text-align: left">{{ cmErr }} · <b style="color: var(--accent)">Try again</b></button>
   </sc-if>
   <sc-if value="{{ cmIsFotos }}" hint-placeholder-val="{{ false }}">
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 0 -8px">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-top: 2px">
       <sc-for list="{{ cmPosts }}" as="fp" hint-placeholder-count="6">
-        <button onClick="{{ fp.open }}" aria-label="Photo of {{ fp.nome }}" style="position: relative; height: 0; border: 0; padding: 0 0 100%; border-radius: 8px; overflow: hidden; background: var(--icon)">
+        <button onClick="{{ fp.open }}" aria-label="Photo of {{ fp.nome }}" style="position: relative; height: 0; border: 0; padding: 0 0 125%; overflow: hidden; background: var(--icon)">
           <img src="{{ fp.img }}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
         </button>
       </sc-for>
@@ -1885,48 +1972,55 @@ input,textarea{font-family:inherit}
   </sc-if>
   <sc-if value="{{ cmNotFotos }}" hint-placeholder-val="{{ true }}">
     <sc-for list="{{ cmPosts }}" as="po" hint-placeholder-count="2">
-      <article style="padding: 16px; border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge), 0 14px 28px -24px var(--softShadow); display: flex; flex-direction: column; gap: 10px">
-        <div style="display: flex; align-items: center; gap: 10px">
-          <button onClick="{{ po.openAutor }}" style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); padding: 0; display: flex; align-items: center; gap: 10px; text-align: left">
-          <span style="position: relative; flex: none; width: 40px; height: 40px; border-radius: 999px; overflow: hidden; background: {{ po.cor }}; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center"><sc-if value="{{ po.avNo }}" hint-placeholder-val="{{ true }}"><span>{{ po.ini }}</span></sc-if><sc-if value="{{ po.avHas }}" hint-placeholder-val="{{ false }}"><img src="{{ po.avImg }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if></span>
-          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-            <span style="font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 4px">{{ po.nome }}<sc-if value="{{ po.selo }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" aria-label="Verified"><path fill="#3B82F6" d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8 12.5l2.6 2.6L16 9.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if></span>
-            <span style="font-size: 12px; color: var(--muted)">{{ po.tipoLbl }} · {{ po.when }}</span>
-          </span>
-        </button>
-          <sc-if value="{{ po.canFollow }}" hint-placeholder-val="{{ true }}">
-            <button onClick="{{ po.follow }}" style="height: 34px; padding: 0 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: {{ po.followBg }}; color: {{ po.followFg }}; font-size: 13px; font-weight: 700">{{ po.followLbl }}</button>
-          </sc-if>
+      <article style="display: flex; flex-direction: column; padding-bottom: 14px">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 16px">
+          <button onClick="{{ po.openAutor }}" style="flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; color: var(--text); padding: 0; display: flex; align-items: center; gap: 10px; text-align: left"><span style="position: relative; flex: none; width: 36px; height: 36px; border-radius: 999px; overflow: hidden; background: {{ po.cor }}; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center"><sc-if value="{{ po.avNo }}" hint-placeholder-val="{{ true }}"><span>{{ po.ini }}</span></sc-if><sc-if value="{{ po.avHas }}" hint-placeholder-val="{{ false }}"><img src="{{ po.avImg }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+              <span style="font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 4px">{{ po.nome }}<sc-if value="{{ po.selo }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" aria-label="Verified"><path fill="#3B82F6" d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8 12.5l2.6 2.6L16 9.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if></span>
+              <span style="font-size: 12px; color: var(--muted)">{{ po.tipoLbl }} · {{ po.when }}</span>
+            </span>
+          </button>
+          <sc-if value="{{ po.pedeSeguir }}" hint-placeholder-val="{{ true }}"><button onClick="{{ po.follow }}" style="flex: none; height: 44px; padding: 0 6px; border: 0; background: transparent; color: var(--accent); font-size: 14px; font-weight: 800">Follow</button></sc-if>
         </div>
-        <sc-if value="{{ po.hasTitulo }}" hint-placeholder-val="{{ false }}"><div style="font-family: Lora, serif; font-size: 20px; font-weight: 600; line-height: 1.25">{{ po.titulo }}</div></sc-if>
-        <sc-if value="{{ po.hasRef }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; font-weight: 700; color: var(--accent)">{{ po.ref }}</div></sc-if>
-        <sc-if value="{{ po.hasImg }}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{ po.open }}" aria-label="Open post" style="position: relative; display: block; width: 100%; height: 0; border: 0; padding: 0 0 110%; border-radius: 18px; overflow: hidden; background: var(--icon)">
-            <img src="{{ po.img }}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-          </button>
-        </sc-if>
-        <sc-if value="{{ po.hasTexto }}" hint-placeholder-val="{{ true }}"><div style="font-size: 15px; line-height: 1.6; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden">{{ po.texto }}</div></sc-if>
-        <div style="display: flex; align-items: center; gap: 4px; margin-left: -10px">
-          <button onClick="{{ po.like }}" aria-pressed="{{ po.likedAria }}" aria-label="Like, {{ po.curtidas }} likes" style="height: 44px; padding: 0 10px; border: 0; background: transparent; color: {{ po.likeColor }}; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="{{ po.likeFill }}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            {{ po.curtidas }}
-          </button>
-          <button onClick="{{ po.open }}" aria-label="Comment, {{ po.ncom }} comments" style="height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/></svg>
-            {{ po.ncom }}
-          </button>
+        <button onClick="{{ po.toque }}" aria-label="Open the post by {{ po.nome }}" style="position: relative; display: block; width: 100%; height: 0; border: 0; padding: 0 0 {{ po.alt }}; overflow: hidden; background: var(--icon); touch-action: manipulation">
+          <sc-if value="{{ po.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ po.img }}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+          <sc-if value="{{ po.semImg }}" hint-placeholder-val="{{ true }}">
+            <dc-import name="Cena" n="{{ po.cena }}" hint-size="390px,440px"></dc-import>
+            <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,18,36,0.5) 0%, rgba(7,18,36,0.62) 60%, rgba(7,18,36,0.74) 100%)"></span>
+            <span style="position: absolute; inset: 0; padding: 26px 28px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; color: #FFFFFF">
+              <span style="font-family: Lora, serif; font-size: {{ po.fs }}; font-weight: 600; line-height: 1.4; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: {{ po.linhas }}; -webkit-box-orient: vertical; overflow: hidden">{{ po.frase }}</span>
+              <sc-if value="{{ po.hasRef }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #F3D9A4">{{ po.ref }}</span></sc-if>
+            </span>
+          </sc-if>
+          <span data-burst="{{ po.id }}" aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; color: #FFFFFF"><svg width="104" height="104" viewBox="0 0 24 24" fill="#FFFFFF" style="filter: drop-shadow(0 6px 18px rgba(7,18,36,0.45))"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+        </button>
+        <div style="display: flex; align-items: center; padding: 2px 6px 0">
+          <button data-like="{{ po.id }}" onClick="{{ po.like }}" aria-pressed="{{ po.likedAria }}" aria-label="Like, {{ po.curtidas }} likes" style="width: 44px; height: 44px; border: 0; background: transparent; color: {{ po.likeColor }}; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="{{ po.likeFill }}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+          <button onClick="{{ po.open }}" aria-label="Comment, {{ po.ncom }} comments" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; padding: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/></svg></button>
+          <button onClick="{{ po.enviar }}" aria-label="Share" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; padding: 0"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></button>
+        </div>
+        <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45">
+          <sc-if value="{{ po.temCurt }}" hint-placeholder-val="{{ false }}"><span style="font-weight: 800">{{ po.curtTxt }}</span></sc-if>
+          <sc-if value="{{ po.temLeg }}" hint-placeholder-val="{{ false }}"><button onClick="{{ po.open }}" style="border: 0; background: transparent; color: var(--text); padding: 0; text-align: left; font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden"><b>{{ po.nome }}</b> {{ po.leg }}</button></sc-if>
+          <sc-if value="{{ po.temMais }}" hint-placeholder-val="{{ false }}"><button onClick="{{ po.open }}" style="align-self: flex-start; border: 0; background: transparent; color: var(--muted); padding: 4px 0; font-size: 14px; text-align: left">Read all</button></sc-if>
+          <sc-if value="{{ po.temCom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ po.open }}" style="border: 0; background: transparent; color: var(--muted); padding: 4px 0; font-size: 14px; text-align: left">{{ po.comTxt }}</button><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><b>{{ po.c1n }}</b> {{ po.c1t }}</span></sc-if>
         </div>
       </article>
     </sc-for>
   </sc-if>
-  <sc-if value="{{ cmBusy }}" hint-placeholder-val="{{ false }}">
-    <div style="padding: 20px; text-align: center; font-size: 14px; color: var(--muted)">Loading…</div>
+  <sc-if value="{{ cmEsq }}" hint-placeholder-val="{{ false }}">
+    <div role="status" aria-label="Loading" style="display: flex; flex-direction: column; gap: 12px; padding: 14px 0">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 16px"><span class="bgPul" style="width: 36px; height: 36px; border-radius: 999px; background: var(--icon)"></span><span class="bgPul" style="width: 130px; height: 13px; border-radius: 8px; background: var(--icon)"></span></div>
+      <div class="bgPul" style="height: 390px; background: var(--icon)"></div>
+    </div>
   </sc-if>
+  <sc-if value="{{ cmMaisBusy }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px; text-align: center; font-size: 14px; color: var(--muted)">Loading…</div></sc-if>
   <sc-if value="{{ cmEmpty }}" hint-placeholder-val="{{ false }}">
-    <div style="padding: 30px 10px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--muted)">{{ cmEmptyTxt }}</div>
+    <div style="padding: 34px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; font-size: 15px; line-height: 1.6; color: var(--muted)">{{ cmEmptyTxt }}<button onClick="{{ cmNew }}" style="height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); font-size: 15px; font-weight: 700">Post now</button></div>
   </sc-if>
+  <sc-if value="{{ cmFim }}" hint-placeholder-val="{{ false }}"><div style="padding: 26px 16px; text-align: center; font-size: 14px; color: var(--muted)">You have seen everything here. How about reading a chapter?</div></sc-if>
   <sc-if value="{{ cmHasMore }}" hint-placeholder-val="{{ false }}">
-    <button onClick="{{ cmMoreGo }}" style="height: 46px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font-size: 14px; font-weight: 600">See more</button>
+    <button onClick="{{ cmMoreGo }}" style="margin: 0 16px; height: 46px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font-size: 14px; font-weight: 600">See more</button>
   </sc-if>
 </div>
 </sc-if>
@@ -2018,11 +2112,13 @@ input,textarea{font-family:inherit}
       <sc-if value="{{ pfV.hasSub }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: var(--muted)">{{ pfV.sub }}</div></sc-if>
       <sc-if value="{{ pfV.hasBio }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; line-height: 1.5; white-space: pre-line">{{ pfV.bio }}</div></sc-if>
     </div>
+    <sc-if value="{{ pfV.verLeitura }}" hint-placeholder-val="{{ false }}">
     <div style="padding: 12px 14px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge); display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 800; color: var(--tint)">Level</span><span style="font-size: 14px; font-weight: 800">{{ pfV.nivelTxt }}</span></div>
       <div style="height: 6px; border-radius: 6px; background: var(--icon); overflow: hidden"><div style="height: 100%; width: {{ pfV.barra }}; background: var(--accent); border-radius: 6px"></div></div>
       <div style="font-size: 12px; color: var(--muted)">{{ pfV.proxTxt }}</div>
     </div>
+    </sc-if>
     <sc-if value="{{ pfV.canFollow }}" hint-placeholder-val="{{ true }}">
       <button onClick="{{ pfV.follow }}" style="height: 44px; border: 0; border-radius: 14px; background: {{ pfV.followBg }}; color: {{ pfV.followFg }}; font-size: 15px; font-weight: 800">{{ pfV.followLbl }}</button>
     </sc-if>
@@ -2361,7 +2457,9 @@ const BG_SV = { 'Semente': 'Seed', 'Broto': 'Sprout', 'Discípulo': 'Disciple', 
   'Login com Google ainda não foi ativado.': 'Google sign-in is not active yet.', 'Login com Google cancelado.': 'Google sign-in cancelled.', 'Não foi possível confirmar o login com Google.': 'Could not confirm Google sign-in.',
   'Sessão expirada. Entre de novo.': 'Session expired. Sign in again.', 'Conta não encontrada.': 'Account not found.', 'Entre na sua conta.': 'Sign in to your account.', 'Perfil não encontrado.': 'Profile not found.', 'Publicação não encontrada.': 'Post not found.',
   'Esta versão não está liberada para o app.': 'This version is not available in the app.', 'A API.Bible recusou esta versão (licença).': 'API.Bible refused this version (license).', 'Não foi possível carregar agora.': 'Could not load right now.', 'Erro no servidor.': 'Server error.',
-  'Esta conta foi bloqueada. Fale com o responsável pelo app.': 'This account has been blocked. Contact the person responsible for the app.', 'Só o responsável pelo app pode ver isto.': 'Only the app owner can see this.', 'Esta conta não pode ser bloqueada.': 'This account cannot be blocked.' };
+  'Esta conta foi bloqueada. Fale com o responsável pelo app.': 'This account has been blocked. Contact the person responsible for the app.', 'Só o responsável pelo app pode ver isto.': 'Only the app owner can see this.', 'Esta conta não pode ser bloqueada.': 'This account cannot be blocked.',
+  'Código errado ou vencido. Confira o e-mail ou peça outro.': 'Wrong or expired code. Check the email or ask for another one.', 'Confirme seu e-mail no Perfil para participar da Comunidade.': 'Confirm your email in Profile to take part in the Community.',
+  'O envio de e-mails ainda não foi ativado.': 'Email sending is not active yet.', 'Espere um minuto para pedir outro código.': 'Wait a minute before asking for another code.', 'Muitos pedidos. Tente de novo mais tarde.': 'Too many requests. Try again later.' };
 const bgSV = (j) => { if (j && typeof j === 'object') { if (j.erro) j.erro = BG_SV[j.erro] || 'Something went wrong. Try again.'; if (j.nivel) j.nivel = BG_SV[j.nivel] || j.nivel; (j.usuarios || []).forEach(u => { if (u.nivel) u.nivel = BG_SV[u.nivel] || u.nivel; }); } return j; };
 const BG_API = (typeof window !== 'undefined' && (window.BG_API || (window.location && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname) && window.location.port === '8899' ? window.location.origin + '/api/' : ''))) || 'https://bibliagraca-62c66c9b.netlify.app/api/';
 // [id USFM, nome, abreviação, nome em inglês, capítulos]
@@ -2427,6 +2525,7 @@ function bgSegments(str) {
 const bgSegLabel = (g) => BG_BOOKS[g.b][1] + ' ' + g.c + (g.v1 != null ? (g.v2 == null ? ' (from v. ' + g.v1 + ')' : ':' + g.v1 + (g.v2 !== g.v1 ? '-' + g.v2 : '')) : '');
 
 // Textos completos (domínio público / licença livre), servidos do GitHub por CDN e guardados no aparelho.
+const BG_LINK = 'https://alexandrejbx-sys.github.io/bibliagraca-downloads/';
 const BGB = {
   FILES: { onbv: 'nbv', almeida: 'almeida', blivre: 'PorBLivre', nva: 'PorNVA', kjv: 'KJV', bsb: 'BSB', asv: 'ASV', bbe: 'BBE', ylt: 'YLT', nheb: 'NHEB' },
   mem: {}, jobs: {}, api: {},
@@ -2777,6 +2876,7 @@ class Component extends DCLogic {
       if (st.invite) return S({ invite: null, inviteSel: {} });
       if (st.adm) return S({ adm: null });
       if (st.flow >= 0) return st.flowSh ? S({ flowSh: false }) : S({ flow: -1 });   // voltar do celular sai do devocional
+      if (st.auth === 'cod') return S({ auth: st.codModo === 'confirma' ? null : 'email', authErr: '' });
       if (st.auth) return st.auth === 'start' ? false : S({ auth: 'start' });
       if (st.perfil === 'editar') return S({ perfil: 'ver', draft: null });
       if (st.perfil) return S({ perfil: null });
@@ -2785,7 +2885,11 @@ class Component extends DCLogic {
       if (st.vpick) return S({ vpick: false });
       if (st.picker) return S({ picker: false });
       if (st.sel && Object.keys(st.sel).length) return S({ sel: {} });
-      if (st.criar && st.criar !== 'lista') return S({ criar: 'lista' });
+      if (st.stv) { this.stFecha(); return true; }
+      if (st.cx) return S({ cx: null, cxFoto: null, cxErr: '' });
+      if (st.tab === 'comunidade' && st.cmOpen) { this.cmFecha(); return true; }
+      if (st.tab === 'comunidade' && st.cmView) { this.cmBack(); return true; }
+      if (st.criar && st.criar !== 'lista') { this.esbAuto(); return S({ criar: 'lista' }); }
       if (st.tab !== 'inicio') { const from = st.tab; this.setState({ tab: 'inicio' }); this.animateNav(from, 'inicio'); return true; }
       return false;
     };
@@ -3024,15 +3128,148 @@ class Component extends DCLogic {
     this.setState({ shareBusy: false, shareMsg: msg });
   }
 
-  readEsboco(e) {
-    const root = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('[data-esboco-root]') : null;
+  readEsboco(e, soEscrito) {
+    const root = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('[data-esboco-root]') : typeof document !== 'undefined' ? document.querySelector('[data-esboco-root]') : null;
     if (!root) return null;
-    const val = (el) => el ? ((el.value || '').trim() || (el.getAttribute('placeholder') || '').trim()) : '';
-    const one = (k) => val(root.querySelector('[data-f="' + k + '"]'));
-    const ts = [...root.querySelectorAll('[data-f="pt-t"]')], ds = [...root.querySelectorAll('[data-f="pt-d"]')];
-    const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-    return { title: one('title'), base: one('base'), intro: one('intro'), apl: one('apl'), concl: one('concl'),
-      points: ts.map((t, i) => ({ n: ROMAN[i] || String(i + 1), t: val(t), d: val(ds[i]) })) };
+    const ler = (so) => {
+      const val = (el) => el ? ((el.value || '').trim() || (so ? '' : (el.getAttribute('placeholder') || '').trim())) : '';
+      const one = (k) => val(root.querySelector('[data-f="' + k + '"]'));
+      const ts = [...root.querySelectorAll('[data-f="pt-t"]')], ds = [...root.querySelectorAll('[data-f="pt-d"]')];
+      const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+      return { title: one('title'), base: one('base'), intro: one('intro'), apl: one('apl'), concl: one('concl'),
+        points: ts.map((t, i) => ({ n: ROMAN[i] || String(i + 1), t: val(t), d: val(ds[i]) })) };
+    };
+    // com algo escrito, vale só o que a pessoa escreveu; em branco, o exemplo da tela
+    const w = ler(true), tem = !!(w.title || w.base || w.intro || w.apl || w.concl || w.points.some(p => p.t || p.d));
+    if (!tem) return soEscrito ? null : ler(false);
+    w.base = w.base || this.state.base || '';
+    if (!soEscrito) w.points = w.points.filter(p => p.t || p.d);
+    return w;
+  }
+
+  // ===== Meus esboços (escritos no app ou vindos de Word/PDF) =====
+  esbJunta(a, b) {
+    const m = new Map(); [...(a || []), ...(b || [])].forEach(o => { if (!o || !o.id) return; const v = m.get(o.id); if (!v || (o.mod || 0) > (v.mod || 0)) m.set(o.id, o); });
+    return [...m.values()].sort((x, y) => (y.criado || 0) - (x.criado || 0));
+  }
+  esbPoe(o) { const l = this.esbJunta([o], this.state.esbocos); this.setState({ esbocos: l }); this.bgSave(true); }
+  esbNovoId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  saveEsboco(e, quieto) {
+    const d = this.readEsboco(e, true);
+    if (!d) { if (!quieto) this.setState({ esbMsg: 'Write something before saving.' }); return; }
+    const ant = (this.state.esbocos || []).find(o => o.id === this.state.esbId), t = Date.now();
+    const o = { id: ant ? ant.id : this.esbNovoId(), k: 'e', tipo: this.state.tipo || 0, title: d.title, base: d.base, intro: d.intro, apl: d.apl, concl: d.concl, points: d.points.map(p => ({ t: p.t, d: p.d })), criado: ant ? ant.criado : t, mod: t };
+    this.esbPoe(o); this.setState({ esbId: o.id, esbSaved: true, esbMsg: quieto ? '' : 'Saved in My outlines.' });
+  }
+  esbAuto() {   // sair da tela não perde o que foi escrito
+    if (this.state.tab !== 'criar') return;
+    if (this.state.criar === 'esboco' && !this.state.esbSaved) this.saveEsboco(null, true);
+    if (this.state.criar === 'doc') this.docGrava();
+  }
+  esbAbre(o) {
+    const poe = (raiz, v) => { const r = document.querySelector(raiz); if (!r) return; Object.keys(v).forEach(k => { const el = r.querySelector('[data-f="' + k + '"]'); if (el) el.value = v[k] || ''; }); return r; };
+    if (o.k === 'd') { this.setState({ criar: 'doc', esbId: o.id, docSalvo: '', impMsg: '' }); setTimeout(() => poe('[data-doc-root]', { title: o.title, txt: o.txt }), 40); return; }
+    this.setState({ criar: 'esboco', tipo: o.tipo || 0, points: Math.max(1, (o.points || []).length), base: '', esbId: o.id, esbSaved: true, esbMsg: '', impMsg: '' });
+    setTimeout(() => { const r = poe('[data-esboco-root]', o); if (!r) return; const t = r.querySelectorAll('[data-f="pt-t"]'), d = r.querySelectorAll('[data-f="pt-d"]'); (o.points || []).forEach((p, i) => { if (t[i]) t[i].value = p.t || ''; if (d[i]) d[i].value = p.d || ''; }); }, 40);
+  }
+  docGrava() {
+    clearTimeout(this._docT);
+    const r = document.querySelector('[data-doc-root]'), o = (this.state.esbocos || []).find(x => x.id === this.state.esbId); if (!r || !o) return null;
+    const title = r.querySelector('[data-f="title"]').value.trim(), txt = r.querySelector('[data-f="txt"]').value;
+    if (title === (o.title || '') && txt === (o.txt || '')) return o;
+    const n = { ...o, title, txt, mod: Date.now() }; this.esbPoe(n); this.setState({ docSalvo: 'Saved ✓' }); return n;
+  }
+  esbApaga(id) {
+    if (!window.confirm('Delete this outline? This cannot be undone.')) return;
+    clearTimeout(this._docT);
+    const l = (this.state.esbocos || []).map(o => o.id === id ? { id, del: 1, criado: o.criado, mod: Date.now() } : o);
+    this.setState({ esbocos: l, esbId: null, esbSaved: true, criar: 'lista' }); this.bgSave(true);
+  }
+  esbPulpito(o) {
+    const R = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+    if (o.k !== 'd') return this.pulpitoCom({ ...o, points: (o.points || []).map((p, i) => ({ n: R[i] || String(i + 1), t: p.t, d: p.d })).filter(p => p.t || p.d) }, (this._EXN || [])[o.tipo || 0] || '');
+    const hs = new Set(o.hs || []), secs = [];
+    const ehTit = (l) => hs.has(l) || (l.length <= 80 && (/^(\d{1,2}|[IVX]{1,4})\s*[.)\-–—]\s+\S/.test(l) && !/[.;,]$/.test(l) || (l.length > 3 && l === l.toUpperCase() && /[A-ZÀ-Ý]{3}/.test(l)) || /^(introdu[cç][aã]o|conclus[aã]o|aplica[cç][aã]o|ora[cç][aã]o|apelo|desenvolvimento|introduction|conclusion|application|prayer)\s*:?$/i.test(l)));
+    String(o.txt || '').split('\n').forEach(l0 => { const l = l0.trim(); if (l && ehTit(l)) { secs.push({ head: l, text: '' }); return; }
+      if (!secs.length) { if (!l) return; secs.push({ head: '', text: '' }); } const u = secs[secs.length - 1]; u.text += (u.text ? '\n' : '') + l0.replace(/\s+$/, ''); });
+    secs.forEach(x => { x.text = x.text.replace(/\n{3,}/g, '\n\n').trim(); });
+    this.pulpitoCom({ title: o.title, base: '', secs: secs.filter(x => x.head || x.text) }, '');
+  }
+  async impArquivo(e) {
+    const f = e.target.files && e.target.files[0]; try { if (f) { this._impEl = e.target; } } catch (_) {} if (!f || this.state.impBusy) return;
+    const nome = f.name || '', ext = (nome.match(/\.([a-z0-9]+)$/i) || [])[1] || '', pdf = /pdf/i.test(ext) || f.type === 'application/pdf', docx = /^docx$/i.test(ext) || /wordprocessingml/.test(f.type);
+    const fim = (impMsg) => { this.setState({ impBusy: false, impMsg }); try { this._impEl.value = ''; } catch (_) {} };
+    if (/^doc$/i.test(ext)) return fim('This is an old Word file (.doc). Open it in Word, save it as .docx or PDF and upload it again.');
+    if (!pdf && !docx) return fim('Choose a Word (.docx) or PDF file.');
+    if (f.size > 25e6) return fim('The file is over 25 MB. Upload a smaller one.');
+    this.setState({ impBusy: true, impMsg: '' });
+    try {
+      const L = pdf ? await this.lerPdf(await f.arrayBuffer()) : await this.lerDocx(await f.arrayBuffer());
+      let txt = L.map(x => x.t).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (txt.replace(/\s/g, '').length < 10) return fim(pdf ? 'No text was found in this PDF. It looks like a photo or a scan. Upload the Word file or a PDF with text.' : 'This file has no text.');
+      if (txt.length > 200000) return fim('The text is too long for an outline. Split it into smaller files.');
+      let title = nome.replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').trim() || 'Untitled';
+      const p1 = txt.split('\n')[0].trim(), hs = L.filter(x => x.h && x.t.trim()).map(x => x.t.trim());
+      if (hs[0] === p1 && p1.length <= 90) { title = p1; txt = txt.slice(txt.indexOf('\n') < 0 ? txt.length : txt.indexOf('\n')).trim(); hs.shift(); }
+      const t = Date.now(), o = { id: this.esbNovoId(), k: 'd', arq: nome.slice(0, 120), fmt: pdf ? 'PDF' : 'Word', title, txt, hs: hs.slice(0, 200), criado: t, mod: t };
+      this.esbPoe(o); fim(''); this.esbAbre(o);
+    } catch (err) {
+      fim(err && err.name === 'PasswordException' ? 'This PDF has a password. Remove the password and upload it again.' : 'This file could not be opened. Check that it opens on your phone and try again.');
+    }
+  }
+  async lerDocx(buf) {
+    const v = new DataView(buf), b = new Uint8Array(buf); let i = b.length - 22;
+    while (i >= 0 && v.getUint32(i, true) !== 0x06054b50) i--;
+    if (i < 0) throw new Error('zip');
+    let n = v.getUint16(i + 10, true), p = v.getUint32(i + 16, true), xml = null;
+    while (n-- > 0 && v.getUint32(p, true) === 0x02014b50) {
+      const m = v.getUint16(p + 10, true), cs = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), of = v.getUint32(p + 42, true);
+      if (new TextDecoder().decode(b.subarray(p + 46, p + 46 + nl)) === 'word/document.xml') {
+        const a = of + 30 + v.getUint16(of + 26, true) + v.getUint16(of + 28, true), dado = b.subarray(a, a + cs);
+        xml = m === 0 ? new TextDecoder().decode(dado) : await new Response(new Blob([dado]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); break;
+      }
+      p += 46 + nl + xl + cl;
+    }
+    if (!xml) throw new Error('document.xml');
+    const d = new DOMParser().parseFromString(xml, 'application/xml'), W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', out = [];
+    const at = (el, k) => el ? el.getAttributeNS(W, k) || '' : '', dono = (el, tag) => { let x = el.parentNode; while (x && x.localName !== tag) x = x.parentNode; return x; };
+    [...d.getElementsByTagNameNS(W, 'p')].forEach(par => {
+      if (dono(par, 'Fallback')) return;
+      let t = ''; [...par.getElementsByTagNameNS(W, '*')].forEach(x => { if (!/^(t|tab|br|cr|noBreakHyphen)$/.test(x.localName) || x.parentNode.localName !== 'r' || dono(x, 'p') !== par) return; t += x.localName === 't' ? x.textContent : x.localName === 'tab' ? '  ' : x.localName === 'noBreakHyphen' ? '-' : '\n'; });
+      const est = at(par.getElementsByTagNameNS(W, 'pStyle')[0], 'val'), h = /^(heading|t[ií]?tulo|title|ttulo)/i.test(est) && !/^(subt)/i.test(est), li = !h && par.getElementsByTagNameNS(W, 'numPr').length > 0;
+      t.split('\n').forEach((l, k) => out.push({ t: l.trim() ? (li && !k ? '• ' : '') + l.trim() : '', h: h && !!l.trim() }));
+      if (!li && t.trim()) out.push({ t: '', h: false });
+    });
+    return out;
+  }
+  async lerPdf(buf) {
+    const u = (f) => new URL('lib/' + f, window.location.href).href;
+    if (!window.pdfjsWorker) await import(u('pdf.worker.min.js'));
+    const J = await import(u('pdf.min.js'));
+    const doc = await J.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, disableFontFace: true }).promise, L = [];
+    for (let n = 1; n <= Math.min(doc.numPages, 150); n++) {
+      const c = await (await doc.getPage(n)).getTextContent(); let l = null; const pg = [];
+      c.items.forEach(x => { if (x.str == null) return; const y = x.transform[5], h = x.height || Math.abs(x.transform[3]) || 0;
+        if (!x.str.trim()) { if (l && x.str && Math.abs(l.y - y) < Math.max(l.h, 6) * 0.5) l.t += ' '; return; }
+        if (!l || Math.abs(l.y - y) > Math.max(l.h, h, 6) * 0.5) { l = { t: '', y, h, x: x.transform[4], r: 0, p: n }; pg.push(l); }
+        l.t += x.str; l.h = Math.max(l.h, h); l.r = Math.max(l.r, x.transform[4] + (x.width || 0)); });
+      while (pg.length && /^\s*(p[aá]g(ina)?\.?\s*)?\d{1,3}(\s*(\/|de|of)\s*\d{1,3})?\s*$/i.test(pg[pg.length - 1].t)) pg.pop();
+      pg.forEach(x => L.push(x));
+    }
+    try { doc.destroy(); } catch (_) {}
+    if (!L.length) return [];
+    const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1], alt = med(L.map(x => x.h)), dir = Math.max(...L.map(x => x.r)), esq = Math.min(...L.map(x => x.x));
+    const vaos = L.slice(1).map((x, i) => L[i].p === x.p ? L[i].y - x.y : 0).filter(g => g > 0), vao = vaos.length ? med(vaos) : alt * 1.3, out = [];
+    L.forEach((x, i) => {
+      const a = L[i - 1], t = x.t.replace(/\s+/g, ' ').trim(), h = x.h > alt * 1.15 && t.length <= 90, u = out[out.length - 1];
+      const marca = /^([•▪●◦\-–]|\d{1,2}[.)]|[a-z][.)]|[IVX]{1,4}[.)\-–])\s/.test(t);
+      const novo = !a || h || u.h || marca || (a.p === x.p ? a.y - x.y > vao * 1.35 : /[.!?:”"]$/.test(u.t)) || a.r < esq + (dir - esq) * 0.78;
+      if (!novo) { u.t = /[a-zà-ÿ]-$/.test(u.t) && /^[a-zà-ÿ]/.test(t) ? u.t.slice(0, -1) + t : u.t + ' ' + t; return; }
+      if (a && !(marca && a.y - x.y <= vao * 1.35 && a.p === x.p) && !u.h) out.push({ t: '', h: false });
+      if (h && u && u.h && a.p === x.p && a.y - x.y < x.h * 1.6 && (u.t + t).length < 90) { u.t += ' ' + t; return; }
+      out.push({ t, h });
+    });
+    return out;
   }
 
   esbocoHtml(d, tipo) {
@@ -3046,7 +3283,7 @@ class Component extends DCLogic {
       'section{margin:0 0 14px;padding-left:12px;border-left:3px solid #E6D3AE;break-inside:avoid}.lb{font-family:Manrope,Arial,sans-serif;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#6C7C96}' +
       'h2{font-size:14pt;margin:2px 0}p{margin:2px 0 0}.ft{margin-top:24px;font-family:Manrope,Arial,sans-serif;font-size:8.5pt;color:#8A96AA;text-align:center}</style></head><body>' +
       '<div class="top"><div class="k">Outline · ' + h(tipo) + '</div><h1>' + h(d.title) + '</h1><div class="base">' + h(d.base) + '</div></div>' +
-      sec('Introduction', d.intro) + d.points.map(p => sec('Point ' + p.n, p.d, p.t)).join('') + sec('Application', d.apl) + sec('Conclusion and appeal', d.concl) +
+      (d.intro ? sec('Introduction', d.intro) : '') + d.points.map(p => sec('Point ' + p.n, p.d, p.t)).join('') + (d.apl ? sec('Application', d.apl) : '') + (d.concl ? sec('Conclusion and appeal', d.concl) : '') +
       '<div class="ft">Made with Bíblia Graça</div></body></html>';
   }
 
@@ -3067,9 +3304,8 @@ class Component extends DCLogic {
     this.setState({ esbMsg: 'Choose “Save as PDF” in the print window.' });
   }
 
-  openPulpito(e, tipo) {
-    const d = this.readEsboco(e);
-    if (!d) return;
+  openPulpito(e, tipo) { const d = this.readEsboco(e); if (d) this.pulpitoCom(d, tipo); }
+  pulpitoCom(d, tipo) {
     try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { this._wake = l; }).catch(() => {}); } catch (_) {}
     this.setState({ pul: { ...d, tipo }, pulT0: 0, pulAcc: 0, pulRun: false, pulDnd: '', esbMsg: '' });
     this.dndLiga();
@@ -3093,7 +3329,7 @@ class Component extends DCLogic {
     setTimeout(() => { if (this.state.ver === 'almeida') { const d = { ...(this.state.dl || {}) }; delete d.almeida; this.setState({ ver: 'bsb', dl: d }); } }, 1500);
     if (typeof window === 'undefined') return;
     this.chCache = {}; this.chInfo = {};
-    const KEYS = ['plStarted', 'plDone', 'plPriv', 'hlMap', 'ver', 'dl', 'read', 'rsize', 'bk', 'ch', 'streak', 'lemb', 'lembAsked', 'rated', 'firstUse', 'lastRead', 'lidos', 'plFim', 'seq', 'refl'];
+    const KEYS = ['plStarted', 'plDone', 'plPriv', 'hlMap', 'ver', 'dl', 'read', 'rsize', 'bk', 'ch', 'streak', 'lemb', 'lembAsked', 'rated', 'firstUse', 'lastRead', 'lidos', 'plFim', 'seq', 'refl', 'esbocos'];
     this._persistKeys = KEYS;
     const app = !!window.BG_APP;
     try {
@@ -3117,6 +3353,7 @@ class Component extends DCLogic {
     setTimeout(() => BGB.apiLimpa(), 4000);
     fetch(BG_API + 'ping').then(r => r.json()).then(async (j) => {
       if (j && j.google) this.setState({ googleId: j.google });
+      if (j && j.email) this.setState({ mailOn: true });
       if (!j || !j.apiBible) return;
       this.setState({ apiBible: true });
       try {
@@ -3141,6 +3378,11 @@ class Component extends DCLogic {
     window.bgNotif = (st) => this.lembResult(st);
     window.bgTts = (st) => { if (this.state.ttsPause || (st === 'fim' && Date.now() < (this._ttsIgn || 0))) return; if (/^p:/.test(st)) { this.ttsInicio((this._ttsBase || 0) + Number(st.slice(2))); this.ttsSegue(this._ttsIdx); return; } if (st === 'fim' || st === 'erro') ss({ tts: false, ttsV: 0 }); else ss({ tts: true }); };
     const clk = () => { const d = new Date(), k = d.toDateString() + (d.getHours() >= 6 ? 'b' : 'a'); if (k !== this._clk) { const first = !this._clk; this._clk = k; if (!first) { ss({ tick: Date.now() }); this.diaAcesso(); } } };
+    try { this.state.stVistos = JSON.parse(localStorage.getItem('bg.stv') || '{}'); } catch (_) {}
+    if (typeof document !== 'undefined') document.addEventListener('scroll', (e) => {   // a lista continua sozinha perto do fim
+      const S = this.state, el = e.target; if (S.tab !== 'comunidade' || S.cmOpen || S.cmView || !S.cmMore || S.cmErr || this._cmBusy || !el.hasAttribute || !el.hasAttribute('data-main-scroll')) return;
+      if (el.scrollHeight - el.scrollTop - el.clientHeight < 1200) this.cmLoad(S.cmAba || 'todos', true);
+    }, true);
     let fimT = 0;
     if (typeof document !== 'undefined') document.addEventListener('scroll', () => {
       if (this.state.tab !== 'biblia' || Date.now() - fimT < 800) return; fimT = Date.now();
@@ -3183,7 +3425,8 @@ class Component extends DCLogic {
       const d = {}; this._persistKeys.forEach(k => { d[k] = this.state[k]; });
       try { localStorage.setItem('bg.data', JSON.stringify(d)); } catch (_) {}
       this.lembPush();
-      if (this._token) { clearTimeout(this._syncT); this._syncT = setTimeout(() => this.bgApi('eu', 'PUT', { dados: d }).then(() => { if (this.state.tab === 'perfil') this.meNivelLoad(); }).catch(() => {}), agora ? 0 : 2500); }
+      if (this._token) { clearTimeout(this._syncT); const E = this.state.esbocos, dS = { ...d }; if (E === this._esbSync || JSON.stringify(E || []).length > 900000) delete dS.esbocos;   // esboços só viajam quando mudam
+        this._syncT = setTimeout(() => this.bgApi('eu', 'PUT', { dados: dS }).then(() => { if (dS.esbocos) this._esbSync = E; if (this.state.tab === 'perfil') this.meNivelLoad(); }).catch(() => {}), agora ? 0 : 2500); }
     }, agora ? 60 : 300);
   }
   bgSyncPerfil() {
@@ -3206,16 +3449,28 @@ class Component extends DCLogic {
   bgApplyConta(j) {
     const p = j.perfil || {}, d = j.dados || {};
     const me = { ...this.state.me, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v != null && v !== '')), email: j.email };
-    const patch = { me, myUid: j.uid || '', contaSoc: { seguindo: j.seguindo || 0, seguidores: j.seguidores || 0 } };
+    const patch = { me, emailPend: !!j.confirmar, myUid: j.uid || '', contaSoc: { seguindo: j.seguindo || 0, seguidores: j.seguidores || 0 } };
     const CONTA = { plStarted: {}, plDone: {}, plPriv: {}, plFriends: {}, hlMap: {}, streak: 0, rated: false, lidos: {}, plFim: {}, seq: null };
     Object.keys(CONTA).forEach(k => { patch[k] = d[k] !== undefined ? d[k] : CONTA[k]; });
     (this._persistKeys || []).forEach(k => { if (!(k in CONTA) && d[k] !== undefined) patch[k] = d[k]; });
+    // esboços: junta os deste aparelho com os da conta, sem misturar contas diferentes
+    const outro = this.state.myUid && this.state.myUid !== j.uid; let guard = [];
+    try { if (outro) localStorage.setItem('bg.esb.' + this.state.myUid, JSON.stringify(this.state.esbocos || [])); guard = JSON.parse(localStorage.getItem('bg.esb.' + j.uid) || '[]'); localStorage.removeItem('bg.esb.' + j.uid); } catch (_) {}
+    patch.esbocos = this.esbJunta(this.esbJunta(d.esbocos, guard), outro ? [] : this.state.esbocos);
+    if (JSON.stringify(patch.esbocos) === JSON.stringify(d.esbocos || [])) this._esbSync = patch.esbocos;
     if (BG_EN) delete patch.ver;   // no inglês vale a Bíblia escolhida neste aparelho
     try { localStorage.setItem('bg.uid', j.uid || ''); } catch (_) {}
     if (j.uid) this.bgApi('perfil/' + j.uid).then(p => this.setState({ meNivel: p })).catch(() => {});
-    setTimeout(() => this.diaAcesso(), 0);
+    setTimeout(() => { this.diaAcesso(); this.versaoEnvia(); }, 0);
     this.setState(patch);
     try { localStorage.setItem('bg.me', JSON.stringify(me)); } catch (_) {}
+  }
+  // avisa o servidor qual versão do app esta conta usa (só o responsável vê)
+  versaoEnvia() {
+    if (!this._token || !window.BG_APP) return;
+    const v = { app: window.BG_VERSION, onde: window.BG_WEB ? 'iPhone' : window.BGNative ? 'Android' : 'web', lingua: BG_EN ? 'en' : 'pt' }, k = this.state.myUid + JSON.stringify(v);
+    try { if (localStorage.getItem('bg.verEnv') === k) return; } catch (_) {}
+    this.bgApi('eu', 'PUT', { dados: { prefs: v } }).then(() => { try { localStorage.setItem('bg.verEnv', k); } catch (_) {} }).catch(() => {});
   }
   async bgPull() {
     try { const j = await this.bgApi('eu'); this.bgApplyConta(j); }
@@ -3252,15 +3507,41 @@ class Component extends DCLogic {
     this.setState({ authBusy: true, authErr: '' });
     try {
       const d = {}; (this._persistKeys || []).forEach(k => { if (this.state[k] !== undefined) d[k] = this.state[k]; });
-      const j = await this.bgApi(criar ? 'conta/criar' : 'conta/entrar', 'POST', criar ? { nome, email, senha, dados: {} } : { email, senha });
+      const j = await this.bgApi(criar ? 'conta/criar' : 'conta/entrar', 'POST', criar ? { nome, email, senha, dados: {}, en: BG_EN } : { email, senha });
       clearTimeout(this._syncT);
       this._token = j.token;
       try { localStorage.setItem('bg.token', j.token); localStorage.setItem('bg.logged', '1'); localStorage.setItem('bg.lastLogin', 'email'); } catch (_) {}
       this.bgApplyConta(j);
-      this.setState({ auth: null, authBusy: false, authPass: '', lastLogin: 'email', tab: 'inicio', ncx: undefined, lembAsk: !this.state.lembAsked && !window.BG_WEB });
+      this.setState({ auth: null, authBusy: false, authPass: '', lastLogin: 'email', tab: 'inicio', ncx: undefined, lembAsk: !j.confirmar && !this.state.lembAsked && !window.BG_WEB });
+      if (j.confirmar) this.codAbre('confirma');
     } catch (e) {
       this.setState({ authBusy: false, authErr: e.message === 'Failed to fetch' ? 'No internet. Check your connection and try again.' : e.message });
     }
+  }
+  // ===== código por e-mail: confirmar a conta e criar uma senha nova =====
+  codAbre(modo, extra) { this.setState({ auth: 'cod', codModo: modo, codV: '', codMsg: '', authErr: '', authBusy: false, ...(extra || {}) }); }
+  async codPede() {
+    if (this.state.authBusy) return; const m = this.state.codModo, email = (this.state.authEmail || '').trim();
+    if (m !== 'confirma' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return this.setState({ authErr: 'Enter a valid email.' });
+    this.setState({ authBusy: true, authErr: '', codMsg: '' });
+    try {
+      if (m === 'confirma') await this.bgApi('conta/reenviar', 'POST', { en: BG_EN }); else await this.bgApi('conta/esqueci', 'POST', { email, en: BG_EN });
+      this.setState({ authBusy: false, codMsg: 'Code sent. Check your spam folder too.', ...(m === 'esqueci' ? { codModo: 'nova', codV: '', authPass: '' } : {}) });
+    } catch (e) { this.setState({ authBusy: false, authErr: e.message === 'Failed to fetch' ? 'No internet. Check your connection and try again.' : e.message }); }
+  }
+  async codManda() {
+    const s = this.state, m = s.codModo, codigo = (s.codV || '').replace(/\D/g, ''); if (s.authBusy) return;
+    if (m === 'esqueci') return this.codPede();
+    if (codigo.length !== 6) return this.setState({ authErr: 'Enter the 6 digits you received by email.' });
+    if (m === 'nova' && (s.authPass || '').length < 6) return this.setState({ authErr: 'The password must have at least 6 characters.' });
+    this.setState({ authBusy: true, authErr: '', codMsg: '' });
+    try {
+      if (m === 'confirma') { await this.bgApi('conta/confirmar', 'POST', { codigo }); this.setState({ auth: null, authBusy: false, emailPend: false, codV: '', bMsg: '' }); return; }
+      const j = await this.bgApi('conta/redefinir', 'POST', { email: (s.authEmail || '').trim(), codigo, senha: s.authPass });
+      clearTimeout(this._syncT); this._token = j.token;
+      try { localStorage.setItem('bg.token', j.token); localStorage.setItem('bg.logged', '1'); localStorage.setItem('bg.lastLogin', 'email'); } catch (_) {}
+      this.bgApplyConta(j); this.setState({ auth: null, authBusy: false, authPass: '', codV: '', lastLogin: 'email', tab: 'inicio', ncx: undefined });
+    } catch (e) { this.setState({ authBusy: false, authErr: e.message === 'Failed to fetch' ? 'No internet. Check your connection and try again.' : e.message }); }
   }
   // Troca o idioma: guarda a escolha, muda para uma Bíblia do idioma e abre o app na outra língua
   async setLang(l) {
@@ -3277,8 +3558,9 @@ class Component extends DCLogic {
   }
   signOutReal() {
     this._token = ''; clearTimeout(this._syncT); clearTimeout(this._perfT); clearTimeout(this._saveT);
+    try { if (this.state.myUid) localStorage.setItem('bg.esb.' + this.state.myUid, JSON.stringify(this.state.esbocos || [])); } catch (_) {}
     try { localStorage.removeItem('bg.uid'); localStorage.removeItem('bg.me'); } catch (_) {}
-    this.setState({ plStarted: {}, plDone: {}, plPriv: {}, plFriends: {}, hlMap: {}, streak: 0, lidos: {}, plFim: {}, seq: null, myUid: '', meNivel: null, contaSoc: null, cmNaoLidas: 0, cmNotif: null, me: { name: '', user: '', bio: '', church: '', city: '', birth: '', photo: null } });
+    this.setState({ esbocos: [], esbId: null, emailPend: false, plStarted: {}, plDone: {}, plPriv: {}, plFriends: {}, hlMap: {}, streak: 0, lidos: {}, plFim: {}, seq: null, myUid: '', meNivel: null, contaSoc: null, cmNaoLidas: 0, cmNotif: null, me: { name: '', user: '', bio: '', church: '', city: '', birth: '', photo: null } });
     try { localStorage.removeItem('bg.token'); localStorage.setItem('bg.logged', '0'); } catch (_) {}
     this.setState({ auth: 'start', perfil: null, authPass: '', authErr: '' });
   }
@@ -3287,7 +3569,7 @@ class Component extends DCLogic {
     if (!window.confirm('Delete your account and all your data from the server? This cannot be undone.')) return;
     try { await this.bgApi('conta/excluir', 'POST', {}); } catch (_) {}
     try { localStorage.removeItem('bg.data'); localStorage.removeItem('bg.me'); } catch (_) {}
-    this.signOutReal();
+    const uid0 = this.state.myUid; this.signOutReal(); try { localStorage.removeItem('bg.esb.' + uid0); } catch (_) {}
   }
 
   // ---------- Bíblia ----------
@@ -3525,6 +3807,58 @@ class Component extends DCLogic {
       this.setState({ cmPosts: (this.state.cmPosts || []).map(p => p.uid === uid ? { ...p, sigo: j.sigo } : p), contaSoc: { ...(this.state.contaSoc || {}), seguindo: j.seguindo } });
     } catch (e) { this.setState({ cmErr: e.message }); }
   }
+  // toque abre; dois toques curtem, com o coração na tela
+  cmToque(p) {
+    const t = Date.now(), u = this._cmTap;
+    if (u && u.id === p.id && t - u.t < 300) { clearTimeout(u.x); this._cmTap = null; if (!p.curti) this.cmLike(p.id); if (this._token) this.cmCoracao(p.id); return; }
+    this._cmTap = { id: p.id, t, x: setTimeout(() => { this._cmTap = null; this.cmAbre(p.id); }, 300) };
+  }
+  cmCoracao(id) {
+    const el = document.querySelector('[data-burst="' + id + '"]'); if (!el || !el.animate) return;
+    el.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.12)', offset: 0.3 }, { opacity: 1, transform: 'scale(1)', offset: 0.7 }, { opacity: 0, transform: 'scale(1.05)' }], { duration: 800, easing: 'ease-out' });
+  }
+  cmRola(v) { const el = document.querySelector('[data-main-scroll]'); if (!el) return 0; if (v != null) el.scrollTop = v; return el.scrollTop; }
+  cmAbre(id) { if (!this.state.cmOpen && !this.state.cmView) this._cmTopo = this.cmRola(); this.setState({ cmOpen: id, cmDraft: '' }); setTimeout(() => this.cmRola(0), 0); }
+  cmFecha() { this.setState({ cmOpen: null, cmDraft: '' }); if (!this.state.cmView) { const t = this._cmTopo || 0; setTimeout(() => this.cmRola(t), 0); setTimeout(() => this.cmRola(t), 60); } }
+  cmEnvia(p) {
+    const corpo = [p.titulo, p.texto && p.texto.length > 400 ? p.texto.slice(0, 400).replace(/\s+\S*$/, '') + '…' : p.texto, p.ref].filter(Boolean).join('\n\n');
+    const text = (corpo ? '“' + corpo + '”\n' : '') + p.nome + '\n\nGrace Bible\n' + BG_LINK;
+    if (navigator.share) { navigator.share({ text }).catch(() => {}); return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  }
+  // ----- tela cheia: as publicações de cada pessoa passam sozinhas -----
+  stAbre(uid) {
+    const G = (this._cmSts || []).find(g => g.uid === uid); if (!G) return;
+    const v = this.state.stVistos || {}, k = G.posts.findIndex(p => !v[p.id]);
+    this.setState({ stv: { fila: (this._cmSts || []).map(g => ({ uid: g.uid, ids: g.posts.map(p => p.id) })), g: this._cmSts.indexOf(G), i: Math.max(0, k) } }); this.stToca();
+  }
+  stToca() {
+    clearTimeout(this._stT); if (this._stA) { this._stA.onfinish = null; this._stA.cancel(); this._stA = null; }
+    this._stT = setTimeout(() => {
+      const S = this.state.stv; if (!S) return; const id = S.fila[S.g].ids[S.i], v = { ...(this.state.stVistos || {}) };
+      if (!v[id]) { v[id] = 1; const ks = Object.keys(v); ks.slice(0, Math.max(0, ks.length - 400)).forEach(k => delete v[k]); this.setState({ stVistos: v }); try { localStorage.setItem('bg.stv', JSON.stringify(v)); } catch (_) {} }
+      const p = (this.state.cmPosts || []).find(x => x.id === id), el = document.querySelector('[data-st-bar="1"]');
+      if (!el || !el.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      const ms = Math.min(16000, 5000 + (((p && p.texto) || '') + ((p && p.titulo) || '')).length * 35);
+      this._stA = el.animate([{ width: '0%' }, { width: '100%' }], { duration: ms, fill: 'forwards' }); this._stA.onfinish = () => this.stVai(1);
+    }, 40);
+  }
+  stVai(d) {
+    const S = this.state.stv; if (!S) return; let { g, i } = S; i += d;
+    if (i >= S.fila[g].ids.length) { g++; i = 0; if (g >= S.fila.length) return this.stFecha(); }
+    if (i < 0) { if (g > 0) { g--; i = S.fila[g].ids.length - 1; } else i = 0; }
+    this.setState({ stv: { ...S, g, i } }); this.stToca();
+  }
+  stFecha() { clearTimeout(this._stT); if (this._stA) { this._stA.onfinish = null; this._stA.cancel(); this._stA = null; } this.setState({ stv: null }); }
+  stDown(e) { this._stP = { x: e.clientX, y: e.clientY, t: Date.now() }; if (this._stA) this._stA.pause(); }
+  stSolta() { this._stP = null; if (this._stA) this._stA.play(); }
+  stUp(e) {
+    const p = this._stP; this._stP = null; if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (dy > 90 && dy > Math.abs(dx)) return this.stFecha();
+    if (Math.abs(dx) > 60) return this.stVai(dx < 0 ? 1 : -1);
+    if (Date.now() - p.t > 350) return this.stSolta();   // segurou só para ler
+    this.stVai(e.clientX < window.innerWidth * 0.32 ? -1 : 1);
+  }
   cmCompose(pre) {
     if (!this._token) return this.needLogin('Sign in to post in the Community.'); this.setState({ cx: { tipo: 'texto', texto: '', titulo: '', ref: '', ...(pre || {}) }, cxFoto: (pre && pre.foto) || null, cxErr: '' }); }
   async cmPublish() {
@@ -3619,7 +3953,7 @@ class Component extends DCLogic {
     if (!p) { try { p = (await this.bgApi('comunidade/' + id)).post; } catch (e) { return this.setState({ cmErr: 'Post not found.' }); } }
     const list = (this.state.cmPosts || []).some(x => x.id === id) ? this.state.cmPosts : [p].concat(this.state.cmPosts || []);
     const from = this.state.tab;
-    this.setState({ tab: 'comunidade', cmPosts: list, cmOpen: id, cmDraft: '', cmView: null });
+    this.setState({ tab: 'comunidade', cmPosts: list, cmOpen: id, cmDraft: '', cmView: null }); this._cmTopo = 0;
     if (from !== 'comunidade') this.animateNav(from, 'comunidade');
   }
   cmNotifTap(n) {
@@ -3911,9 +4245,9 @@ class Component extends DCLogic {
     let DAYSX = DAYS, dSel = s.day;
     if (APPD) {
       const now = new Date(s.tick || Date.now()), dn = (d) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
-      const ti = (now.getDay() + 6) % 7, wd = new Date(now); if (now.getHours() < 6) wd.setDate(wd.getDate() - 1);
+      const ti = 6, wd = new Date(now); if (now.getHours() < 6) wd.setDate(wd.getDate() - 1);
       const MES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      DAYSX = DOW.map((dow, i) => { const dt = new Date(now); dt.setDate(now.getDate() + i - ti); const k = i === ti ? dn(wd) : dn(dt); return { ...(especialDe(i === ti ? wd : dt) || DAYS[((k % 7) + 7) % 7]), dow, d: dt.getDate(), mes: MES[dt.getMonth()] }; });
+      DAYSX = DOW.map((_, i) => { const dt = new Date(now); dt.setDate(now.getDate() + i - ti); const dow = DOW[(dt.getDay() + 6) % 7]; const k = i === ti ? dn(wd) : dn(dt); return { ...(especialDe(i === ti ? wd : dt) || DAYS[((k % 7) + 7) % 7]), dow, d: dt.getDate(), mes: MES[dt.getMonth()] }; });
       dSel = s.dayAt === now.toDateString() && s.day != null ? s.day : ti;
     }
     const cur = { ...DAYSX[dSel], dateLabel: DAYSX[dSel].dow + ', ' + DAYSX[dSel].d + ' ' + (DAYSX[dSel].mes || 'Dec') };
@@ -3921,7 +4255,7 @@ class Component extends DCLogic {
       bg: i === dSel ? 'var(--accent)' : 'var(--surface)', color: i === dSel ? 'var(--on)' : 'var(--text)' }));
 
     const go = (tab) => () => {
-      const from = this.state.tab;
+      const from = this.state.tab; if (from === 'criar') this.esbAuto();
       this.setState({ tab, flow: -1, share: false, picker: false, vpick: false, sel: {}, criar: 'lista', pl: null, plAll: false, invite: null, post: null, compose: false, cel: null, retro: false, perfil: null, draft: null, cmView: null, cmStack: [], cmOpen: null, ...(tab === 'comunidade' && Date.now() - (this._cmAt || 0) > 20000 ? { cmPosts: null } : {}) });
       if (from !== tab) this.animateNav(from, tab);
       if (tab === 'perfil') setTimeout(() => this.meNivelLoad(), 0);
@@ -4370,13 +4704,15 @@ class Component extends DCLogic {
     const admT = (x) => x ? new Date(x).getTime() : 0, admD = (x) => new Date(x).toLocaleDateString('en-GB');
     const admVisto = (t) => { const d = Date.now() - t; return d < 3600e3 ? 'a few minutes ago' : d < DIA1 ? Math.floor(d / 3600e3) + ' h ago' : 'on ' + admD(t); };
     const admOrd = AD.ord || 'novos';
+    const admVN = {}; if (AD.novo) admL.forEach(u => { const v = u.versao || 'older'; admVN[v] = (admVN[v] || 0) + 1; });
+    const admVers = Object.keys(admVN).length ? ' Versions: ' + Object.keys(admVN).sort((a, b) => b.localeCompare(a, undefined, { numeric: true })).map(v => v + ' (' + admVN[v] + ')').join(', ') + '.' : '';
     const admV = { showAdm: !!s.adm && ehDono, admClose: () => this.setState({ adm: null }), admReload: () => this.admLoad(),
       admStats: [{ v: AD.l ? admL.length : '…', l: 'accounts created' }, { v: AD.l ? admL.filter(u => Date.now() - admT(u.criado) < 7 * DIA1).length : '…', l: 'new in 7 days' },
         AD.novo === false ? { v: admL.filter(u => u.capitulos > 0 || u.planos > 0).length, l: 'have read in the app' } : { v: AD.l ? admL.filter(u => Date.now() - (u.visto || 0) < 7 * DIA1).length : '…', l: 'active in 7 days' }],
-      admNota: AD.err ? AD.err : AD.busy ? 'Loading…' : AD.novo === false ? 'Only people who created an account appear' + (admL.length >= 40 ? ' (the first 40)' : '') + '. Last access and the block button will start working when the app server is updated.' : 'Only people who created an account appear. Those who use the app without signing in are not counted.',
+      admNota: AD.err ? AD.err : AD.busy ? 'Loading…' : AD.novo === false ? 'Only people who created an account appear' + (admL.length >= 40 ? ' (the first 40)' : '') + '. Last access, app version and the block button start working when the app server is updated.' : 'Only people who created an account appear. Those who use the app without signing in are not counted.' + admVers,
       admOrdens: [['novos', 'Newest'], ['leitura', 'Most reading'], ['ativos', 'Most active']].filter(([k]) => k !== 'ativos' || AD.novo).map(([k, l]) => ({ l, on: admOrd === k ? 'true' : 'false', bg: admOrd === k ? 'var(--accent)' : 'var(--icon)', fg: admOrd === k ? 'var(--on)' : 'var(--text)', pick: () => this.setState({ adm: { ...this.state.adm, ord: k } }) })),
       admList: admL.slice().sort((a, b) => admOrd === 'leitura' ? (b.capitulos || 0) - (a.capitulos || 0) : admOrd === 'ativos' ? (b.visto || 0) - (a.visto || 0) : admT(b.criado) - admT(a.criado)).map(u => ({ nome: u.nome + (u.eu ? ' (you)' : ''), cor: u.cor || '#3C6FB4', ini: iniOf(u.nome || '?'),
-        criadoTxt: u.criado ? 'Account created on ' + admD(u.criado) : '', lendo: (u.capitulos || 0) + (u.capitulos === 1 ? ' chapter read' : ' chapters read') + (u.nivel ? ' · ' + u.nivel : ''),
+        criadoTxt: u.criado ? 'Account created on ' + admD(u.criado) : '', verTxt: !AD.novo ? '' : u.versao ? 'Version ' + u.versao + (u.onde ? ' · ' + u.onde : '') : 'Old version (before 1.0.26)', temVer: !!AD.novo, lendo: (u.capitulos || 0) + (u.capitulos === 1 ? ' chapter read' : ' chapters read') + (u.nivel ? ' · ' + u.nivel : ''),
         vistoTxt: u.bloqueado ? 'Blocked' : u.visto ? 'Last access ' + admVisto(u.visto) : '', vistoCor: u.bloqueado ? '#C2513F' : 'var(--accent)',
         pode: !!AD.novo && !u.eu && !u.mestre, bloq: () => this.admBloq(u), bLbl: u.bloqueado ? 'Unblock' : 'Block', bCor: u.bloqueado ? 'var(--accent)' : '#C2513F' })) };
     const meSettings = [
@@ -4419,7 +4755,13 @@ class Component extends DCLogic {
     ];
     const ex = EX[s.tipo];
     const points = Array.from({ length: s.points }, (_, i) => ({ roman: ROM[i] || String(i + 1), ph: ex.pts[i] || 'Point title', dev: ex.dev, aria: 'Title of point ' + (i + 1) }));
-    const myOutlines = [
+    const esbData = (t) => { const d = new Date(t || Date.now()), z = (n) => String(n).padStart(2, '0'); return z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear(); };
+    const esbTodos = (s.esbocos || []).filter(o => o && !o.del), esbDoc = s.criar === 'doc' ? esbTodos.find(o => o.id === s.esbId) : null;
+    const esbLimpa = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), esbQl = esbTodos.length > 5 ? esbLimpa(s.esbQ).trim() : '';
+    this._EXN = EX.map(x => x.name);
+    const myOutlines = (typeof window !== 'undefined' && window.BG_APP) ? esbTodos.filter(o => !esbQl || esbLimpa([o.title, o.base, o.txt, o.intro, ...(o.points || []).map(p => p.t + ' ' + p.d)].join(' ')).includes(esbQl)).map(o => ({ title: o.title || o.base || 'Untitled',
+      pts: o.k === 'd' ? (o.fmt === 'PDF' ? 'PDF' : 'DOC') : ROM[Math.max(1, (o.points || []).filter(p => p.t || p.d).length) - 1] || '', corBg: o.k === 'd' ? (o.fmt === 'PDF' ? '#B4483A' : '#2B5FB3') : 'var(--icon)', corFg: o.k === 'd' ? '#FFFFFF' : 'var(--accent)',
+      sub: 'Created on ' + esbData(o.criado) + (o.base ? ' · ' + o.base : ''), open: () => this.esbAbre(o), pulp: () => this.esbPulpito(o) })) : [
       { pts: 'III', title: 'The grace that is enough for us', sub: '2 Corinthians 12:9 · Topical' },
       { pts: 'IV', title: 'The shepherd who leads', sub: 'Salmos 23 · Expositivo' },
       { pts: 'III', title: 'Vinde a mim', sub: 'Mateus 11:28-30 · Textual' }
@@ -4468,7 +4810,7 @@ class Component extends DCLogic {
     const demo = !APPM && !chData && bk === 18 && chN === 23;
     const VV = chData ? chData.verses : demo ? VX.text : [];
     const hlKey = bk + ':' + chN;
-    const hlCur = (s.hlMap || {})[hlKey] || (bk === 18 && chN === 23 && !s.hlMap ? s.hl : {}) || {};
+    const hlCur = (s.hlMap || {})[hlKey] || (!APPM && bk === 18 && chN === 23 && !s.hlMap ? s.hl : {}) || {};
     const fl = s.flash && s.flash.k === hlKey ? s.flash : null;
     const versesX = VV.map((t, i) => ({ n: i + 1, t, bg: (s.tts && s.ttsV === i + 1) ? 'rgba(77,140,255,0.22)' : (hlCur[i] != null && SW[hlCur[i]]) ? SW[hlCur[i]][0] : (fl && i + 1 >= fl.v1 && i + 1 <= fl.v2) ? 'var(--icon)' : 'transparent',
       deco: s.sel[i] ? 'underline' : 'none', pick: () => this.setState({ sel: { ...this.state.sel, [i]: !this.state.sel[i] }, flash: null }) }));
@@ -4479,7 +4821,7 @@ class Component extends DCLogic {
     const swatchesX = SW.map(([c, label], si) => ({ c: c === 'transparent' ? 'var(--surface)' : c, label, pick: () => {
       const all = { ...(this.state.hlMap || {}) }, h = { ...(all[hlKey] || {}) };
       selX.forEach(i => { if (c === 'transparent') delete h[i]; else h[i] = si; });
-      all[hlKey] = h; this.setState({ hlMap: all, sel: {} }); } }));
+      delete all[hlKey]; if (Object.keys(h).length) all[hlKey] = h; this.setState({ hlMap: all, sel: {} }); } }));
     const chLoading = needBible && !chData && !demo && !chInf.err;
     const fileVer = !!(BGB.FILES[VX.id]);
     const chLoadLabel = fileVer && !(s.dl || {})[VX.id] ? 'Downloading ' + VX.short + ' to read offline… ' + Math.round((chInf.p || 0) * 100) + '%' : 'Loading ' + bookName + ' ' + chN + '…';
@@ -4555,7 +4897,7 @@ class Component extends DCLogic {
           const rng = (arr) => { const o = []; arr.forEach(n => { const l = o[o.length - 1]; if (l && n === l[1] + 1) l[1] = n; else o.push([n, n]); }); return o.map(([a, z]) => a === z ? a : a + '-' + z).join(','); };
           const refSel = st.b != null ? BG_BOOKS[st.b][1] + ' ' + st.c + ':' + rng(selN) : '';
           return { hasSel: !st.devo && sv.length > 0,
-            swatches: SW.map(([c, label], si) => ({ c: c === 'transparent' ? 'var(--surface)' : c, label, pick: () => { const all = { ...(this.state.hlMap || {}) }, k = st.b + ':' + st.c, h = { ...(all[k] || {}) }; selN.forEach(n => { if (c === 'transparent') delete h[n - 1]; else h[n - 1] = si; }); all[k] = h; this.setState({ hlMap: all, prSel: {} }); } })),
+            swatches: SW.map(([c, label], si) => ({ c: c === 'transparent' ? 'var(--surface)' : c, label, pick: () => { const all = { ...(this.state.hlMap || {}) }, k = st.b + ':' + st.c, h = { ...(all[k] || {}) }; selN.forEach(n => { if (c === 'transparent') delete h[n - 1]; else h[n - 1] = si; }); delete all[k]; if (Object.keys(h).length) all[k] = h; this.setState({ hlMap: all, prSel: {} }); } })),
             shareSel: () => this.setState({ share: true, shareN: prS.n, shareMode: 'verse', shareSel: { t: sv.map(x => x.t).join(' '), r: refSel }, prSel: {} }) }; })(),
         ...(() => {
           const frases = (t) => String(t || '').replace(/([.!?…]["”’»)]*)\s+/g, '$1\n').split('\n').map(x => x.trim()).filter(Boolean);
@@ -4669,11 +5011,18 @@ class Component extends DCLogic {
       hasTitulo: !!p.titulo, hasTexto: !!p.texto, hasRef: !!p.ref, img: p.foto ? BG_API + 'foto/' + p.id : '', hasImg: !!p.foto,
       likeFill: p.curti ? '#E0526B' : 'none', likeColor: p.curti ? '#E0526B' : 'var(--text)', likedAria: p.curti ? 'true' : 'false',
       ncom: (p.comentarios || []).length, canFollow: !p.meu, followLbl: p.sigo ? 'Following' : 'Follow', followBg: p.sigo ? 'transparent' : 'var(--accent)', followFg: p.sigo ? 'var(--accent)' : 'var(--on)',
-      like: () => this.cmLike(p.id), open: () => this.setState({ cmOpen: p.id, cmDraft: '' }), follow: () => this.cmFollow(p.uid), del: () => this.cmDelete(p.id), canDel: !!p.meu,
+      like: () => this.cmLike(p.id), open: () => this.cmAbre(p.id), follow: () => this.cmFollow(p.uid), del: () => this.cmDelete(p.id), canDel: !!p.meu,
       coms: (p.comentarios || []).map(c => ({ ...c, ini: iniOf(c.nome), when: quando(c.t) })) });
     const cmAll = (s.cmPosts || []).map(cmView);
+    // cartão de texto: cada publicação sem foto ganha uma paisagem fixa e a frase em destaque
+    const cmArte = (p, cheia) => { const fr = p.titulo || p.texto || p.ref || '', n = fr.length, h = [...String(p.id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), cor = (p.comentarios || []).slice(-1)[0];
+      const longo = n > (cheia ? 520 : 300), resto = p.hasImg ? [p.titulo, p.texto].filter(Boolean).join(' · ') : p.titulo ? p.texto || '' : '';
+      return { cena: h % 22 + 1, semImg: !p.hasImg, frase: fr, fs: (n < 60 ? 27 : n < 130 ? 23 : n < 220 ? 19 : 17) + (cheia ? 2 : 0) + 'px', linhas: cheia ? '15' : '12', alt: p.hasImg ? '125%' : n > 180 ? '118%' : '100%',
+        leg: resto.replace(/\s+/g, ' '), temLeg: !!resto, temLegFoto: p.hasImg && !!resto, temMais: longo || resto.length > 90, pedeSeguir: p.canFollow && !p.sigo,
+        temCurt: p.curtidas > 0, curtTxt: p.curtidas + (p.curtidas === 1 ? ' like' : ' likes'), temCom: !!cor, comTxt: p.ncom === 1 ? 'View 1 comment' : 'View all ' + p.ncom + ' comments', c1n: cor ? cor.nome : '', c1t: cor ? String(cor.texto || '').replace(/\s+/g, ' ') : '',
+        toque: () => this.cmToque(p), enviar: () => this.cmEnvia(p) }; };
     const cmOne = s.cmOpen ? cmAll.filter(p => p.id === s.cmOpen) : [];
-    const cmSeg = (id, label) => ({ id, label, on: CMA === id ? 'true' : 'false', bg: CMA === id ? 'var(--surface)' : 'transparent', fg: CMA === id ? 'var(--text)' : 'var(--muted)', pick: () => this.cmTab(id) });
+    const cmSeg = (id, label) => ({ id, label, on: CMA === id ? 'true' : 'false', bg: CMA === id ? 'var(--surface)' : 'transparent', fg: CMA === id ? 'var(--text)' : 'var(--muted)', linha: CMA === id ? 'var(--text)' : 'transparent', pick: () => { if (CMA !== id) this.cmTab(id); } });
     const cx = s.cx || null;
     const cmEmptyTxt = CMA === 'seguindo' ? 'You are not following anyone yet. Tap “Follow” on the posts in For you.' : CMA === 'fotos' ? 'No photos yet. Be the first to share one!' : 'There are no posts yet. Share a reflection, a verse or a photo.';
 
@@ -4694,17 +5043,24 @@ class Component extends DCLogic {
     const pfV = pf ? { ...pf, ...AV(pf), handle: pf.user ? '@' + pf.user : '', hasBio: !!pf.bio, sub: [pf.igreja, pf.cidade].filter(Boolean).join(' · '), hasSub: !!(pf.igreja || pf.cidade),
       canFollow: !pf.eu && APPM, followLbl: pf.sigo ? 'Following' : 'Follow', followBg: pf.sigo ? 'var(--icon)' : 'var(--accent)', followFg: pf.sigo ? 'var(--text)' : 'var(--on)',
       follow: () => this.cmFollowAny(pf.uid), verSeguidores: () => this.cmPush({ k: 'lista', uid: pf.uid, tipo: 'followers' }), verSeguindo: () => this.cmPush({ k: 'lista', uid: pf.uid, tipo: 'following' }),
-      nivelTxt: pf.nivel + (pf.mestre ? ' · Creator' : ''), barra: pf.proximo ? Math.min(100, Math.round(pf.pontos / pf.proximo * 100)) + '%' : '100%',
+      verLeitura: !!pf.eu || ehDono, nivelTxt: pf.nivel + (pf.mestre ? ' · Creator' : ''), barra: pf.proximo ? Math.min(100, Math.round(pf.pontos / pf.proximo * 100)) + '%' : '100%',
       proxTxt: (pf.capitulos || 0) + ' chapters · ' + (pf.livros || 0) + ' books · ' + (pf.planos || 0) + ' plans · ' + (pf.proximo ? pf.pontos + ' of ' + pf.proximo + ' points' : pf.pontos + ' points') } : null;
     const pPosts = (s.cmPPosts || []).map(cmView);
     // atividade: versículos destacados
+    // só os versículos que a própria pessoa destacou, com o texto; seguidos e da mesma cor viram um item só
     const memV = (typeof BGB !== 'undefined' && BGB.mem && BGB.mem[VX.id]) || null;
     const destaques = [];
     Object.keys(s.hlMap || {}).forEach(k => { const [b, c] = k.split(':').map(Number), h = s.hlMap[k] || {};
-      Object.keys(h).map(Number).sort((a, z) => a - z).forEach(i => { if (BG_BOOKS[b]) destaques.push({ b, c, i, sw: h[i] }); }); });
-    const destaquesV = destaques.slice(-60).reverse().map(d => ({ ref: (enX ? BG_BOOKS[d.b][3] : BG_BOOKS[d.b][1]) + ' ' + d.c + ':' + (d.i + 1),
-      txt: (memV && memV[d.b] && memV[d.b][d.c - 1] && memV[d.b][d.c - 1][d.i]) || 'Tap to open the chapter', cor: (SW[d.sw] && SW[d.sw][0]) || 'var(--tint)',
-      go: () => { const from = this.state.tab; this.posSave(d.b, d.c); this.setState({ tab: 'biblia', bk: d.b, ch: d.c, picker: false, vpick: false, bsearch: false, perfil: null, flash: { k: d.b + ':' + d.c, v1: d.i + 1, v2: d.i + 1 } }); this.animateNav(from, 'biblia'); } }));
+      Object.keys(h).map(Number).sort((a, z) => a - z).forEach(i => { const u = destaques[destaques.length - 1];
+        if (!BG_BOOKS[b] || !SW[h[i]] || SW[h[i]][0] === 'transparent') return;
+        if (u && u.b === b && u.c === c && u.z === i - 1 && u.sw === h[i]) u.z = i; else destaques.push({ b, c, i, z: i, sw: h[i] }); }); });
+    const nDest = destaques.reduce((n, d) => n + d.z - d.i + 1, 0), verDest = s.tab === 'perfil' && s.perfil !== 'editar';
+    const destTxt = (d) => { let L = (memV && memV[d.b] && memV[d.b][d.c - 1]) || null;
+      if (!L && this.chCache) { const j = verDest ? this.needChapter(VX.id, d.b, d.c) : this.chCache[this.chKey(VX.id, d.b, d.c)]; L = j && j.verses; }
+      return L ? L.slice(d.i, d.z + 1).filter(Boolean).join(' ') : ''; };
+    const destaquesV = !verDest ? [] : destaques.slice(-40).reverse().map(d => ({ ref: (enX ? BG_BOOKS[d.b][3] : BG_BOOKS[d.b][1]) + ' ' + d.c + ':' + (d.i + 1) + (d.z > d.i ? '-' + (d.z + 1) : ''),
+      txt: destTxt(d) || 'Loading…', cor: (SW[d.sw] && SW[d.sw][0]) || 'var(--tint)',
+      go: () => { const from = this.state.tab; this.posSave(d.b, d.c); this.setState({ tab: 'biblia', bk: d.b, ch: d.c, picker: false, vpick: false, bsearch: false, perfil: null, flash: { k: d.b + ':' + d.c, v1: d.i + 1, v2: d.z + 1 } }); this.animateNav(from, 'biblia'); } }));
     // voz
     const RATES = [0.75, 1, 1.25, 1.5];
     const vozes = s.tts || s.ttsPanel ? this.ttsVoices() : [];
@@ -4716,7 +5072,7 @@ class Component extends DCLogic {
       themeVars, navX, navY, notchR: s.nr ?? 34, navIconOp: s.nop ?? 1, activeIcon,
       darkOn: noite ? 'true' : 'false', knobX: noite ? '40px' : '0px', sunColor: noite ? 'var(--muted)' : 'var(--on)', moonColor: noite ? 'var(--on)' : 'var(--muted)',
       toggleTheme: () => { const t = noite ? 'Claro' : 'Noite'; this.setState({ theme: t }); try { localStorage.setItem('bg.theme', t); } catch (e) {} },
-      logoH: noite ? 'img/horizontal-fundo-escuro.png' : 'img/horizontal-fundo-claro.png',
+      logoH: noite ? 'img/en-horizontal-fundo-escuro.png' : 'img/en-horizontal-fundo-claro.png',
       contBg: noite ? 'transparent' : 'var(--accent)', contFg: noite ? 'var(--accent)' : 'var(--on)',
       showNav: !inFull && !(s.tab === 'biblia' && !s.picker && selIdx.length > 0), today, cur, days, tabs, steps, flowBars, verses, swatches, books, plans, themes, tipos, points,
       myOutlines, myDevos, devoThumbs, shareThumbs, fontChips, authors,
@@ -4871,11 +5227,19 @@ class Component extends DCLogic {
       openPicker: set({ picker: !s.picker, vpick: false, sel: {} }), closePicker: set({ picker: false }),
       pickAT: set({ nt: false }), pickNT: set({ nt: true }),
       atBg: s.nt ? 'transparent' : '#FFFFFF', ntBg: s.nt ? '#FFFFFF' : 'transparent',
-      toEsboco: () => { const from = this.state.tab; this.setState({ tab: 'criar', criar: 'esboco', base: refFromSel, sel: {}, esbSaved: false }); this.animateNav(from, 'criar'); },
-      newEsboco: set({ criar: 'esboco', base: '', esbSaved: false }),
+      toEsboco: () => { const from = this.state.tab; this.setState({ tab: 'criar', criar: 'esboco', base: refFromSel, sel: {}, esbSaved: false, esbId: null, esbMsg: '', points: 3 }); this.animateNav(from, 'criar'); },
+      newEsboco: set({ criar: 'esboco', base: '', esbSaved: false, esbId: null, esbMsg: '', points: 3 }),
       newDevo: set({ criar: 'devocional', esbSaved: false, devoTitle: '', devoVerse: '' }),
-      backCriar: set({ criar: 'lista' }),
-      saveEsboco: set({ esbSaved: true }),
+      backCriar: () => { this.esbAuto(); this.setState({ criar: 'lista' }); },
+      saveEsboco: (e) => this.saveEsboco(e), esbEdita: () => { if (this.state.esbSaved || this.state.esbMsg) this.setState({ esbSaved: false, esbMsg: '' }); }, esbTemId: !!s.esbId, esbDel: () => this.esbApaga(this.state.esbId),
+      showDoc: s.tab === 'criar' && s.criar === 'doc' && !inFull, docSalvo: s.docSalvo || 'Changes are saved automatically',
+      docEdita: () => { clearTimeout(this._docT); this._docT = setTimeout(() => this.docGrava(), 700); },
+      docPulp: () => { const o = this.docGrava(); if (o) this.esbPulpito(o); }, docInfo: esbDoc ? (esbDoc.fmt || '') + ' · ' + (esbDoc.arq || '') + ' · added on ' + esbData(esbDoc.criado) : '',
+      impLbl: s.impBusy ? 'Reading the file…' : 'Upload Word or PDF', impMsg: s.impMsg || '', hasImpMsg: !!s.impMsg, impArquivo: (e) => this.impArquivo(e),
+      impAccept: '.docx,.pdf,.doc,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      impAntes: (e) => { const N = window.BGNative; if (N && !N.aceitaDocs) { e.preventDefault(); this.setState({ impMsg: 'To upload files, install the latest version of the app.' }); } },
+      esbQtd: APPM && esbTodos.length ? esbTodos.length + (esbTodos.length === 1 ? ' saved' : ' saved') : '', esbTemBusca: esbTodos.length > 5, esbQ: s.esbQ || '', setEsbQ: (e) => this.setState({ esbQ: e.target.value }),
+      esbVazio: APPM && !myOutlines.length, esbVazioTxt: esbTodos.length ? 'No outlines match this search.' : 'Your outlines are kept here, with the date they were created. Create a new one or upload a file.', temDevos: !APPM,
       showUpd: !!(s.upd && s.upd.name), updName: (s.upd && s.upd.name) || '',
       updTitle: ({ perm: 'Just one permission left', down: 'Downloading the update', pronto: 'Almost there', erro: 'It did not work this time', ext: 'Download started' })[(s.upd || {}).st] || 'New version available',
       updText: ({ perm: 'On the screen that opened, turn on “Allow from this source” for Bíblia Graça and come back to the app. The installation continues by itself.',
@@ -4898,10 +5262,10 @@ class Component extends DCLogic {
       pulTime: (() => { const ms = (s.pulAcc || 0) + (s.pulRun ? Date.now() - (s.pulT0 || Date.now()) : 0), t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); })(),
       pulTimerBg: s.pulRun ? '#E2B86B' : 'rgba(255,255,255,0.08)', pulTimerFg: s.pulRun ? '#0A1C38' : '#F4EFE6',
       pulTimerIcon: s.pulRun ? 'M8 5v14M16 5v14' : 'M7 4l13 8-13 8z', pulTimerAria: s.pulRun ? 'Pause timer' : 'Start timer',
-      pul: s.pul ? { tipo: s.pul.tipo, title: s.pul.title, base: s.pul.base, sections: [
+      pul: s.pul ? { tipo: s.pul.tipo, title: s.pul.title || 'Untitled', base: s.pul.base, sections: s.pul.secs ? s.pul.secs.map(x => ({ label: '', head: x.head, text: x.text, bar: x.head ? '#E2B86B' : '#3A5A8C' })) : [
         { label: 'Introduction', head: '', text: s.pul.intro, bar: '#3A5A8C' }
       ].concat(s.pul.points.map(p => ({ label: 'Point ' + p.n, head: p.t, text: p.d, bar: '#E2B86B' }))).concat([
-        { label: 'Application', head: '', text: s.pul.apl, bar: '#3A5A8C' }, { label: 'Conclusion and appeal', head: '', text: s.pul.concl, bar: '#3A5A8C' }]) }
+        { label: 'Application', head: '', text: s.pul.apl, bar: '#3A5A8C' }, { label: 'Conclusion and appeal', head: '', text: s.pul.concl, bar: '#3A5A8C' }]).filter(x => x.head || x.text) }
         : { tipo: '', title: '', base: '', sections: [] },
 
       saveLabel: s.esbSaved ? 'Saved ✓' : 'Save',
@@ -4921,8 +5285,8 @@ class Component extends DCLogic {
       verses: versesX, swatches: swatchesX, selLabel: selRef,
       showSheet: s.tab === 'biblia' && !inFull && !s.picker && !s.vpick && !s.bsearch && selX.length > 0 && !s.pr,
       showNav: !inFull && !s.pr && !s.plAsk && !s.lembAsk && !(s.tab === 'biblia' && !s.picker && selX.length > 0),
-      toEsboco: () => { const from = this.state.tab; this.setState({ tab: 'criar', criar: 'esboco', base: selRef, sel: {}, esbSaved: false }); this.animateNav(from, 'criar'); },
-      copySel: () => { const t = '“' + selText + '” ' + selRef + ' (' + VX.abbr + ')'; try { navigator.clipboard.writeText(t).then(() => this.setState({ sel: {}, bMsg: 'Verse copied ✓' }), () => this.setState({ bMsg: 'Could not copy.' })); } catch (_) { this.setState({ bMsg: 'Could not copy.' }); } },
+      toEsboco: () => { const from = this.state.tab; this.setState({ tab: 'criar', criar: 'esboco', base: selRef, sel: {}, esbSaved: false, esbId: null, esbMsg: '', points: 3 }); this.animateNav(from, 'criar'); },
+      copySel: () => { const t = '“' + selText + '”\n' + selRef + ' (' + VX.abbr + ')\n\nGrace Bible\n' + BG_LINK; try { navigator.clipboard.writeText(t).then(() => this.setState({ sel: {}, bMsg: 'Verse copied ✓' }), () => this.setState({ bMsg: 'Could not copy.' })); } catch (_) { this.setState({ bMsg: 'Could not copy.' }); } },
       openShareSel: () => this.setState({ share: true, shareN: 0, shareMode: 'verse', shareSel: { t: selText, r: selRef }, sel: {} }),
       openShare: () => this.setState({ share: true, shareN: 0, shareMode: 'verse', shareSel: null }),
       closeShare: () => this.setState({ share: false, shareMsg: '', shareSel: null }), shareZ: s.pr ? 13 : 5,
@@ -4992,6 +5356,12 @@ class Component extends DCLogic {
       authPass: s.authPass || '', setAuthPass: (e) => this.setState({ authPass: e.target.value, authErr: '' }),
       authPassType: s.authShow ? 'text' : 'password', authShowLbl: s.authShow ? 'Hide' : 'Show', authToggleShow: () => this.setState({ authShow: !this.state.authShow }),
       authErr: s.authErr || '', hasAuthErr: !!s.authErr,
+      authCod: s.auth === 'cod', podeEsqueci: APPM && !!s.mailOn && !authCriar, esqueciGo: () => this.codAbre('esqueci'),
+      codVolta: () => this.setState({ auth: s.codModo === 'confirma' ? null : 'email', authErr: '', codMsg: '' }), codPedeEmail: s.codModo === 'esqueci', codPedeCod: s.codModo !== 'esqueci', codPedeSenha: s.codModo === 'nova', codDepois: s.codModo === 'confirma',
+      codTit: s.codModo === 'esqueci' ? 'Forgot your password?' : s.codModo === 'nova' ? 'Create a new password' : 'Confirm your email',
+      codTxt: s.codModo === 'esqueci' ? 'Enter your account email. We will send you a code to create a new password.' : s.codModo === 'nova' ? 'If there is an account for ' + (s.authEmail || '').trim() + ', the code arrives in moments. It is valid for 30 minutes.' : 'We sent a 6-digit code to ' + ((s.me && s.me.email) || (s.authEmail || '').trim()) + '. It is valid for 30 minutes.',
+      codV: s.codV || '', setCodV: (e) => this.setState({ codV: e.target.value.replace(/\D/g, '').slice(0, 6), authErr: '' }), codMsg: s.codMsg || '', hasCodMsg: !!s.codMsg, codGo: () => this.codManda(), codDeNovo: () => this.codPede(),
+      codLbl: s.authBusy ? 'Please wait…' : s.codModo === 'esqueci' ? 'Send code' : s.codModo === 'nova' ? 'Save password and sign in' : 'Confirm', emailPend: APPM && !!s.emailPend, confirmaGo: () => { this.codAbre('confirma'); },
       authGo: () => this.authSubmit(), authKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.authSubmit(); } },
       authGoLbl: s.authBusy ? 'Please wait…' : authCriar ? 'Create account' : 'Sign in', authBusyOp: s.authBusy ? '0.7' : '1',
       authSendBg: 'var(--accent)',
@@ -5021,7 +5391,7 @@ class Component extends DCLogic {
       cmHasMore: !!s.cmMore && !s.cmBusy, cmMoreGo: () => this.cmLoad(CMA, true),
       cmReload: () => { this.setState({ cmErr: '' }); this.cmLoad(CMA); },
       cmSoc: (soc.seguindo || 0) + ' following · ' + (soc.seguidores || 0) + ' followers',
-      cmClose: () => this.setState({ cmOpen: null, cmDraft: '' }),
+      cmClose: () => this.cmFecha(),
       cmDraft: s.cmDraft || '', setCmDraft: (e) => this.setState({ cmDraft: e.target.value }),
       cmSend: () => s.cmOpen && this.cmComment(s.cmOpen), cmSendLbl: s.cmSending ? '…' : 'Send',
       cmNew: () => this.cmCompose({ tipo: 'texto' }), cmNewFoto: () => this.cmCompose({ tipo: 'foto' }),
@@ -5053,14 +5423,28 @@ class Component extends DCLogic {
       cmListaTitulo: CV && CV.k === 'busca' ? 'Search people' : CV && CV.tipo === 'seguidores' ? 'Followers' : 'Following',
       cmIsBusca: !!CV && CV.k === 'busca',
       cmQ: s.cmQ || '', setCmQ: (e) => this.cmBuscar(e.target.value),
-      cmPessoas: (s.cmPessoas || []).map(pessoaV), cmPessoasVazio: Array.isArray(s.cmPessoas) && !s.cmPessoas.length, cmPessoasLoad: s.cmPessoas == null,
+      cmPessoas: (CV && CV.k === 'busca' && !(s.cmQ || '').trim() && !ehDono ? (s.cmPessoas || []).slice(0, 8) : (s.cmPessoas || [])).map(pessoaV), cmPessoasVazio: Array.isArray(s.cmPessoas) && !s.cmPessoas.length, cmPessoasLoad: s.cmPessoas == null,
       cmPessoasVazioTxt: CV && CV.k === 'busca' ? 'No one found with that name.' : 'No one here yet.',
       cmOpenBusca: () => this.cmPush({ k: 'busca' }), cmOpenNotif: () => { if (!this._token) return this.needLogin('Sign in to see your notifications.'); this.cmPush({ k: 'notif' }); },
       cmNaoLidas: s.cmNaoLidas || 0, hasNaoLidas: !!s.cmNaoLidas, cmNaoLidasTxt: s.cmNaoLidas > 9 ? '9+' : String(s.cmNaoLidas || ''),
       cmNotif: (s.cmNotif || []).map(notifV), cmNotifVazio: Array.isArray(s.cmNotif) && !s.cmNotif.length,
       pfV, hasPf: !!pfV, pfLoad: !pfV && !s.cmPErr, pfErr: s.cmPErr || '', hasPfErr: !!s.cmPErr,
       pPosts, pFotos: pPosts.filter(p => p.hasImg), pTextos: pPosts.filter(p => !p.hasImg), pVazio: Array.isArray(s.cmPPosts) && !s.cmPPosts.length,
-      cmPosts: cmAll.map(p => ({ ...p, ...AV(p), openAutor: () => this.cmPush({ k: 'perfil', uid: p.uid }), selo: !!p.mestre })),
+      cmEsq: !!s.cmBusy && !(s.cmPosts || []).length, cmMaisBusy: !!s.cmBusy && !!(s.cmPosts || []).length, cmFim: CMA !== 'fotos' && !s.cmBusy && !s.cmMore && !s.cmErr && cmAll.length > 3,
+      cmHasMore: false,
+      stHojeN: cur.n || 1, stEu: { ini: iniOf((s.me && s.me.name) || 'You'), cor: '#0B3B81', avImg: (s.me && s.me.photo) || '', avHas: !!(s.me && s.me.photo), avNo: !(s.me && s.me.photo) },
+      ...(() => {
+        const g = []; cmAll.forEach(p => { let u = g.find(x => x.uid === p.uid); if (!u) { if (g.length >= 15) return; u = { ...AV(p), uid: p.uid, nome: p.nome, posts: [] }; g.push(u); } if (u.posts.length < 6) u.posts.push(p); });
+        const V = s.stVistos || {}; g.forEach(u => { u.posts.sort((a, b) => a.t - b.t); u.novo = u.posts.some(p => !V[p.id]); });
+        const ord = [...g.filter(u => u.novo), ...g.filter(u => !u.novo)]; this._cmSts = ord;
+        const S = s.stv, id = S && S.fila[S.g] && S.fila[S.g].ids[S.i], P = id && cmAll.find(p => p.id === id);
+        const vz = { nome: '', semImg: false, hasImg: false, hasRef: false, avNo: true, avHas: false, cena: 1 };
+        return { cmSts: ord.map(u => ({ ...u, curto: String(u.nome).split(' ')[0], anel: u.novo ? 'linear-gradient(135deg, #F3D9A4, #6F9FE8 55%, #2B5FB3)' : 'var(--line)', nomeCor: u.novo ? 'var(--text)' : 'var(--muted)', open: () => this.stAbre(u.uid) })),
+          showSt: !!P, stV: P ? { ...P, ...AV(P), ...cmArte(P, true), likeCorEsc: P.curti ? '#FF7088' : '#FFFFFF', veu: P.hasImg ? 'linear-gradient(180deg, rgba(5,13,26,0.55) 0%, rgba(5,13,26,0) 22%, rgba(5,13,26,0) 62%, rgba(5,13,26,0.8) 100%)' : 'linear-gradient(180deg, rgba(5,13,26,0.6), rgba(5,13,26,0.55) 50%, rgba(5,13,26,0.75))' } : vz,
+          stBars: P ? S.fila[S.g].ids.map((_, i) => ({ on: i === S.i ? '1' : '0', w: i < S.i ? '100%' : '0%' })) : [], stDown: (e) => this.stDown(e), stUp: (e) => this.stUp(e), stSolta: () => this.stSolta(), stFechar: () => this.stFecha(),
+          stPerfil: () => { if (P) { this.stFecha(); this.cmPush({ k: 'perfil', uid: P.uid }); } }, stComenta: () => { if (P) { this.stFecha(); this.cmAbre(P.id); } }, stEnviar: () => { if (this._stA) this._stA.pause(); if (P) this.cmEnvia(P); }, stComLbl: P && P.ncom ? 'View comments (' + P.ncom + ')' : 'Comment…' };
+      })(),
+      cmPosts: cmAll.map(p => ({ ...p, ...AV(p), ...cmArte(p), openAutor: () => this.cmPush({ k: 'perfil', uid: p.uid }), selo: !!p.mestre })),
       cmOne: cmOne.map(p => ({ ...p, ...AV(p), openAutor: () => this.cmPush({ k: 'perfil', uid: p.uid }), selo: !!p.mestre })),
       cmReloadGo: () => { this.setState({ cmPosts: null, cmErr: '' }); this.cmLoad(CMA); },
       // sino do Início
@@ -5079,7 +5463,7 @@ class Component extends DCLogic {
       nivInfo: !!s.nivInfo, nivInfoAria: s.nivInfo ? 'true' : 'false', nivInfoLbl: s.nivInfo ? 'Close explanation' : 'How to level up ›', nivInfoToggle: () => this.setState({ nivInfo: !s.nivInfo }),
       nivPontos: [{ l: 'Chapter read', v: '+2' }, { l: 'Complete book of the Bible', v: '+50' }, { l: 'Plan day completed', v: '+3' }, { l: 'Plan completed', v: '+100' }, { l: 'Community post', v: '+5' }, { l: 'Like received', v: '+1' }, { l: 'Comment received', v: '+2' }, { l: 'New follower', v: '+3' }],
       nivNiveis: [['Seed', 'start'], ['Sprout', '25 points'], ['Disciple', '400 points'], ['Servant', '1,500 points'], ['Leader', '4,500 points'], ['Master', '10,000 points + whole Bible read']].map(([l, v]) => ({ l, v, w: s.meNivel && s.meNivel.nivel === l ? 800 : 500 })),
-      destaquesV, hasDestaques: destaquesV.length > 0, semDestaques: !destaquesV.length, nDestaques: destaquesV.length + (destaquesV.length === 1 ? ' verse' : ' verses'),
+      destaquesV, hasDestaques: destaquesV.length > 0, semDestaques: !destaquesV.length, nDestaques: nDest + (nDest === 1 ? ' verse' : ' verses'),
       // voz
       showTtsBar: !!s.tts || !!s.ttsPanel,
       ...(() => {
