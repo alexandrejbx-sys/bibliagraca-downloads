@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071224">
+<meta name="robots" content="noindex, nofollow">
+<title>Bíblia Graça</title>
+<meta name="description" content="Bíblia, devocionais, planos de leitura e comunidade. Gratuito e sem anúncios.">
+<link rel="apple-touch-icon" href="ios/icone-180.png">
+<link href="ios/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root { --bg: #071224; --card: #0E2140; --line: rgba(255,255,255,0.10); --text: #F4F1EA; --muted: #A9B4C7; --accent: #8DB4FF; --gold: #F3D9A4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(180deg, #123668 0px, var(--bg) 360px); color: var(--text); font-family: Manrope, system-ui, -apple-system, sans-serif; min-height: 100vh; }
+  main { max-width: 460px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 22px; }
+  .logo { width: 190px; height: auto; display: block; }
+  h1 { font-family: Lora, Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.2; margin: 6px 0 0; }
+  p { margin: 0; line-height: 1.6; color: var(--muted); font-size: 15px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .tag { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: var(--gold); }
+  ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; counter-reset: p; }
+  li { display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.5; }
+  li::before { counter-increment: p; content: counter(p); flex: none; width: 30px; height: 30px; border-radius: 999px; background: var(--accent); color: #071224; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  b { color: var(--text); }
+  .ico { display: inline-flex; vertical-align: -4px; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 6px; background: rgba(141,180,255,0.16); color: var(--accent); }
+  .btn { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 999px; background: var(--accent); color: #071224; font-weight: 800; font-size: 16px; text-decoration: none; }
+  .btn.alt { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .aviso { font-size: 13px; padding: 12px 14px; border-radius: 14px; background: rgba(243,217,164,0.10); color: var(--gold); line-height: 1.5; display: none; }
+  .foot { font-size: 12px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="ios/img/horizontal-fundo-escuro.png" alt="Bíblia Graça">
+  <div>
+    <h1>Baixe o Bíblia Graça</h1>
+    <p style="margin-top: 10px">Bíblia, devocionais, planos de leitura e a comunidade. Gratuito e sem anúncios.</p>
+  </div>
+
+  <section class="card" id="iphone">
+    <span class="tag">iPhone e iPad</span>
+    <div class="aviso" id="naoSafari">Abra este link no <b>Safari</b>. Em outros navegadores o iPhone não deixa instalar.</div>
+    <ol>
+      <li><span>Toque em <b>Abrir o app</b> logo abaixo.</span></li>
+      <li><span>Toque no botão <b>Compartilhar</b> <span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span> do Safari, na barra de baixo.</span></li>
+      <li><span>Role e escolha <b>Adicionar à Tela de Início</b>, depois toque em <b>Adicionar</b>.</span></li>
+      <li><span>Abra o <b>Bíblia Graça</b> pelo ícone na tela do iPhone e entre na sua conta.</span></li>
+    </ol>
+    <a class="btn" href="ios/">Abrir o app</a>
+    <p style="font-size: 13px">As atualizações chegam sozinhas: é só abrir o app.</p>
+  </section>
+
+  <section class="card" id="android">
+    <span class="tag">Android</span>
+    <p>Baixe o instalador e toque nele para instalar. Se o celular pedir, permita instalar apps desta fonte.</p>
+    <a class="btn alt" id="apk" href="#">Baixar para Android</a>
+  </section>
+
+  <p class="foot">Bíblia Graça · gratuito</p>
+</main>
+<script>
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && /CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|WhatsApp/.test(ua)) document.getElementById('naoSafari').style.display = 'block';
+  if (/Android/.test(ua)) { var a = document.getElementById('android'); a.parentNode.insertBefore(a, document.getElementById('iphone')); }
+  // quem usa o aparelho em outro idioma que não o português vê a página em inglês
+  var EN = !/^pt/i.test(navigator.language || 'pt');
+  if (EN) { document.documentElement.lang = 'en'; document.title = 'Grace Bible'; var T = { 'Baixe o Bíblia Graça': 'Get Grace Bible', 'Bíblia, devocionais, planos de leitura e a comunidade. Gratuito e sem anúncios.': 'Bible, devotionals, reading plans and community. Free and with no ads.', 'iPhone e iPad': 'iPhone and iPad', 'Abra este link no': 'Open this link in', '. Em outros navegadores o iPhone não deixa instalar.': '. iPhone does not allow installing from other browsers.', 'Toque em': 'Tap', 'Abrir o app': 'Open the app', 'logo abaixo.': 'just below.', 'Toque no botão': 'Tap the', 'Compartilhar': 'Share', 'Role e escolha': 'Scroll and choose', 'Adicionar à Tela de Início': 'Add to Home Screen', ', depois toque em': ', then tap', 'Adicionar': 'Add', 'Abra o': 'Open', 'Bíblia Graça': 'Bíblia Graça', 'pelo ícone na tela do iPhone e entre na sua conta.': 'from the icon on your iPhone and sign in.', 'As atualizações chegam sozinhas: é só abrir o app.': 'Updates arrive by themselves: just open the app.', 'Baixe o instalador e toque nele para instalar. Se o celular pedir, permita instalar apps desta fonte.': 'Download the installer and tap it to install. If your phone asks, allow installing apps from this source.', 'Baixar para Android': 'Download for Android', 'Bíblia Graça · gratuito': 'Grace Bible · free' };
+    var w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), nd; while ((nd = w.nextNode())) { var k = nd.nodeValue.trim(); if (T[k]) nd.nodeValue = nd.nodeValue.replace(k, T[k]); }
+    var lg = document.querySelector('.logo'); lg.src = 'ios/img/en-horizontal-fundo-escuro.png'; lg.alt = 'Grace Bible'; }
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+    if (v && v.apk && v.apk.file) { var b = document.getElementById('apk'); b.href = v.apk.url || v.apk.file; b.textContent = (EN ? 'Download for Android · ' : 'Baixar para Android · ') + v.apk.versionName; }
+    else document.getElementById('android').style.display = 'none';
+  }).catch(function () { document.getElementById('android').style.display = 'none'; });
+</script>
+</body>
+</html>
