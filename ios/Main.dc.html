@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Bíblia Graça</title>
+<!-- © 2026 Bíblia Graça. Todos os direitos reservados. Proibida a cópia ou redistribuição deste app sem autorização por escrito. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bibliagraca-62c66c9b.netlify.app; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' data: blob: https://bibliagraca-62c66c9b.netlify.app https://alexandrejbx-sys.github.io https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.getbible.net https://fums.api.bible; object-src 'none'; frame-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071224">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +14,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.28";try{if(!window.BG_LANG&&localStorage.getItem("bg.lang")==="en")location.replace("en.html"+location.search+location.hash)}catch(e){}(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
+<script>window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.29";try{if(!window.BG_LANG&&localStorage.getItem("bg.lang")==="en")location.replace("en.html"+location.search+location.hash)}catch(e){}(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
 <script src="abertura.js"></script>
 <script src="conteudo.js"></script>
 <style>html{background:#071224;box-sizing:border-box;padding-top:var(--saT,0);padding-bottom:var(--saB,0);height:100%;overscroll-behavior:none}body{margin:0;background:#071224;overflow:hidden;height:100%;zoom:var(--appZ,1);overscroll-behavior:none;-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}</style>
@@ -196,7 +198,7 @@ input,textarea{font-family:inherit}
       </sc-if>
       <input type="email" aria-label="E-mail" autocomplete="email" inputmode="email" value="{{ authEmail }}" onInput="{{ setAuthEmail }}" placeholder="seu@email.com" style="height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 16px; color: var(--text); background: var(--surface)">
       <div style="position: relative">
-        <input type="{{ authPassType }}" aria-label="Senha" autocomplete="current-password" value="{{ authPass }}" onInput="{{ setAuthPass }}" onKeyDown="{{ authKey }}" placeholder="Senha (mín. 6 caracteres)" style="width: 100%; box-sizing: border-box; height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 84px 0 18px; font-size: 16px; color: var(--text); background: var(--surface)">
+        <input type="{{ authPassType }}" aria-label="Senha" autocomplete="current-password" value="{{ authPass }}" onInput="{{ setAuthPass }}" onKeyDown="{{ authKey }}" placeholder="{{ authPh }}" style="width: 100%; box-sizing: border-box; height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 84px 0 18px; font-size: 16px; color: var(--text); background: var(--surface)">
         <button onClick="{{ authToggleShow }}" style="position: absolute; right: 6px; top: 5px; height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--accent); font-size: 13px; font-weight: 700">{{ authShowLbl }}</button>
       </div>
       <sc-if value="{{ hasAuthErr }}" hint-placeholder-val="{{ false }}">
@@ -220,7 +222,7 @@ input,textarea{font-family:inherit}
       <div style="font-size: 15px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere">{{ codTxt }}</div>
       <sc-if value="{{ codPedeEmail }}" hint-placeholder-val="{{ false }}"><input type="email" aria-label="E-mail" autocomplete="email" inputmode="email" value="{{ authEmail }}" onInput="{{ setAuthEmail }}" placeholder="seu@email.com" style="height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 16px; color: var(--text); background: var(--surface)"></sc-if>
       <sc-if value="{{ codPedeCod }}" hint-placeholder-val="{{ true }}"><input type="text" aria-label="Código de 6 números" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="{{ codV }}" onInput="{{ setCodV }}" placeholder="000000" style="height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 26px; font-weight: 800; letter-spacing: 0.3em; text-align: center; color: var(--text); background: var(--surface)"></sc-if>
-      <sc-if value="{{ codPedeSenha }}" hint-placeholder-val="{{ false }}"><input type="password" aria-label="Senha nova" autocomplete="new-password" value="{{ authPass }}" onInput="{{ setAuthPass }}" placeholder="Senha nova (mín. 6 caracteres)" style="height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 16px; color: var(--text); background: var(--surface)"></sc-if>
+      <sc-if value="{{ codPedeSenha }}" hint-placeholder-val="{{ false }}"><input type="password" aria-label="Senha nova" autocomplete="new-password" value="{{ authPass }}" onInput="{{ setAuthPass }}" placeholder="Senha nova (mín. 8 caracteres)" style="height: 54px; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 18px; font-size: 16px; color: var(--text); background: var(--surface)"></sc-if>
       <sc-if value="{{ hasAuthErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 14px; line-height: 1.4; color: #E0705E; font-weight: 600">{{ authErr }}</div></sc-if>
       <sc-if value="{{ hasCodMsg }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 14px; line-height: 1.4; color: var(--accent); font-weight: 600">{{ codMsg }}</div></sc-if>
       <button onClick="{{ codGo }}" style="flex: none; height: 54px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); font-size: 16px; font-weight: 700; opacity: {{ authBusyOp }}">{{ codLbl }}</button>
@@ -3648,12 +3650,18 @@ class Component extends DCLogic {
     try { localStorage.removeItem('bg.token'); } catch (_) {}
     this.setState({ auth: 'email', authMode: 'entrar', authErr: msg || '', authBusy: false, cx: null, cxBusy: false, cmSending: false });
   }
+  // o que vem de outras pessoas só entra na tela como texto simples (um nome adulterado não pode travar o app de todos)
+  soTexto(o, n) {
+    const T = { nome: 80, user: 40, titulo: 200, texto: 4000, ref: 120, bio: 600, igreja: 160, cidade: 160, cor: 20, trecho: 200, plano: 60, tipo: 20, nivel: 30, id: 60, uid: 60, versao: 20, onde: 20 }; n = n || 0;
+    if (Array.isArray(o)) return n > 6 ? [] : o.filter(x => x != null).map(x => this.soTexto(x, n + 1)); if (!o || typeof o !== 'object') return o;
+    const r = {}; Object.keys(o).forEach(k => { const v = o[k]; r[k] = T[k] && v != null ? (typeof v === 'string' ? v.slice(0, T[k]) : typeof v === 'number' ? String(v) : '') : v && typeof v === 'object' ? (n > 6 ? null : this.soTexto(v, n + 1)) : v; }); return r;
+  }
   async bgApi(path, method, body) {
     const r = await fetch(BG_API + path, { method: method || 'GET', headers: { 'Content-Type': 'application/json', ...(this._token ? { Authorization: 'Bearer ' + this._token } : {}) }, body: body ? JSON.stringify(body) : undefined });
     const j = await r.json().catch(() => ({}));
     if (r.status === 401 && !/^conta\//.test(path)) { this.needLogin(j.codigo === 'bloqueado' ? j.erro : this._token ? 'Sua sessão expirou. Entre de novo para continuar.' : 'Entre na sua conta para continuar.'); const e = new Error('Entre na sua conta.'); e.status = 401; e.login = true; throw e; }
-    if (!r.ok) { const e = new Error(j.erro || 'Sem conexão com o servidor.'); e.status = r.status; throw e; }
-    return j;
+    if (!r.ok) { const e = new Error(typeof j.erro === 'string' ? j.erro : 'Sem conexão com o servidor.'); e.status = r.status; throw e; }
+    return /^(eu|conta\/)/.test(path) ? j : this.soTexto(j);
   }
   bgApplyConta(j) {
     const p = j.perfil || {}, d = j.dados || {};
@@ -3712,7 +3720,7 @@ class Component extends DCLogic {
     const email = (s.authEmail || '').trim(), senha = s.authPass || '', nome = (s.authName || '').trim();
     if (criar && !nome) return this.setState({ authErr: 'Informe seu nome.' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return this.setState({ authErr: 'Digite um e-mail válido.' });
-    if (senha.length < 6) return this.setState({ authErr: 'A senha precisa ter pelo menos 6 caracteres.' });
+    if (senha.length < (criar ? 8 : 6)) return this.setState({ authErr: criar ? 'A senha precisa ter pelo menos 8 caracteres.' : 'E-mail ou senha incorretos.' });
     this.setState({ authBusy: true, authErr: '' });
     try {
       const d = {}; (this._persistKeys || []).forEach(k => { if (this.state[k] !== undefined) d[k] = this.state[k]; });
@@ -3742,7 +3750,7 @@ class Component extends DCLogic {
     const s = this.state, m = s.codModo, codigo = (s.codV || '').replace(/\D/g, ''); if (s.authBusy) return;
     if (m === 'esqueci') return this.codPede();
     if (codigo.length !== 6) return this.setState({ authErr: 'Digite os 6 números que chegaram no e-mail.' });
-    if (m === 'nova' && (s.authPass || '').length < 6) return this.setState({ authErr: 'A senha precisa ter pelo menos 6 caracteres.' });
+    if (m === 'nova' && (s.authPass || '').length < 8) return this.setState({ authErr: 'A senha precisa ter pelo menos 8 caracteres.' });
     this.setState({ authBusy: true, authErr: '', codMsg: '' });
     try {
       if (m === 'confirma') { await this.bgApi('conta/confirmar', 'POST', { codigo }); this.setState({ auth: null, authBusy: false, emailPend: false, codV: '', bMsg: '' }); return; }
@@ -5649,6 +5657,7 @@ class Component extends DCLogic {
       authEntrarBg: !authCriar ? 'var(--surface)' : 'transparent', authCriarBg: authCriar ? 'var(--surface)' : 'transparent',
       authName: s.authName || '', setAuthName: (e) => this.setState({ authName: e.target.value, authErr: '' }),
       authPass: s.authPass || '', setAuthPass: (e) => this.setState({ authPass: e.target.value, authErr: '' }),
+      authPh: s.authMode === 'criar' ? 'Senha (mín. 8 caracteres)' : 'Senha',
       authPassType: s.authShow ? 'text' : 'password', authShowLbl: s.authShow ? 'Ocultar' : 'Mostrar', authToggleShow: () => this.setState({ authShow: !this.state.authShow }),
       authErr: s.authErr || '', hasAuthErr: !!s.authErr,
       authCod: s.auth === 'cod', podeEsqueci: APPM && !!s.mailOn && !authCriar, esqueciGo: () => this.codAbre('esqueci'),
