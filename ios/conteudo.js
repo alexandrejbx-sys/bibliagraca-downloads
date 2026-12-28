@@ -280,5 +280,15 @@ HEB.12.2|ἀρχή + ἄγω · arché + ágo|começo + conduzir|beginning + to 
     [21, SP, 'Em toda a sua agonia, em todo o seu arrependimento pela culpa, olhe para Cristo e encontre perdão.', 'In all thine agony, in all thy repentance for thy guilt, look unto Christ, and find pardon.'],
     [4, SP, 'Quem quer crescer forte precisa se ajoelhar muitas vezes diante do trono da graça.', 'He who would grow strong must often kneel at the throne of grace.']
   ].map(function (x) { return { n: x[0], author: x[1][0], source: x[1][1], text: '“' + L(x[2], x[3]) + '”' }; });
-  window.BG_EXTRA = { notas: notas, planos: planos, devos: devos, frases: frases };
+  // Festa ao concluir um plano
+  var festa = { tit: L('Parabéns!', 'Well done!'), frases: [
+    L('Você foi até o fim! Cada dia de leitura foi uma semente, e olha só o que nasceu.', 'You made it to the end! Every day of reading was a seed, and look what has grown.'),
+    L('Que alegria! O céu gosta de festa, e hoje a festa é com você.', 'What joy! Heaven loves a celebration, and today it is with you.'),
+    L('Missão cumprida! Você não caminhou só: Deus esteve em cada página.', 'Mission accomplished! You did not walk alone: God was there on every page.'),
+    L('Você floresceu! A Palavra que entrou em você não volta vazia.', 'You bloomed! The Word that went into you does not return empty.'),
+    L('Pode comemorar! Deus se alegra com você, e não só com o que você faz.', 'Go ahead and celebrate! God rejoices over you, not just over what you do.'),
+    L('Que caminhada linda! Aquele que começou a boa obra em você vai completá-la.', 'What a beautiful journey! He who began a good work in you will complete it.'),
+    L('Você conseguiu! A graça que trouxe você até aqui vai junto no próximo passo.', 'You did it! The grace that brought you here goes with you into the next step.')
+  ] };
+  window.BG_EXTRA = { festa: festa, notas: notas, planos: planos, devos: devos, frases: frases };
 })();
