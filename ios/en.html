@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>window.BG_LANG="en";window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.29";try{if(!window.BG_LANG&&localStorage.getItem("bg.lang")==="en")location.replace("en.html"+location.search+location.hash)}catch(e){}(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
+<script>window.BG_LANG="en";window.BG_APP=true;window.BG_WEB=true;window.BG_VERSION="1.0.30";try{if(!window.BG_LANG&&localStorage.getItem("bg.lang")==="en")location.replace("en.html"+location.search+location.hash)}catch(e){}(function(){function sa(){var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";document.documentElement.appendChild(d);var c=getComputedStyle(d),t=parseFloat(c.paddingTop)||0,b=parseFloat(c.paddingBottom)||0;d.remove();return[t,b];}function fit(){var s=sa(),z=window.innerWidth/390,r=document.documentElement.style;r.setProperty("--appZ",z);r.setProperty("--saT",s[0]+"px");r.setProperty("--saB",s[1]+"px");r.setProperty("--appH",((window.innerHeight-s[0]-s[1])/z)+"px");}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});})();</script>
 <script src="abertura.js"></script>
 <script src="conteudo.js"></script>
 <style>html{background:#071224;box-sizing:border-box;padding-top:var(--saT,0);padding-bottom:var(--saB,0);height:100%;overscroll-behavior:none}body{margin:0;background:#071224;overflow:hidden;height:100%;zoom:var(--appZ,1);overscroll-behavior:none;-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}</style>
@@ -137,7 +137,7 @@ input,textarea{font-family:inherit}
 <sc-if value="{{ showAuth }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 11; background: var(--bg); color: var(--text); display: flex; flex-direction: column; overflow: hidden">
   <div style="position: absolute; left: 0; right: 0; top: 0; height: {{ authPhotoH }}">
-    <dc-import name="Cena" n="10" hint-size="390px,560px"></dc-import>
+    <dc-import name="Cena" n="38" hint-size="390px,560px"></dc-import>
     <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,18,36,0.15) 0%, rgba(7,18,36,0) 35%, {{ authFade }} 100%)"></div>
   </div>
 
@@ -296,6 +296,12 @@ input,textarea{font-family:inherit}
         <div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: #F3D9A4">{{ celEyebrow }}</div>
         <div style="font-family: Lora, serif; font-size: 32px; font-weight: 600; line-height: 1.15">{{ celTitle }}</div>
         <div style="font-size: 15px; line-height: 1.5; color: #DCE6F6">{{ celSub }}</div>
+      </div>
+      <div class="celUp" style="display: flex; flex-direction: column; gap: 10px; animation-delay: 0.6s">
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{ celWeek }}" as="wk" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 34px; height: 34px; border-radius: 999px; background: {{ wk.bg }}; color: {{ wk.fg }}; box-shadow: {{ wk.ring }}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size: 11px; font-weight: 700; color: #DCE6F6">{{ wk.dow }}</span></div></sc-for>
+        </div>
+        <div style="text-align: center; font-size: 14px; color: #DCE6F6">{{ semLbl }}</div>
       </div>
     </sc-if>
 
@@ -576,6 +582,13 @@ input,textarea{font-family:inherit}
             <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: var(--accent)">To reflect on</span>
             <span style="font-size: 16px; line-height: 1.55; font-weight: 600">{{ pr.dAsk }}</span>
           </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              <button onClick="{{ pr.devoImg }}" style="height: 48px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on); font-size: 14px; font-weight: 700; opacity: {{ pr.devoOp }}">{{ pr.devoImgLbl }}</button>
+              <button onClick="{{ pr.devoTxt }}" style="height: 48px; border: 1.5px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font-size: 14px; font-weight: 700">Share text</button>
+            </div>
+            <sc-if value="{{ pr.devoMsg }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 13px; color: var(--muted)">{{ pr.devoMsg }}</div></sc-if>
+          </div>
           <div style="font-size: 13px; color: var(--muted)">Today’s reading: <b style="color: var(--text)">{{ pr.dRefs }}</b>. Swipe or tap Next.</div>
         </div>
       </sc-if>
@@ -845,9 +858,23 @@ input,textarea{font-family:inherit}
   <sc-if value="{{ hasCxTitulo }}" hint-placeholder-val="{{ false }}">
     <input type="text" aria-label="Title" value="{{ cxTitulo }}" onInput="{{ setCxTitulo }}" placeholder="Title" style="height: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; font-family: Lora, serif; font-size: 18px; color: var(--text); background: var(--bg)">
   </sc-if>
-  <textarea aria-label="Post text" rows="5" onInput="{{ setCxTexto }}" placeholder="What did God speak to you today?" style="border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.55; color: var(--text); background: var(--bg); resize: vertical">{{ cxTexto }}</textarea>
-  <input type="text" aria-label="Bible reference" value="{{ cxRef }}" onInput="{{ setCxRef }}" placeholder="Bible reference (optional) · e.g. Psalms 23:1" style="height: 46px; border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; font-size: 14px; color: var(--text); background: var(--bg)">
-  <sc-if value="{{ cxHasFoto }}" hint-placeholder-val="{{ false }}">
+  <textarea aria-label="Post text" rows="5" onInput="{{ setCxTexto }}" placeholder="What did God speak to you today?" style="flex: none; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.55; color: var(--text); background: var(--bg); resize: vertical">{{ cxTexto }}</textarea>
+  <input type="text" aria-label="Bible reference" value="{{ cxRef }}" onInput="{{ setCxRef }}" placeholder="Bible reference (optional) · e.g. Psalms 23:1" style="flex: none; height: 46px; border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; font-size: 14px; color: var(--text); background: var(--bg)">
+  <sc-if value="{{ cxCorte }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div data-no-swipe="1" data-cx-quadro="1" onPointerDown="{{ cxDown }}" onPointerMove="{{ cxMove }}" onPointerUp="{{ cxUp }}" onPointerCancel="{{ cxUp }}" style="position: relative; flex: none; width: 100%; height: 0; padding-bottom: {{ cxAlt }}; border-radius: 18px; overflow: hidden; background: #0A1C38; touch-action: none; cursor: grab">
+        <img src="{{ cxFoto }}" alt="Chosen photo" draggable="false" style="position: absolute; left: {{ cxL }}; top: {{ cxT }}; width: {{ cxW }}; height: {{ cxH }}; max-width: none; pointer-events: none">
+        <span style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)) 33.33% 0/1px 100% no-repeat, linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)) 66.66% 0/1px 100% no-repeat, linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)) 0 33.33%/100% 1px no-repeat, linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)) 0 66.66%/100% 1px no-repeat"></span>
+        <button onClick="{{ cxRemoveFoto }}" aria-label="Remove photo" style="position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(7,18,36,0.6); color: #FFFFFF; font-size: 20px">×</button>
+      </div>
+      <div role="radiogroup" aria-label="Photo format" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{ cxProps }}" as="cp" hint-placeholder-count="2"><button role="radio" aria-checked="{{ cp.on }}" onClick="{{ cp.pick }}" style="height: 44px; border: 0; border-radius: 999px; background: {{ cp.bg }}; color: {{ cp.fg }}; font-size: 14px; font-weight: 700">{{ cp.l }} {{ cp.k }}</button></sc-for>
+      </div>
+      <label style="display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600">Zoom<input data-no-swipe="1" type="range" min="1" max="3" step="0.01" value="{{ cxZv }}" onInput="{{ cxZi }}" aria-label="Photo zoom" style="flex: 1; height: 44px; accent-color: var(--accent)"></label>
+      <div style="font-size: 12px; color: var(--muted)">Drag the photo to choose what shows.</div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ cxInteira }}" hint-placeholder-val="{{ false }}">
     <div style="position: relative; border-radius: 18px; overflow: hidden">
       <img src="{{ cxFoto }}" alt="Chosen photo" style="width: 100%; display: block; max-height: 320px; object-fit: cover">
       <button onClick="{{ cxRemoveFoto }}" aria-label="Remove photo" style="position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 999px; background: rgba(7,18,36,0.6); color: #FFFFFF; font-size: 18px">×</button>
@@ -889,10 +916,57 @@ input,textarea{font-family:inherit}
   </div>
   <sc-if value="{{ stV.temLegFoto }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 20px; right: 20px; bottom: 84px; font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; pointer-events: none">{{ stV.leg }}</div></sc-if>
   <div style="position: absolute; left: 14px; right: 8px; bottom: 18px; display: flex; align-items: center; gap: 2px">
-    <button onClick="{{ stComenta }}" style="flex: 1; height: 48px; padding: 0 18px; border: 1.5px solid rgba(255,255,255,0.55); border-radius: 999px; background: rgba(7,18,36,0.25); color: #FFFFFF; font-size: 14px; text-align: left">{{ stComLbl }}</button>
+    <sc-if value="{{ stVerOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ stVerAbre }}" aria-label="{{ stVerAria }}" style="flex: none; height: 48px; margin-right: 6px; padding: 0 14px; border: 1.5px solid rgba(255,255,255,0.55); border-radius: 999px; background: rgba(7,18,36,0.25); color: #FFFFFF; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 7px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>{{ stVerLbl }}</button></sc-if>
+    <button onClick="{{ stComenta }}" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 48px; padding: 0 18px; border: 1.5px solid rgba(255,255,255,0.55); border-radius: 999px; background: rgba(7,18,36,0.25); color: #FFFFFF; font-size: 14px; text-align: left">{{ stComLbl }}</button>
     <button onClick="{{ stV.like }}" aria-pressed="{{ stV.likedAria }}" aria-label="Like, {{ stV.curtidas }} likes" style="width: 44px; height: 44px; border: 0; background: transparent; color: {{ stV.likeCorEsc }}; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="27" height="27" viewBox="0 0 24 24" fill="{{ stV.likeFill }}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
     <sc-if value="{{ stV.canDel }}" hint-placeholder-val="{{ false }}"><button onClick="{{ stExclui }}" aria-label="Delete story" style="width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></sc-if>
     <button onClick="{{ stEnviar }}" aria-label="Share" style="width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></button>
+  </div>
+  <sc-if value="{{ stVerShow }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ stVerFecha }}" style="position: absolute; inset: 0; background: rgba(4,10,22,0.45)"></div>
+    <div role="dialog" aria-modal="true" aria-label="{{ stVerTit }}" class="scroll" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 70%; min-height: 220px; overflow-y: auto; box-sizing: border-box; padding: 12px 20px 28px; border-radius: 28px 28px 0 0; background: var(--surface); color: var(--text); display: flex; flex-direction: column; gap: 6px; animation: fadeUp .3s ease both">
+      <span style="align-self: center; flex: none; width: 40px; height: 5px; border-radius: 5px; background: var(--line)"></span>
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 17px; font-weight: 800">{{ stVerTit }}</span><button onClick="{{ stVerFecha }}" style="height: 44px; border: 0; background: transparent; color: var(--accent); font-size: 15px; font-weight: 700; padding: 0">Close</button></div>
+      <sc-if value="{{ stVerVazio }}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 0; text-align: center; font-size: 15px; color: var(--muted)">No one has viewed it yet.</div></sc-if>
+      <sc-for list="{{ stVerLista }}" as="vq" hint-placeholder-count="3">
+        <button onClick="{{ vq.abre }}" style="flex: none; min-height: 56px; border: 0; background: transparent; color: var(--text); padding: 0; display: flex; align-items: center; gap: 12px; text-align: left"><span style="position: relative; flex: none; width: 44px; height: 44px; border-radius: 999px; overflow: hidden; background: {{ vq.cor }}; color: #FFFFFF; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center"><sc-if value="{{ vq.avNo }}" hint-placeholder-val="{{ true }}"><span>{{ vq.ini }}</span></sc-if><sc-if value="{{ vq.avHas }}" hint-placeholder-val="{{ false }}"><img src="{{ vq.avImg }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ vq.nome }}</span><span style="font-size: 13px; color: var(--muted)">{{ vq.when }}</span></span><sc-if value="{{ vq.curtiu }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="#E0526B" role="img" aria-label="Liked"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></sc-if></button>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- cartão do devocional do plano, só para gerar a imagem -->
+<sc-if value="{{ prShBusy }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 360px; height: 640px; z-index: -1; pointer-events: none">
+  <div data-pr-card="1" data-share-fit="1" style="position: relative; width: 360px; height: 640px; overflow: hidden; background: #0A1C38; color: #FFFFFF">
+    <dc-import name="Cena" n="{{ pr.n }}" hint-size="360px,640px"></dc-import>
+    <div data-share-scrim="1" style="position: absolute; inset: 0; background: rgba(7,18,36,0.66)"></div>
+    <div data-flow-page="1" style="position: absolute; inset: 0; padding: 90px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 800; color: #F3D9A4">{{ pr.shTopo }}</div>
+      <div style="font-family: Lora, serif; font-size: 25px; font-weight: 600; line-height: 1.2">{{ pr.dTitle }}</div>
+      <sc-for list="{{ pr.dPars }}" as="dp" hint-placeholder-count="2"><div style="font-family: Lora, serif; font-size: 16px; line-height: 1.55">{{ dp.t }}</div></sc-for>
+      <div style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 800; color: #F3D9A4">To reflect on</div>
+      <div style="font-size: 16px; font-weight: 600; line-height: 1.5">{{ pr.dAsk }}</div>
+      <div style="font-size: 13px; font-weight: 700; line-height: 1.4; color: #F3D9A4">{{ pr.dRefs }}</div>
+    </div>
+    <img data-share-logo="1" src="img/en-horizontal-fundo-escuro.png" alt="" style="position: absolute; left: 50%; bottom: 117px; width: 124px; height: 20px; margin-left: -62px">
+  </div>
+</div>
+</sc-if>
+
+<!-- ======================= CONVITE: BÍBLIA EM UM ANO ======================= -->
+<sc-if value="{{ showConv }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{ convTit }}" style="position: absolute; inset: 0; z-index: 28; background: #071224; color: #FFFFFF; overflow: hidden">
+  <div style="position: absolute; left: 0; right: 0; top: -44%; height: 104%"><dc-import name="Cena" n="{{ convN }}" hint-size="390px,844px"></dc-import></div>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,18,36,0.2) 0%, rgba(7,18,36,0) 20%, rgba(7,18,36,0.2) 44%, #071224 59%)"></div>
+  <div class="scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 24px 26px 34px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px">
+    <div class="celUp" style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #F3D9A4">{{ convSobre }}</div>
+    <div class="celUp" style="font-family: Lora, serif; font-size: 36px; font-weight: 600; line-height: 1.12; animation-delay: .1s">{{ convTit }}</div>
+    <div class="celUp" style="font-size: 16px; line-height: 1.55; color: #DCE6F6; animation-delay: .2s">{{ convTxt }}</div>
+    <div class="celUp" style="font-size: 15px; font-weight: 700; animation-delay: .3s">{{ convFim }}</div>
+    <button onClick="{{ convVai }}" class="celUp" style="flex: none; margin-top: 6px; height: 58px; border: 0; border-radius: 999px; background: #F3D9A4; color: #0A1C38; font-size: 17px; font-weight: 800; animation-delay: .4s">Start today</button>
+    <button onClick="{{ convNao }}" style="flex: none; height: 46px; border: 0; background: transparent; color: #DCE6F6; font-size: 15px; font-weight: 600">Not now</button>
   </div>
 </div>
 </sc-if>
@@ -902,7 +976,7 @@ input,textarea{font-family:inherit}
 <div style="position: absolute; inset: 0; z-index: 30; background: rgba(4,10,22,0.62); display: flex; align-items: flex-end; justify-content: center; padding: 16px; box-sizing: border-box">
   <div role="dialog" aria-modal="true" aria-label="App update" style="width: 100%; border-radius: 28px; overflow: hidden; background: var(--surface); color: var(--text); box-shadow: 0 24px 60px -10px rgba(0,0,0,0.55); animation: fadeUp .45s cubic-bezier(.2,.9,.25,1.1) both">
     <div style="position: relative; height: 150px; overflow: hidden">
-      <dc-import name="Cena" n="10" hint-size="100%,150px"></dc-import>
+      <dc-import name="Cena" n="43" hint-size="100%,150px"></dc-import>
       <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,18,36,0.1) 0%, rgba(7,18,36,0.75) 100%)"></div>
       <img src="img/simbolo-reduzido-branco.png" alt="" style="position: absolute; left: 22px; bottom: 18px; width: 52px; height: 35px">
       <div style="position: absolute; right: 18px; top: 16px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #0A1C38; font-size: 12px; font-weight: 800">Version {{ updName }}</div>
@@ -1329,7 +1403,7 @@ input,textarea{font-family:inherit}
   <!-- Retrospectiva (ainda não existe no app) -->
   <sc-if value="{{ showRetroCard }}" hint-placeholder-val="{{ false }}">
   <button onClick="{{ openRetro }}" style="position: relative; height: 128px; border: 0; border-radius: 26px; overflow: hidden; padding: 0; color: #FFFFFF; text-align: left; box-shadow: 0 18px 30px -22px var(--deepShadow); flex: none">
-    <dc-import name="Cena" n="22" hint-size="350px,128px"></dc-import>
+    <dc-import name="Cena" n="46" hint-size="350px,128px"></dc-import>
     <span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,18,36,0.85) 0%, rgba(7,18,36,0.2) 100%)"></span>
     <span style="position: absolute; left: 20px; top: 0; bottom: 0; right: 20px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
       <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: #F3D9A4">It is here · 2026</span>
@@ -1787,6 +1861,24 @@ input,textarea{font-family:inherit}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>
           {{ plan.todayLabel }}
         </button>
+        <sc-if value="{{ plan.temCal }}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; padding: 8px 0 4px">
+            <sc-for list="{{ plan.calItens }}" as="ci" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: var(--muted)">{{ ci.l }}</span><span style="font-size: 16px; font-weight: 700; line-height: 1.3; color: {{ ci.c }}">{{ ci.v }}</span></div></sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ plan.atrasado }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 2px">
+            <div style="font-size: 14px; line-height: 1.5">{{ plan.atrasoTxt }}</div>
+            <sc-if value="{{ plan.podeEmDia }}" hint-placeholder-val="{{ true }}"><button onClick="{{ plan.emDia }}" aria-pressed="{{ plan.emDiaOn }}" style="min-height: 64px; padding: 10px 16px; border: 2px solid {{ plan.emDiaBd }}; border-radius: 18px; background: var(--bg); color: var(--text); text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 2px"><span style="font-size: 15px; font-weight: 800">{{ plan.emDiaTit }}</span><span style="font-size: 13px; line-height: 1.4; color: var(--muted)">{{ plan.emDiaTxt }}</span></button></sc-if>
+            <button onClick="{{ plan.recalc }}" style="min-height: 64px; padding: 10px 16px; border: 2px solid var(--line); border-radius: 18px; background: var(--bg); color: var(--text); text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 2px"><span style="font-size: 15px; font-weight: 800">Recalculate the date</span><span style="font-size: 13px; line-height: 1.4; color: var(--muted)">{{ plan.recalcTxt }}</span></button>
+          </div>
+        </sc-if>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 6px 0">
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{ semDots }}" as="wk" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; align-items: center; gap: 5px"><span style="width: 32px; height: 32px; border-radius: 999px; background: {{ wk.bg }}; color: {{ wk.fg }}; box-shadow: {{ wk.ring }}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size: 11px; font-weight: 700; color: var(--muted)">{{ wk.dow }}</span></div></sc-for>
+          </div>
+          <div style="font-size: 13px; color: var(--muted)">{{ semLbl }}</div>
+        </div>
         <button onClick="{{ plan.changePriv }}" aria-label="Plan privacy: {{ plan.privLabel }}. Change" style="align-self: flex-start; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--icon); color: var(--text); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ plan.privIcon }}"/></svg>
           {{ plan.privLabel }} · change
@@ -2819,7 +2911,9 @@ const BGB = {
 // Notas, planos e frases ficam em conteudo.js (carregado antes do app)
 const BG_X = (typeof window !== 'undefined' && window.BG_EXTRA) || { notas: {}, planos: [], devos: {}, frases: [] };
 const BG_STORY = '\u2063\u2063';   // marca invisível no fim da referência: a publicação é um story
+const BG_CORTE = { '1:1': '\u2062\u2061', '3:4': '\u2062\u2062' };   // marca invisível: proporção escolhida para a foto no feed
 const BG_DIA = 864e5;
+const BG_CENAS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46];   // paisagens sem data (as de Natal e Ano-Novo ficam de fora)
 // Devocionais dos planos temáticos: [título, reflexão, pergunta]
 const BG_DEVOS = {
   gratidao: [
@@ -3025,7 +3119,9 @@ class Component extends DCLogic {
     if (typeof window !== 'undefined') window.bgBack = () => {
       const st = this.state, S = (o) => { this.setState(o); return true; };
       if (st.upd) { this.setState({ upd: null }); return true; }
-      if (st.cx) return S({ cx: null, cxFoto: null, cxErr: '' });
+      if (st.convAno && !st.auth) { this.convAnoVisto(); return S({ convAno: false }); }
+      if (st.cx) return S({ cx: null, cxFoto: null, cxRaw: null, cxErr: '' });
+      if (st.stvL) { this.stVistosFecha(); return true; }
       if (st.stv) { this.stFecha(); return true; }
       if (st.pq) return S({ pq: null });
       if (st.nota) return S({ nota: null });
@@ -3543,7 +3639,7 @@ class Component extends DCLogic {
     setTimeout(() => { if (this.state.ver === 'almeida') { const d = { ...(this.state.dl || {}) }; delete d.almeida; this.setState({ ver: 'bsb', dl: d }); } }, 1500);
     if (typeof window === 'undefined') return;
     this.chCache = {}; this.chInfo = {};
-    const KEYS = ['plStarted', 'plDone', 'plPriv', 'hlMap', 'ver', 'dl', 'read', 'rsize', 'bk', 'ch', 'streak', 'lemb', 'lembAsked', 'rated', 'firstUse', 'lastRead', 'lidos', 'plFim', 'seq', 'refl', 'esbocos', 'cmpVers', 'semNotas', 'notaVista'];
+    const KEYS = ['plStarted', 'plDone', 'plPriv', 'hlMap', 'ver', 'dl', 'read', 'rsize', 'bk', 'ch', 'streak', 'lemb', 'lembAsked', 'rated', 'firstUse', 'lastRead', 'lidos', 'plFim', 'seq', 'refl', 'esbocos', 'cmpVers', 'semNotas', 'notaVista', 'prefs'];
     this._persistKeys = KEYS;
     // onde o cursor estava no editor, para incluir o versículo no lugar certo
     const campo = (e) => { const t = e.target; if (!t || !t.closest || !t.closest('[data-esboco-root],[data-doc-root],[data-devo-root]')) return; const i = this.esbCampos().indexOf(t); if (i >= 0) this._esbCampo = { i, p: t.selectionStart }; };
@@ -3577,6 +3673,7 @@ class Component extends DCLogic {
     fetch(BG_API + 'ping').then(r => r.json()).then(async (j) => {
       if (j && j.google) this.setState({ googleId: j.google });
       if (j && j.email) this.setState({ mailOn: true });
+      if (j && j.vistos) this.setState({ verOn: true });
       if (!j || !j.apiBible) return;
       this.setState({ apiBible: true });
       try {
@@ -3600,7 +3697,7 @@ class Component extends DCLogic {
     };
     window.bgNotif = (st) => this.lembResult(st);
     window.bgTts = (st) => { if (this.state.ttsPause || (st === 'fim' && Date.now() < (this._ttsIgn || 0))) return; if (/^p:/.test(st)) { this.ttsInicio((this._ttsBase || 0) + Number(st.slice(2))); this.ttsSegue(this._ttsIdx); return; } if (st === 'fim' || st === 'erro') ss({ tts: false, ttsV: 0 }); else ss({ tts: true }); };
-    const clk = () => { const d = new Date(), k = d.toDateString() + (d.getHours() >= 6 ? 'b' : 'a'); if (k !== this._clk) { const first = !this._clk; this._clk = k; if (!first) { ss({ tick: Date.now() }); this.diaAcesso(); } } };
+    const clk = () => { const d = new Date(), k = d.toDateString() + (d.getHours() >= 6 ? 'b' : 'a'); if (k !== this._clk) { const first = !this._clk; this._clk = k; if (!first) { ss({ tick: Date.now() }); this.diaAcesso(); this.semMarca(); } } };
     try { this.state.stVistos = JSON.parse(localStorage.getItem('bg.stv') || '{}'); } catch (_) {}
     if (typeof document !== 'undefined') document.addEventListener('scroll', (e) => {   // a lista continua sozinha perto do fim
       const S = this.state, el = e.target; if (S.tab !== 'comunidade' || S.cmOpen || S.cmView || !S.cmMore || S.cmErr || this._cmBusy || !el.hasAttribute || !el.hasAttribute('data-main-scroll')) return;
@@ -3635,7 +3732,8 @@ class Component extends DCLogic {
     if (app) setTimeout(() => {
       try { const o = window.BGNative && window.BGNative.takeOpen && window.BGNative.takeOpen(); if (o) this.bgOpenFrom(o); } catch (_) {}
       this.lembPush();
-      if (this._token) this.bgPull();
+      if (this._token) this.bgPull(); else this.calInicia();
+      this.conviteAno();
       if (!this.state.auth && !this.state.lembAsked && !this.state.upd && !window.BG_WEB) this.setState({ lembAsk: true });
     }, 900);
   }
@@ -3682,6 +3780,7 @@ class Component extends DCLogic {
     const CONTA = { plStarted: {}, plDone: {}, plPriv: {}, plFriends: {}, hlMap: {}, streak: 0, rated: false, lidos: {}, plFim: {}, seq: null };
     Object.keys(CONTA).forEach(k => { patch[k] = d[k] !== undefined ? d[k] : CONTA[k]; });
     (this._persistKeys || []).forEach(k => { if (!(k in CONTA) && d[k] !== undefined) patch[k] = d[k]; });
+    if (d.prefs === undefined && this.state.myUid && this.state.myUid !== j.uid) patch.prefs = {};
     // esboços: junta os deste aparelho com os da conta, sem misturar contas diferentes
     const outro = this.state.myUid && this.state.myUid !== j.uid; let guard = [];
     try { if (outro) localStorage.setItem('bg.esb.' + this.state.myUid, JSON.stringify(this.state.esbocos || [])); guard = JSON.parse(localStorage.getItem('bg.esb.' + j.uid) || '[]'); localStorage.removeItem('bg.esb.' + j.uid); } catch (_) {}
@@ -3690,7 +3789,7 @@ class Component extends DCLogic {
     if (BG_EN) delete patch.ver;   // no inglês vale a Bíblia escolhida neste aparelho
     try { localStorage.setItem('bg.uid', j.uid || ''); } catch (_) {}
     if (j.uid) this.bgApi('perfil/' + j.uid).then(p => this.setState({ meNivel: p })).catch(() => {});
-    setTimeout(() => { this.diaAcesso(); this.versaoEnvia(); }, 0);
+    setTimeout(() => { this.diaAcesso(); this.versaoEnvia(); this.calInicia(); }, 0);
     this.setState(patch);
     try { localStorage.setItem('bg.me', JSON.stringify(me)); } catch (_) {}
   }
@@ -3790,7 +3889,7 @@ class Component extends DCLogic {
     try { if (this.state.myUid) localStorage.setItem('bg.esb.' + this.state.myUid, JSON.stringify(this.state.esbocos || [])); } catch (_) {}
     try { localStorage.removeItem('bg.uid'); localStorage.removeItem('bg.me'); localStorage.removeItem('bg.esbRasc'); localStorage.removeItem('bg.devoRasc'); } catch (_) {}
     this.state.esbVolta = null;
-    this.setState({ esbocos: [], esbId: null, emailPend: false, plStarted: {}, plDone: {}, plPriv: {}, plFriends: {}, hlMap: {}, streak: 0, lidos: {}, plFim: {}, seq: null, myUid: '', meNivel: null, contaSoc: null, cmNaoLidas: 0, cmNotif: null, me: { name: '', user: '', bio: '', church: '', city: '', birth: '', photo: null } });
+    this.setState({ esbocos: [], esbId: null, emailPend: false, plStarted: {}, plDone: {}, plPriv: {}, plFriends: {}, hlMap: {}, streak: 0, lidos: {}, plFim: {}, seq: null, prefs: {}, myUid: '', meNivel: null, contaSoc: null, cmNaoLidas: 0, cmNotif: null, me: { name: '', user: '', bio: '', church: '', city: '', birth: '', photo: null } });
     try { localStorage.removeItem('bg.token'); localStorage.setItem('bg.logged', '0'); } catch (_) {}
     this.setState({ auth: 'start', perfil: null, authPass: '', authErr: '' });
   }
@@ -3935,15 +4034,89 @@ class Component extends DCLogic {
     rd.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const M = key === 'cxFoto' ? 1280 : 1600, k = Math.min(1, M / Math.max(img.width, img.height));
+        const M = key === 'cxFoto' ? 2000 : 1600, k = Math.min(1, M / Math.max(img.width, img.height));
         const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        this.setState({ [key]: c.toDataURL('image/jpeg', key === 'cxFoto' ? 0.82 : 0.9) });
+        const u = c.toDataURL('image/jpeg', key === 'cxFoto' ? 0.9 : 0.9); this.setState({ [key]: u }); if (key === 'cxFoto') this.cxMede(u);
       };
       img.src = rd.result;
     };
     rd.readAsDataURL(file);
     e.target.value = '';
+  }
+
+  // ---------- Calendário dos planos: começo, previsão e atraso ----------
+  // c = { i: dia em que começou, t: dia de referência, d: leituras feitas até a referência, m: leituras por dia para ficar em dia }
+  hojeN(t) { const d = t ? new Date(t) : new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / BG_DIA); }
+  diaTxt(n, ano) { return new Date(n * BG_DIA).toLocaleDateString(BG_EN ? 'en-US' : 'pt-BR', { timeZone: 'UTC', day: 'numeric', month: 'short', ...(ano ? { year: 'numeric' } : {}) }).replace(/\./g, ''); }
+  calNovo() { const h = this.hojeN(); return { i: h, t: h, d: 0 }; }
+  calPoe(id, c) { const p = this.state.prefs || {}; return { ...p, cal: { ...(p.cal || {}), [id]: c } }; }
+  plFeitos(id) { const m = (this.state.plDone || {})[id] || {}; return Object.keys(m).filter(k => m[k]).length; }
+  calDe(id) {
+    const c = ((this.state.prefs || {}).cal || {})[id]; if (c) return c;
+    const t = (this.state.plStarted || {})[id]; if (!t) return null;
+    // plano começado antes do contador existir: estima pelo último dia de leitura
+    const d = this.plFeitos(id), u = t > 1e12 ? this.hojeN(t) : this.hojeN() - 1; return d ? { i: u - d + 1, t: u + 1, d, e: 1 } : { i: u, t: u, d: 0, e: 1 };
+  }
+  calInicia() {
+    const cal = { ...((this.state.prefs || {}).cal || {}) }; let n = 0;
+    Object.keys(this.state.plStarted || {}).forEach(id => { if (!cal[id] && this.state.plStarted[id]) { cal[id] = this.calDe(id); n++; } });
+    if (n) this.setState({ prefs: { ...(this.state.prefs || {}), cal } });
+    setTimeout(() => this.semMarca(), 0);
+  }
+  calStatus(P) {
+    const c = this.calDe(P.id); if (!c) return null;
+    const h = this.hojeN(), N = P.days.length, feito = this.plFeitos(P.id), resta = N - feito, devia = Math.max(0, Math.min(N, c.d + h - c.t));
+    const atraso = Math.max(0, devia - feito), frente = Math.max(0, feito - Math.min(N, devia + 1)), fimP = c.t + N - c.d - 1, fim = atraso ? fimP + atraso : fimP - frente;
+    const m = (this.state.plDone || {})[P.id] || {}, hojeLidos = Object.keys(m).filter(k => m[k] > 1e12 && this.hojeN(m[k]) === h).length;
+    const dias = fimP - h + 1, por = atraso && dias > 0 ? Math.max(2, Math.ceil((resta + hojeLidos) / dias)) : 0;
+    return { c, h, N, feito, resta, atraso, frente, fimP, fim, hojeLidos, por, diasPor: por ? Math.ceil(atraso / (por - 1)) : 0 };
+  }
+  // dias da semana com leitura, devocional ou visita ao app (guarda os últimos 21)
+  semMarca() {
+    const p = this.state.prefs || {}, h = this.hojeN(); if ((p.dias || {})[h]) return;
+    const dias = { [h]: 1 }; Object.keys(p.dias || {}).forEach(k => { if (h - k < 21) dias[k] = 1; });
+    const sk = Math.max(1, this.state.streak || 1); if (!p.dias) for (let i = 1; i < Math.min(7, sk); i++) dias[h - i] = 1;
+    this.setState({ prefs: { ...p, dias } });
+  }
+  // ---------- Convite de janeiro: a Bíblia toda em um ano ----------
+  conviteAno() {
+    const d = new Date(); if (d.getMonth() !== 0 || (this.state.plStarted || {}).ano) return;
+    let v = {}; try { v = JSON.parse(localStorage.getItem('bg.convAno') || '{}') || {}; } catch (_) {}
+    if (v.a === d.getFullYear() && (v.n >= 3 || v.d === this.hojeN())) return;
+    this.setState({ convAno: true });
+  }
+  convAnoVisto() { let v = {}; const a = new Date().getFullYear(); try { v = JSON.parse(localStorage.getItem('bg.convAno') || '{}') || {}; localStorage.setItem('bg.convAno', JSON.stringify({ a, n: v.a === a ? (v.n || 0) + 1 : 1, d: this.hojeN() })); } catch (_) {} }
+  convAnoVai() {
+    this.convAnoVisto(); const from = this.state.tab, ja = (this.state.plStarted || {}).ano;
+    this.setState({ convAno: false, tab: 'planos', pl: 'ano', plAll: false, flow: -1, perfil: null, pr: { pl: 'ano', d: 0, i: 0 }, ...(ja ? {} : { plStarted: { ...(this.state.plStarted || {}), ano: Date.now() }, prefs: this.calPoe('ano', this.calNovo()) }) });
+    if (from !== 'planos') this.animateNav(from, 'planos');
+  }
+  // ---------- Foto do feed: corte 3:4 ou 1:1 ----------
+  cxMede(src) { if (!src) return this.setState({ cxRaw: null }); const im = new Image(); im.onload = () => this.setState({ cxRaw: { w: im.width, h: im.height }, cxProp: this.state.cxProp || '3:4', cxZ: 1, cxX: 0.5, cxY: 0.5 }); im.src = src; }
+  cxGeo() {
+    const R = this.state.cxRaw, r = this.state.cxProp === '1:1' ? 1 : 4 / 3; if (!R) return null;
+    const a = R.h / R.w, w = Math.max(1, r / a) * (this.state.cxZ || 1), h = w * a; return { r, w, h, l: -(w - 1) * this.state.cxX, t: -(h - r) * this.state.cxY };
+  }
+  cxDown(e) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} const P = this._cxP = this._cxP || {}; P[e.pointerId] = { x: e.clientX, y: e.clientY }; this._cxD = null; this._cxW = e.currentTarget.getBoundingClientRect().width; }
+  cxMove(e) {
+    const P = this._cxP || {}, p = P[e.pointerId]; if (!p) return; const ks = Object.keys(P), G = this.cxGeo(); if (!G) return;
+    const dx = (e.clientX - p.x) / this._cxW, dy = (e.clientY - p.y) / this._cxW; P[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (ks.length > 1) { const [a, b] = ks.map(k => P[k]), D = Math.hypot(a.x - b.x, a.y - b.y); if (this._cxD) this.cxZoom((this.state.cxZ || 1) * D / this._cxD); this._cxD = D; return; }
+    const lim = (v) => Math.max(0, Math.min(1, v));
+    this.setState({ cxX: G.w > 1.001 ? lim(this.state.cxX - dx / (G.w - 1)) : 0.5, cxY: G.h > G.r + 0.001 ? lim(this.state.cxY - dy / (G.h - G.r)) : 0.5 });
+  }
+  cxUp(e) { if (this._cxP) delete this._cxP[e.pointerId]; this._cxD = null; }
+  cxZoom(z) { this.setState({ cxZ: Math.max(1, Math.min(3, +z || 1)) }); }
+  async cxReduz(src) {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }), k = Math.min(1, 1600 / Math.max(im.width, im.height));
+    const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.82);
+  }
+  async cxCorta(src) {
+    const G = this.cxGeo(); if (!G) return src;
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const W = 1080, H = Math.round(W * G.r), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); g.drawImage(im, G.l * W, G.t * W, G.w * W, G.h * W); return c.toDataURL('image/jpeg', 0.84);
   }
 
   // ---------- Lembretes ----------
@@ -3959,7 +4132,7 @@ class Component extends DCLogic {
       const v = (this._versoEsp && this._versoEsp(d)) || V[(Math.floor(d.getTime() / 864e5)) % V.length];
       versos.push({ d: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), t: v.text, r: v.ref });
     }
-    const pi = this._planoInfo || {};
+    const pi = this._planoInfo || {}; try { if (N.setPref) N.setPref('bg.anual', (this.state.plStarted || {}).ano ? '1' : ''); } catch (_) {}
     try { N.setLembretes(JSON.stringify({ comOn: L.comOn !== false, uid: this.state.myUid || '', versoOn: !!L.versoOn, versoH: L.versoH, versoM: 0, planoOn: !!L.planoOn && !!pi.tit, planoH: L.planoH, planoM: 0, planoTit: pi.tit || '', planoTxt: pi.txt || '', versos })); } catch (_) {}
   }
   lembActivate() {
@@ -3990,6 +4163,7 @@ class Component extends DCLogic {
   }
   bgOpenFrom(what) {
     if (what === 'plano') { const pi = this._planoInfo; if (pi && pi.pl) this.setState({ tab: 'planos', pl: pi.pl, pr: { pl: pi.pl, d: pi.d, i: 0 }, auth: this.state.auth }); return; }
+    if (what === 'anual') { if ((this.state.plStarted || {}).ano) this.setState({ tab: 'planos', pl: 'ano', plAll: false, flow: -1, pr: null }); else this.setState({ convAno: true }); return; }
     if (what === 'comunidade') { this.setState({ tab: 'comunidade', cmOpen: null, cmView: null, perfil: null, flow: -1, pr: null, share: false, cmAba: 'todos', cmPosts: null, cmErr: '' }); setTimeout(() => this.cmLoad('todos'), 0); return; }
     if (what === 'verso') this.setState({ flow: 0, share: false });
   }
@@ -4002,14 +4176,19 @@ class Component extends DCLogic {
     this._cmBusy = true;
     this.setState({ cmBusy: true, cmErr: '' });
     try {
-      const j = await this.bgApi('comunidade?aba=' + aba + (mais && this.state.cmMore ? '&antes=' + encodeURIComponent(this.state.cmMore) : ''));
+      // "antes" com "!" pede a lista pela ordem de publicação, da mais nova para a mais antiga
+      const j = await this.bgApi('comunidade?aba=' + aba + '&antes=' + encodeURIComponent((mais && this.state.cmMore) || '!'));
+      const ehSt = (p) => String(p.ref || '').endsWith(BG_STORY) && Date.now() - p.t < BG_DIA;
       this._cmAt = Date.now();
       // story meu que já passou do prazo sai também do servidor
       (j.posts || []).filter(p => p.meu && String(p.ref || '').endsWith(BG_STORY) && Date.now() - p.t > 2 * BG_DIA).forEach(p => { this.bgApi('comunidade/' + p.id + '/excluir', 'POST', {}).catch(() => {}); });
       try { if (window.BGNative && window.BGNative.setPref) window.BGNative.setPref('bg.comVisto', String(Math.max(0, ...(j.posts || []).map(p => +p.t || 0)))); } catch (_) {}
       // a lista do servidor pode demorar a trazer o que acabei de publicar
       if (!mais && (aba === 'todos' || aba === 'fotos')) j.posts = (this._novos || []).filter(p => Date.now() - p.t < 3e5 && (aba === 'todos' || p.foto) && !(j.posts || []).some(x => x.id === p.id)).concat(j.posts || []);
-      if ((this.state.cmAba || 'todos') === aba) this.setState({ cmPosts: (mais ? (this.state.cmPosts || []) : []).concat(j.posts || []), cmMore: j.proximo || '', cmBusy: false });
+      // os stories das últimas 24 horas continuam nos círculos em qualquer aba
+      if (aba === 'todos' && !mais) this._sts = (j.posts || []).filter(ehSt); else (j.posts || []).filter(ehSt).forEach(p => { if (!(this._sts || []).some(x => x.id === p.id)) this._sts = (this._sts || []).concat([p]); });
+      const vis = {}, junta = (mais ? (this.state.cmPosts || []) : []).concat(j.posts || [], (this._sts || []).filter(ehSt)).filter(p => vis[p.id] ? false : (vis[p.id] = true)).sort((a, b) => b.t - a.t);
+      if ((this.state.cmAba || 'todos') === aba) this.setState({ cmPosts: junta, cmMore: j.proximo || '', cmBusy: false });
       else this.setState({ cmBusy: false });
     } catch (e) {
       this.setState({ cmBusy: false, cmPosts: this.state.cmPosts || [], cmErr: e.message === 'Failed to fetch' ? 'No internet. Try again in a moment.' : e.message });
@@ -4034,7 +4213,7 @@ class Component extends DCLogic {
   }
   async cmDelete(id, perg) {
     if (!window.confirm(perg || 'Delete this post?')) { if (this.state.stv && this._stA) this._stA.play(); return; }
-    try { await this.bgApi('comunidade/' + id + '/excluir', 'POST', {}); this._novos = (this._novos || []).filter(p => p.id !== id); this.setState({ cmPosts: (this.state.cmPosts || []).filter(p => p.id !== id), cmOpen: null }); if (this.state.stv) this.stFecha(); }
+    try { await this.bgApi('comunidade/' + id + '/excluir', 'POST', {}); this._novos = (this._novos || []).filter(p => p.id !== id); this._sts = (this._sts || []).filter(p => p.id !== id); this.setState({ cmPosts: (this.state.cmPosts || []).filter(p => p.id !== id), cmOpen: null }); if (this.state.stv) this.stFecha(); }
     catch (e) { this.setState({ cmErr: e.message }); }
   }
   async cmFollow(uid) {
@@ -4075,6 +4254,7 @@ class Component extends DCLogic {
       const S = this.state.stv; if (!S) return; const id = S.fila[S.g].ids[S.i], v = { ...(this.state.stVistos || {}) };
       if (!v[id]) { v[id] = 1; const ks = Object.keys(v); ks.slice(0, Math.max(0, ks.length - 400)).forEach(k => delete v[k]); this.setState({ stVistos: v }); try { localStorage.setItem('bg.stv', JSON.stringify(v)); } catch (_) {} }
       const p = (this.state.cmPosts || []).find(x => x.id === id), el = document.querySelector('[data-st-bar="1"]');
+      if (p && this.state.verOn && this._token) { if (p.meu) this.stVistos(id); else if (!(this._vi = this._vi || {})[id]) { this._vi[id] = 1; this.bgApi('comunidade/' + id + '/ver', 'POST', {}).catch(() => { delete this._vi[id]; }); } }
       if (!el || !el.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
       const ms = Math.min(16000, 5000 + (((p && p.texto) || '') + ((p && p.titulo) || '')).length * 35);
       this._stA = el.animate([{ width: '0%' }, { width: '100%' }], { duration: ms, fill: 'forwards' }); this._stA.onfinish = () => this.stVai(1);
@@ -4086,7 +4266,10 @@ class Component extends DCLogic {
     if (i < 0) { if (g > 0) { g--; i = S.fila[g].ids.length - 1; } else i = 0; }
     this.setState({ stv: { ...S, g, i } }); this.stToca();
   }
-  stFecha() { clearTimeout(this._stT); if (this._stA) { this._stA.onfinish = null; this._stA.cancel(); this._stA = null; } this.setState({ stv: null }); }
+  async stVistos(id) { try { const j = await this.bgApi('comunidade/' + id + '/vistos'); this.setState({ stvQ: { ...(this.state.stvQ || {}), [id]: j.pessoas || [] } }); } catch (_) {} }
+  stVistosAbre(id) { if (this._stA) this._stA.pause(); this.setState({ stvL: id }); this.stVistos(id); }
+  stVistosFecha() { this.setState({ stvL: null }); if (this._stA) this._stA.play(); }
+  stFecha() { if (this.state.stvL) this.setState({ stvL: null }); clearTimeout(this._stT); if (this._stA) { this._stA.onfinish = null; this._stA.cancel(); this._stA = null; } this.setState({ stv: null }); }
   stDown(e) { this._stP = { x: e.clientX, y: e.clientY, t: Date.now() }; if (this._stA) this._stA.pause(); }
   stSolta() { this._stP = null; if (this._stA) this._stA.play(); }
   stUp(e) {
@@ -4097,19 +4280,21 @@ class Component extends DCLogic {
     this.stVai(e.clientX < window.innerWidth * 0.32 ? -1 : 1);
   }
   cmCompose(pre) {
-    if (!this._token) return this.needLogin('Sign in to post in the Community.'); this.setState({ cx: { tipo: 'texto', texto: '', titulo: '', ref: '', ...(pre || {}) }, cxFoto: (pre && pre.foto) || null, cxErr: '' }); }
+    if (!this._token) return this.needLogin('Sign in to post in the Community.'); this.setState({ cx: { tipo: 'texto', texto: '', titulo: '', ref: '', ...(pre || {}) }, cxFoto: (pre && pre.foto) || null, cxRaw: null, cxProp: '3:4', cxErr: '' }); if (pre && pre.foto) this.cxMede(pre.foto); }
   async cmPublish() {
-    const c = this.state.cx || {}, foto = this.state.cxFoto;
+    const c = this.state.cx || {}, story = c.dest === 'story'; let foto = this.state.cxFoto;
     if (!(c.texto || '').trim() && !foto && !(c.titulo || '').trim()) return this.setState({ cxErr: 'Write something or choose a photo.' });
     this.setState({ cxBusy: true, cxErr: '' });
     try {
-      const j = await this.bgApi('comunidade', 'POST', { tipo: foto && c.tipo === 'texto' ? 'foto' : c.tipo, texto: c.texto, titulo: c.titulo, ref: c.dest === 'story' ? String(c.ref || '').slice(0, 76) + BG_STORY : c.ref, foto });
+      const marca = foto && !story && this.state.cxRaw ? BG_CORTE[this.state.cxProp] || '' : '';
+      if (foto) foto = marca ? await this.cxCorta(foto) : await this.cxReduz(foto);
+      const j = await this.bgApi('comunidade', 'POST', { tipo: foto && c.tipo === 'texto' ? 'foto' : c.tipo, texto: c.texto, titulo: c.titulo, ref: story ? String(c.ref || '').slice(0, 76) + BG_STORY : marca ? String(c.ref || '').slice(0, 76) + marca : c.ref, foto });
       if (foto) { const F = this._fotoLocal = this._fotoLocal || {}; F[j.post.id] = foto; const ks = Object.keys(F); if (ks.length > 8) delete F[ks[0]]; }
       this._novos = [j.post].concat(this._novos || []).slice(0, 8); if (c.tipo === 'devo') try { localStorage.removeItem('bg.devoRasc'); } catch (_) {}
       const aba = this.state.cmAba || 'todos';
       const list = (aba === 'todos' || aba === 'seguindo' || (aba === 'fotos' && j.post.foto)) ? [j.post].concat(this.state.cmPosts || []) : (this.state.cmPosts || []);
       const from = this.state.tab;
-      this.setState({ cx: null, cxFoto: null, cxBusy: false, cmPosts: list, tab: 'comunidade', criar: 'lista' });
+      this.setState({ cx: null, cxFoto: null, cxRaw: null, cxBusy: false, cmPosts: list, tab: 'comunidade', criar: 'lista' });
       if (from !== 'comunidade') this.animateNav(from, 'comunidade');
     } catch (e) { this.setState({ cxBusy: false, cxErr: e.message === 'Failed to fetch' ? 'No internet. Try again.' : e.message }); }
   }
@@ -4239,6 +4424,13 @@ class Component extends DCLogic {
       }
     } catch (e) { msg = e && e.name === 'AbortError' ? '' : 'Could not share.'; }
     return msg;
+  }
+  // devocional do plano em imagem: usa o cartão escondido, no mesmo formato dos Stories
+  async prShare() {
+    if (this.state.prShBusy) return; this.setState({ prShBusy: true, prShMsg: '' });
+    await new Promise(r => setTimeout(r, 450)); let msg = '';
+    try { const card = document.querySelector('[data-pr-card]'); msg = await this.flowShareEnvia(await this.renderSharePages(card)); } catch (_) { msg = 'Could not create the image.'; }
+    this.setState({ prShBusy: false, prShMsg: msg });
   }
   async flowShareTela() {
     const card = this.state.flow === 3 ? document.querySelector('[data-flow-v4]') : document.querySelector('[data-flow-card]'); if (!card || this.state.flowShBusy) return;
@@ -4486,7 +4678,7 @@ class Component extends DCLogic {
       const now = new Date(s.tick || Date.now()), dn = (d) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
       const ti = 6, wd = new Date(now); if (now.getHours() < 6) wd.setDate(wd.getDate() - 1);
       const MES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      DAYSX = DOW.map((_, i) => { const dt = new Date(now); dt.setDate(now.getDate() + i - ti); const dow = DOW[(dt.getDay() + 6) % 7]; const k = i === ti ? dn(wd) : dn(dt); return { ...(especialDe(i === ti ? wd : dt) || DAYS[((k % 7) + 7) % 7]), dow, d: dt.getDate(), mes: MES[dt.getMonth()] }; });
+      DAYSX = DOW.map((_, i) => { const dt = new Date(now); dt.setDate(now.getDate() + i - ti); const dow = DOW[(dt.getDay() + 6) % 7]; const k = i === ti ? dn(wd) : dn(dt); return { ...(especialDe(i === ti ? wd : dt) || { ...DAYS[((k % 7) + 7) % 7], n: BG_CENAS[((k * 11) % BG_CENAS.length + BG_CENAS.length) % BG_CENAS.length] }), dow, d: dt.getDate(), mes: MES[dt.getMonth()] }; });
       dSel = s.dayAt === now.toDateString() && s.day != null ? s.day : ti;
     }
     const cur = { ...DAYSX[dSel], dateLabel: DAYSX[dSel].dow + ', ' + DAYSX[dSel].d + ' ' + (DAYSX[dSel].mes || 'Dec') };
@@ -4498,6 +4690,7 @@ class Component extends DCLogic {
       if (from === 'criar' && tab === 'criar') this.esbLimpa(); else this.setState({ esbVolta: aberto || null });
       this.setState({ pq: null, tab, flow: -1, share: false, picker: false, vpick: false, sel: {}, criar: 'lista', pl: null, plAll: false, invite: null, post: null, compose: false, cel: null, retro: false, perfil: null, draft: null, cmView: null, cmStack: [], cmOpen: null, ...(tab === 'comunidade' && Date.now() - (this._cmAt || 0) > 20000 ? { cmPosts: null } : {}) });
       if (from !== tab) this.animateNav(from, tab);
+      if (tab === 'comunidade') { this._cmTopo = 0; setTimeout(() => this.cmRola(0), 0); if (this.state.cmPosts && Date.now() - (this._cmAt || 0) > 3000) setTimeout(() => this.cmLoad(this.state.cmAba || 'todos'), 50); }
       if (tab === 'criar' && from !== 'criar') setTimeout(() => this.esbVolta(), 0);
       if (tab === 'perfil') setTimeout(() => this.meNivelLoad(), 0);
     };
@@ -4654,7 +4847,7 @@ class Component extends DCLogic {
         days: ['1 Thessalonians 5:16-18', 'Psalms 8', 'Luke 17:11-19', 'Psalms 103:1-5', 'Philippians 4:4-9', 'Psalms 126'] },
       { id: 'graca21', n: 2, title: '21 Days in Grace', kind: 'Themed plan', min: 10, desc: 'Three weeks crossing the Bible along the thread of grace: from the sin that separates us to the love that reaches us, with a short reading and one question a day.',
         days: ['Ephesians 2:1-10', 'Romans 5:1-11', 'Titus 2:11-14', '2 Corinthians 12:7-10', 'John 1:14-17', 'Luke 15:11-32', 'Romans 3:21-26', 'Hebrews 4:14-16', '1 Peter 5:5-10', 'Galatians 2:15-21', 'Romans 6:1-14', '2 Timothy 1:8-10', 'Lamentations 3:19-26', 'Psalms 103:1-14', 'Isaiah 55:1-7', 'Micah 7:18-20', 'John 8:1-11', 'Luke 7:36-50', 'Romans 8:31-39', 'Ephesians 1:3-14', '2 Corinthians 8:9'] },
-      { id: 'graca7', n: 5, title: 'Grace for each day', kind: 'Themed plan', min: 5, desc: 'A week of short verses to start the day remembering that God’s mercy is new every morning.',
+      { id: 'graca7', n: 41, title: 'Grace for each day', kind: 'Themed plan', min: 5, desc: 'A week of short verses to start the day remembering that God’s mercy is new every morning.',
         days: ['Lamentations 3:22-23', 'Isaiah 43:1-3', 'Matthew 11:28-30', '2 Corinthians 12:9', 'John 8:12', 'Psalms 23', 'Ephesians 2:8-10'] },
       { id: 'romanos', n: 4, title: 'Romans: grace revealed', kind: 'Book of the Bible', min: 12, desc: 'One chapter a day in the letter that best explains grace: justification by faith, life in the Spirit and a love that nothing can separate us from.',
         days: Array.from({ length: 16 }, (_, i) => 'Romans ' + (i + 1)) },
@@ -4664,20 +4857,22 @@ class Component extends DCLogic {
         days: ['Matthew 5:1-16', 'Matthew 5:17-48', 'Matthew 6:1-18', 'Matthew 6:19-34', 'Matthew 7:1-12', 'Matthew 7:13-29', 'Luke 6:20-36'] },
       { id: 'parabolas', n: 17, title: 'Parables of Jesus', kind: 'Teachings of Jesus', min: 8, desc: 'Ten simple stories that reveal the Kingdom of God: the lost sheep, the good Samaritan, the son who came home and others.',
         days: ['Luke 15:1-7', 'Luke 15:8-10', 'Luke 15:11-32', 'Luke 10:25-37', 'Matthew 13:1-23', 'Matthew 13:31-33', 'Matthew 18:21-35', 'Matthew 25:14-30', 'Luke 18:1-8', 'Luke 18:9-14'] },
-      { id: 'ansiedade', n: 13, title: 'Anxiety: casting it on Him', kind: 'Themed plan', min: 7, desc: 'Seven days to give God what weighs on you. Texts about care, about peace that surpasses understanding and about a Father who knows every detail.',
+      { id: 'ansiedade', n: 40, title: 'Anxiety: casting it on Him', kind: 'Themed plan', min: 7, desc: 'Seven days to give God what weighs on you. Texts about care, about peace that surpasses understanding and about a Father who knows every detail.',
         days: ['Philippians 4:4-9', 'Matthew 6:25-34', '1 Peter 5:6-11', 'Psalms 94:17-19', 'Isaiah 41:10-13', 'John 14:1-27', 'Psalms 139:1-18'] },
-      { id: 'perdao', n: 16, title: 'Forgiveness', kind: 'Themed plan', min: 7, desc: 'Five days about receiving and offering forgiveness, from Joseph in Egypt to the cross, where Jesus forgave those who were hurting Him.',
+      { id: 'perdao', n: 44, title: 'Forgiveness', kind: 'Themed plan', min: 7, desc: 'Five days about receiving and offering forgiveness, from Joseph in Egypt to the cross, where Jesus forgave those who were hurting Him.',
         days: ['Matthew 18:21-35', 'Colossians 3:12-17', 'Luke 23:32-43', 'Genesis 50:15-21', '1 John 1:5–2:2'] },
-      { id: 'herois', n: 20, title: 'Heroes of faith', kind: 'People of the Bible', min: 8, desc: 'Hebrews 11 and the stories behind it: ordinary people who trusted God before seeing the promise fulfilled.',
+      { id: 'herois', n: 43, title: 'Heroes of faith', kind: 'People of the Bible', min: 8, desc: 'Hebrews 11 and the stories behind it: ordinary people who trusted God before seeing the promise fulfilled.',
         days: ['Hebrews 11:1-3', 'Hebrews 11:4-7', 'Hebrews 11:8-19', 'Hebrews 11:20-22', 'Hebrews 11:23-29', 'Hebrews 11:30-31', 'Hebrews 11:32-40', 'Hebrews 12:1-3', 'Genesis 12:1-9', 'Exodus 14:10-31', 'Joshua 6:1-20', '1 Samuel 17:32-50'] },
-      { id: 'aguas', n: 9, title: 'Crossing the waters', kind: 'Themed plan', min: 7, desc: 'For those in the middle of a storm: texts where God opens a way through the sea, calms the wind and walks on the water.',
+      { id: 'aguas', n: 37, title: 'Crossing the waters', kind: 'Themed plan', min: 7, desc: 'For those in the middle of a storm: texts where God opens a way through the sea, calms the wind and walks on the water.',
         days: ['Isaiah 43:1-7', 'Exodus 14:13-22', 'Joshua 3:7-17', 'Psalms 46', 'Matthew 14:22-33', 'Mark 4:35-41', 'Revelation 22:1-5'] },
       { id: 'nt60', n: 18, title: 'New Testament in 60 days', kind: 'Whole Bible', min: 20, big: true, sub: '4 to 5 chapters a day', desc: 'The 260 chapters of the New Testament in two months, in the order of the books: from the Gospels to Revelation.',
         days: spread(NTB, 60) },
-      { id: 'ano', n: 10, title: 'The whole Bible in a year', kind: 'Whole Bible', min: 15, big: true, sub: '3 to 4 chapters a day', desc: 'The 1,189 chapters of the Bible in 365 days, in the order of the books, from Genesis to Revelation.',
+      { id: 'ano', n: 46, title: 'The whole Bible in a year', kind: 'Whole Bible', min: 15, big: true, sub: '3 to 4 chapters a day', desc: 'The 1,189 chapters of the Bible in 365 days, in the order of the books, from Genesis to Revelation.',
         days: spread(OTB.concat(NTB), 365) }
     ].concat(BG_X.planos);
     this._PLANS = PLANS;
+    // cada dia do plano abre com uma paisagem diferente
+    const cenaDia = (P, d) => d ? BG_CENAS[([...P.id].reduce((a, c) => a + c.charCodeAt(0), 0) + d * 11) % BG_CENAS.length] : P.n;
     const PEOPLE = {
       me: { name: (s.me && s.me.name) || 'You', ini: iniOf((s.me && s.me.name) || 'You'), color: '#0B3B81', handle: '@' + ((s.me && s.me.user) || 'you'), bio: '' },
       marcos: { name: 'Marcos Lima', ini: 'ML', color: '#3C6FB4', handle: '@marcoslima', bio: 'Líder de jovens' },
@@ -4714,7 +4909,7 @@ class Component extends DCLogic {
       { aria: 'My plan: ' + MLP.title, bg: '#123668', photo: true, n: MLP.n, logo: false,
         label: 'My plan · Day ' + Math.min(mlN, mlDone + 1) + ' of ' + mlN, title: MLP.title, sub: 'Today: ' + MLP.days[Math.min(mlN - 1, mlDone)] + (andamento.length > 1 ? ' · plus ' + (andamento.length - 1) + ' in progress' : ''), bar: true, pct: Math.round(mlDone / mlN * 100) + '%', font: 'inherit', size: '20px', lines: 2,
         open: (e) => { topEl(e); this.setState({ tab: 'planos', pl: MLP.id, plAll: false, chatDraft: '' }); this.animateNav(this.state.tab, 'planos'); } },
-      { aria: 'Verse of the day: ' + cur.ref, bg: '#123668', photo: true, n: cur.n === MLP.n ? (cur.n % 22) + 1 : cur.n, logo: false,
+      { aria: 'Verse of the day: ' + cur.ref, bg: '#123668', photo: true, n: cur.n === MLP.n ? BG_CENAS[(BG_CENAS.indexOf(cur.n) + 7) % BG_CENAS.length] : cur.n, logo: false,
         label: 'Verse of the day', title: '“' + cur.text + '”', sub: cur.ref, bar: false, pct: '0%', font: 'Lora, serif', size: '17px', lines: 4,
         open: () => this.setState({ share: true, shareN: 0, shareMode: 'verse' }) }
     ];
@@ -4766,7 +4961,7 @@ class Component extends DCLogic {
         chat,
         days: PL.days.slice(0, LIM).map((refs, i) => { const dn = !!(plDone[PL.id] || {})[i]; return { n: i + 1, refs, done: dn, doneAria: dn ? 'true' : 'false',
           ring: dn ? 'var(--accent)' : 'var(--line)', fill: dn ? 'var(--accent)' : 'transparent',
-          toggle: () => { const cur = { ...((this.state.plDone || {})[PL.id] || {}) }; const on = !cur[i]; if (on) cur[i] = 1; else delete cur[i]; const next = { plDone: { ...(this.state.plDone || {}), [PL.id]: cur }, plStarted: { ...(this.state.plStarted || {}), [PL.id]: Date.now() } }; if (on) { const all = Object.keys(cur).length >= N; Object.assign(next, bumpStreak(), { cel: all ? { k: 'plano', pl: PL.id } : { k: 'dia', pl: PL.id, i } }); } this.setState(next); } }; }),
+          toggle: () => { const cur = { ...((this.state.plDone || {})[PL.id] || {}) }; const on = !cur[i]; if (on) cur[i] = Date.now(); else delete cur[i]; const next = { ...((this.state.plStarted || {})[PL.id] ? {} : { prefs: this.calPoe(PL.id, this.calNovo()) }), plDone: { ...(this.state.plDone || {}), [PL.id]: cur }, plStarted: { ...(this.state.plStarted || {}), [PL.id]: Date.now() } }; if (on) { const all = Object.keys(cur).length >= N; Object.assign(next, bumpStreak(), { cel: all ? { k: 'plano', pl: PL.id } : { k: 'dia', pl: PL.id, i } }); } this.setState(next); } }; }),
         hasMore: N > 7, moreLabel: s.plAll ? 'Show less' : 'See all ' + N + ' days', showAll: set({ plAll: !s.plAll }) };
     }
     const INV = PLANS.find(P => P.id === s.invite);
@@ -4862,7 +5057,10 @@ class Component extends DCLogic {
     const milestone = streak % 7 === 0;
     const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const hojeI = APPD ? (new Date().getDay() + 6) % 7 : 6, stW = APPD ? Math.max(1, s.streak || 1) : 7;
-    const celWeek = DOW.map((d, i) => { const feito = i <= hojeI && hojeI - i < stW; return { dow: d, bg: feito ? '#F3D9A4' : 'rgba(255,255,255,0.16)', fg: feito ? '#0A1C38' : 'transparent', ring: i === hojeI ? '0 0 0 3px rgba(255,255,255,0.9)' : 'none' }; });
+    const semD = (s.prefs || {}).dias || {}, hojeK = this.hojeN();
+    const celWeek = DOW.map((d, i) => { const feito = i <= hojeI && (hojeI - i < stW || !!semD[hojeK - hojeI + i]); return { feito, dow: d, bg: feito ? '#F3D9A4' : 'rgba(255,255,255,0.16)', fg: feito ? '#0A1C38' : 'transparent', ring: i === hojeI ? '0 0 0 3px rgba(255,255,255,0.9)' : 'none' }; });
+    const semN = celWeek.filter(w => w.feito).length, semCheia = semN === 7, semLbl = semCheia ? 'Full week! A new one starts tomorrow.' : semN === 1 ? '1 of 7 days this week' : semN + ' of 7 days this week';
+    const semDots = celWeek.map((w, i) => ({ dow: w.dow, bg: w.feito ? semCheia ? '#C9973F' : 'var(--accent)' : 'var(--icon)', fg: w.feito ? semCheia ? '#FFFFFF' : 'var(--on)' : 'transparent', ring: i === hojeI ? 'inset 0 0 0 2px var(--accent)' : 'none' }));
     const sparks = [[8, 10, 6, 0], [18, 30, 4, 1.2], [27, 5, 8, 0.6], [39, 22, 5, 2], [52, 8, 7, 0.3], [61, 28, 4, 1.6], [70, 12, 6, 0.9], [80, 26, 5, 2.4], [88, 6, 7, 1.1], [94, 20, 4, 0.2]]
       .map(([x, y, sz, d]) => ({ x: x + '%', y: y + '%', s: sz + 'px', d: d + 's' }));
 
@@ -5025,10 +5223,11 @@ class Component extends DCLogic {
       { n: 3, title: 'Mercy at daybreak', status: 'Scheduled · 21 Dec' },
       { n: 4, title: 'Strength in weakness', status: 'Published' }
     ];
+    const BG_MINI = [1, 2, 3, 4, 5, 6, 7, 10, 12, 15, 19, 20, 22, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46];
     const thumbLabels = ['Shepherd and sheep', 'Sunrise over the sea', 'Mountains at dawn', 'Starry night', 'Wheat field', 'River', 'Lighthouse'];
-    const devoThumbs = [1, 2, 3, 4, 5, 6, 7].map(n => ({ n, label: thumbLabels[n - 1], pick: set({ devoN: n }), ring: n === s.devoN ? 'var(--accent)' : 'transparent' }));
+    const devoThumbs = BG_MINI.map(n => ({ n, label: thumbLabels[n - 1] || 'Landscape ' + n, pick: set({ devoN: n }), ring: n === s.devoN ? 'var(--accent)' : 'transparent' }));
     const shareN = s.shareN || cur.n;
-    const shareThumbs = [1, 2, 3, 4, 5, 6, 7].map(n => ({ n, label: thumbLabels[n - 1], pick: set({ shareN: n }), ring: n === shareN ? 'var(--accent)' : 'transparent' }));
+    const shareThumbs = BG_MINI.map(n => ({ n, label: thumbLabels[n - 1] || 'Landscape ' + n, pick: set({ shareN: n }), ring: n === shareN ? 'var(--accent)' : 'transparent' }));
     const FONTS = [["'Cormorant Garamond', serif", 'Classic', 1.15], ['Lora, serif', 'Reading', 0.95], ['Manrope, sans-serif', 'Modern', 0.9], ['Caveat, cursive', 'Handwritten', 1.2]];
     const fontChips = FONTS.map((f, i) => ({ label: f[1], family: f[0], pick: set({ font: i }),
       bg: i === s.font ? 'var(--accent)' : 'var(--surface)', color: i === s.font ? 'var(--on)' : 'var(--text)', border: i === s.font ? 'var(--accent)' : 'var(--line)' }));
@@ -5178,8 +5377,11 @@ class Component extends DCLogic {
       const nextLbl = last ? (done ? 'Close' : 'Finish day') : 'Next: ' + (steps[i + 1].devo ? 'devocional' : bgSegLabel(steps[i + 1]));
       PR = { show: true, title: prS.title, day: 'Day ' + (d + 1) + ' of ' + prS.days.length, stepLbl: (i + 1) + ' of ' + steps.length,
         bars: steps.map((x, k) => ({ bg: k <= i ? 'var(--accent)' : 'var(--line)' })),
-        isDevo: !!st.devo, isText: !st.devo, n: prS.n,
-        dTitle: dv ? dv[0] : '', dText: dv ? dv[1] : '', dAsk: dv ? dv[2] : '', dRefs: prS.days[d],
+        isDevo: !!st.devo, isText: !st.devo, n: cenaDia(prS, d),
+        devoOp: s.prShBusy ? '0.6' : '1', devoImgLbl: s.prShBusy ? 'Creating…' : 'Share image', devoMsg: s.prShMsg || '',
+        devoImg: () => this.prShare(),
+        devoTxt: () => dv && this.shareTextOut('*' + dv[0] + '*\n\n' + dv[1] + '\n\n' + 'To reflect on: ' + dv[2] + '\n\n' + 'Reading: ' + prS.days[d] + '\n' + prS.title + ' · ' + 'Day ' + (d + 1) + ' of ' + prS.days.length + '\n\nGrace Bible\n' + BG_LINK),
+        dTitle: dv ? dv[0] : '', dText: dv ? dv[1] : '', dAsk: dv ? dv[2] : '', dRefs: prS.days[d], shTopo: prS.title + ' · ' + 'Day ' + (d + 1), dPars: dv ? dv[1].split(/\n+/).map(x => x.trim()).filter(Boolean).map(t => ({ t })) : [],
         ref: st.devo ? '' : bgSegLabel(st), verses: vs, loading: !st.devo && !data && !inf.err, err: inf.err || '',
         loadLbl: fileVer && !(s.dl || {})[VX.id] ? 'Downloading ' + VX.short + '… ' + Math.round((inf.p || 0) * 100) + '%' : 'Loading ' + (st.devo ? '' : bgSegLabel(st)) + '…',
         retry: () => st.b != null && this.retryChapter(VX.id, st.b, st.c),
@@ -5211,7 +5413,7 @@ class Component extends DCLogic {
           this.stopTts();
           if (!last) return this.setState({ pr: { ...this.state.pr, i: i + 1 }, prDx: 0, prSel: {} });
           if (done) return this.setState({ pr: null });
-          const cur2 = { ...((this.state.plDone || {})[prS.id] || {}), [d]: 1 };
+          const cur2 = { ...((this.state.plDone || {})[prS.id] || {}), [d]: Date.now() };
           const all = Object.keys(cur2).length >= prS.days.length;
           const L2 = { ...(this.state.lidos || {}) }; if (window.BG_APP) segs.forEach(g => { if (g.v1 == null) L2[g.b + ':' + g.c] = 1; });
           this.stopTts();
@@ -5249,7 +5451,7 @@ class Component extends DCLogic {
     const privStart = () => {
       const a = this.state.plAsk; if (!a) return;
       const priv = a.priv || 'privado';
-      const patch = { plAsk: null, plStarted: { ...(this.state.plStarted || {}), [a.pl]: Date.now() }, plPriv: { ...(this.state.plPriv || {}), [a.pl]: priv } };
+      const patch = { plAsk: null, ...((this.state.plStarted || {})[a.pl] ? {} : { prefs: this.calPoe(a.pl, this.calNovo()) }), plStarted: { ...(this.state.plStarted || {}), [a.pl]: Date.now() }, plPriv: { ...(this.state.plPriv || {}), [a.pl]: priv } };
       if (priv === 'amigos') Object.assign(patch, { invite: a.pl, inviteSel: {} });
       else if (a.d != null) patch.pr = { pl: a.pl, d: a.d, i: 0 };
       if (!this.state.lembAsked) patch.lembAsk = true;
@@ -5266,7 +5468,18 @@ class Component extends DCLogic {
         invite: () => this.setState({ plAsk: { pl: PL.id, priv: 'amigos' } }),
         privLabel: pv.label, privIcon: pv.icon, changePriv: () => this.setState({ plAsk: { pl: PL.id, priv: pv.id, edit: true } }),
         readToday: () => this.setState(started ? { pr: { pl: PL.id, d: firstOpen, i: 0 } } : { plAsk: { pl: PL.id, priv: 'privado', d: firstOpen } }),
-        readLabel: done => done,
+        ...(() => {
+          const C = started && this.calStatus(PL); if (!C || !C.resta) return { temCal: false, atrasado: false };
+          const ano = this.diaTxt(C.h, true).slice(-4) !== this.diaTxt(C.fim, true).slice(-4) || C.N > 60, hm = (m) => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 && m < 600 ? ' ' + m % 60 + ' min' : ''), M = PL.min, falta = Math.max(0, C.por - C.hojeLidos);
+          const sit = C.atraso ? C.atraso === 1 ? '1 day behind' : C.atraso + ' days behind' : C.frente ? C.frente === 1 ? '1 day ahead' : C.frente + ' days ahead' : 'On track', modo = C.atraso && C.c.m;
+          return { temCal: true, calItens: [{ l: 'Started on', v: this.diaTxt(C.c.i, C.N > 60), c: 'var(--text)' }, { l: 'Expected finish', v: this.diaTxt(modo ? C.fimP : C.fim, ano), c: 'var(--text)' }, { l: 'Status', v: sit, c: C.atraso ? '#C2513F' : 'var(--accent)' }, { l: 'Reading time', v: hm(modo && C.por ? M * C.por : M) + ' a day', c: 'var(--text)' }, { l: 'Readings done', v: C.feito + ' of ' + C.N, c: 'var(--text)' }, { l: 'Time left', v: hm(M * C.resta), c: 'var(--text)' }],
+            atrasado: C.atraso > 0, podeEmDia: C.por > 0, emDiaOn: modo ? 'true' : 'false', emDiaBd: modo ? 'var(--accent)' : 'var(--line)',
+            atrasoTxt: modo && C.por ? falta ? falta === 1 ? '1 reading left today to keep the pace.' : '' + falta + ' readings left today to keep the pace.' : 'Today’s pace is done. Well done!' : 'It is fine to begin again. Choose how to go on:',
+            emDiaTit: modo ? 'Catching up' : 'Catch up', emDiaTxt: C.por + ' readings a day (' + hm(M * C.por) + ') for ' + (C.diasPor === 1 ? '1 day' : C.diasPor + ' days') + '. Finishes on ' + this.diaTxt(C.fimP, ano) + '.',
+            emDia: () => this.setState({ prefs: this.calPoe(PL.id, { ...C.c, m: C.c.m ? 0 : 1 }) }),
+            recalcTxt: 'Stays at ' + hm(M) + ' a day. Finishes on ' + this.diaTxt(C.h + C.resta - (C.hojeLidos ? 0 : 1), ano) + '.',
+            recalc: () => this.setState({ prefs: this.calPoe(PL.id, { i: C.c.i, t: C.hojeLidos ? C.h + 1 : C.h, d: C.feito }) }) };
+        })(),
         todayLabel: doneCount(PL.id) >= PL.days.length ? 'Read day 1 again' : 'Read day ' + (firstOpen + 1),
         days: plan.days.map((pd, i) => ({ ...pd, open: () => this.setState(started ? { pr: { pl: PL.id, d: i, i: 0 } } : { plAsk: { pl: PL.id, priv: 'privado', d: i } }),
           kind: BG_DEVOS[PL.id] ? 'Devotional + reading' : bgSegments(PL.days[i]).length + (bgSegments(PL.days[i]).length === 1 ? ' chapter' : ' chapters') })) };
@@ -5299,7 +5512,7 @@ class Component extends DCLogic {
     if (APPM && s.tab === 'comunidade' && s.cmPosts == null && !s.cmBusy && !s.cmErr && this.cmLoad && !this._cmBusy) setTimeout(() => this.cmLoad(CMA), 0);
     const quando = (t) => { const d = (Date.now() - t) / 1000; if (d < 60) return 'now'; if (d < 3600) return Math.floor(d / 60) + ' min ago'; if (d < 86400) return Math.floor(d / 3600) + ' h ago'; if (d < 172800) return 'yesterday'; const x = new Date(t); return x.getDate() + '/' + (x.getMonth() + 1); };
     const TIPO_LBL = { texto: 'Reflection', foto: 'Photo', devo: 'Devotional', esboco: 'Outline', versiculo: 'Verse' };
-    const cmView = (p0) => { const story = String(p0.ref || '').endsWith(BG_STORY), p = story ? { ...p0, ref: p0.ref.slice(0, -BG_STORY.length) } : p0; return { ...p, story, ini: iniOf(p.nome), when: quando(p.t), handle: p.user ? '@' + p.user : '', tipoLbl: TIPO_LBL[p.tipo] || 'Reflection',
+    const cmView = (p0) => { const rf = String(p0.ref || ''), story = rf.endsWith(BG_STORY), prop = Object.keys(BG_CORTE).find(k => rf.endsWith(BG_CORTE[k])) || '', p = story || prop ? { ...p0, ref: rf.slice(0, -2) } : p0; return { ...p, story, prop, ini: iniOf(p.nome), when: quando(p.t), handle: p.user ? '@' + p.user : '', tipoLbl: TIPO_LBL[p.tipo] || 'Reflection',
       hasTitulo: !!p.titulo, hasTexto: !!p.texto, hasRef: !!p.ref, img: p.foto ? (this._fotoLocal || {})[p.id] || BG_API + 'foto/' + p.id : '', hasImg: !!p.foto,
       likeFill: p.curti ? '#E0526B' : 'none', likeColor: p.curti ? '#E0526B' : 'var(--text)', likedAria: p.curti ? 'true' : 'false',
       ncom: (p.comentarios || []).length, canFollow: !p.meu, followLbl: p.sigo ? 'Following' : 'Follow', followBg: p.sigo ? 'transparent' : 'var(--accent)', followFg: p.sigo ? 'var(--accent)' : 'var(--on)',
@@ -5309,7 +5522,7 @@ class Component extends DCLogic {
     // cartão de texto: cada publicação sem foto ganha uma paisagem fixa e a frase em destaque
     const cmArte = (p, cheia) => { const fr = p.titulo || p.texto || p.ref || '', n = fr.length, h = [...String(p.id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), cor = (p.comentarios || []).slice(-1)[0];
       const longo = n > (cheia ? 520 : 300), resto = p.hasImg ? [p.titulo, p.texto].filter(Boolean).join(' · ') : p.titulo ? p.texto || '' : '';
-      return { cena: h % 22 + 1, semImg: !p.hasImg, frase: fr, fs: (n < 60 ? 27 : n < 130 ? 23 : n < 220 ? 19 : 17) + (cheia ? 2 : 0) + 'px', linhas: cheia ? '15' : '12', alt: p.hasImg ? '125%' : n > 180 ? '118%' : '100%',
+      return { cena: BG_CENAS[h % BG_CENAS.length], semImg: !p.hasImg, frase: fr, fs: (n < 60 ? 27 : n < 130 ? 23 : n < 220 ? 19 : 17) + (cheia ? 2 : 0) + 'px', linhas: cheia ? '15' : '12', alt: p.hasImg ? p.prop === '1:1' ? '100%' : p.prop === '3:4' ? '133.33%' : '125%' : n > 180 ? '118%' : '100%',
         leg: resto.replace(/\s+/g, ' '), temLeg: !!resto, temLegFoto: p.hasImg && !!resto, temMais: longo || resto.length > 90, pedeSeguir: p.canFollow && !p.sigo,
         temCurt: p.curtidas > 0, curtTxt: p.curtidas + (p.curtidas === 1 ? ' like' : ' likes'), temCom: !!cor, comTxt: p.ncom === 1 ? 'View 1 comment' : 'View all ' + p.ncom + ' comments', c1n: cor ? cor.nome : '', c1t: cor ? String(cor.texto || '').replace(/\s+/g, ' ') : '',
         toque: () => this.cmToque(p), enviar: () => this.cmEnvia(p) }; };
@@ -5379,7 +5592,7 @@ class Component extends DCLogic {
       readSize: RS[s.rsize] + 'px', readSizeLabel: RS[s.rsize] + ' px', readSmaller: set({ rsize: Math.max(0, s.rsize - 1) }), readBigger: set({ rsize: Math.min(4, s.rsize + 1) }),
       showPicker: s.picker, showReader: !s.picker && !s.vpick,
       showCel: !!s.cel && !s.share, celAria: celK === 'devo' ? 'Devotional completed' : celK === 'plano' ? 'Plan completed' : 'Today’s reading completed',
-      celN, celEyebrow, celTitle, celSub, celOffset, celStats, celFriends, celFriendsLabel, celNext, celWeek, sparks,
+      celN, celEyebrow, celTitle, celSub, celOffset, celStats, celFriends, celFriendsLabel, celNext, celWeek, semLbl, semDots, sparks,
       celRingShow: celK === 'dia', ...festa, celIsDevo: celK === 'devo', celIsPlan: celK === 'plano',
       celHasFriends: !!C && celFriends.length > 0,
       celMilestone: celK !== 'plano' && milestone, celMilestoneLabel: streak + ' days in a row · ' + (streak / 7) + (streak === 7 ? ' week' : ' weeks') + ' without stopping',
@@ -5515,7 +5728,7 @@ class Component extends DCLogic {
       saveBg: s.saved ? '#FFFFFF' : 'transparent', saveColor: s.saved ? 'var(--accent)' : 'var(--surface)',
       goBiblia: go('biblia'), goGraca: go('perfil'), goPlanos: go('planos'),
       semAndamento: !andamento.length, temAndamento: andamento.length > 0, andamentoTit: andamento.length > 1 ? 'In progress (' + andamento.length + ')' : 'In progress',
-      andamento: andamento.map(P => { const d = doneCount(P.id), N = P.days.length; return { n: P.n, title: P.title, pct: Math.round(d / N * 100) + '%', dia: 'Day ' + (d + 1) + ' of ' + N, open: openPlan(P.id) }; }),
+      andamento: andamento.map(P => { const d = doneCount(P.id), N = P.days.length; const C = this.calStatus(P); return { n: P.n, title: P.title, pct: Math.round(d / N * 100) + '%', dia: 'Day ' + (d + 1) + ' of ' + N + (C && C.atraso ? C.atraso === 1 ? ' · 1 day behind' : ' · ' + C.atraso + ' days behind' : ''), open: openPlan(P.id) }; }),
       openPicker: set({ picker: !s.picker, vpick: false, sel: {} }), closePicker: set({ picker: false }),
       pickAT: set({ nt: false }), pickNT: set({ nt: true }),
       atBg: s.nt ? 'transparent' : '#FFFFFF', ntBg: s.nt ? '#FFFFFF' : 'transparent',
@@ -5640,7 +5853,10 @@ class Component extends DCLogic {
       mlBookTitle: nm(bk), mlBookSub: 'Chapter ' + chN + ' of ' + mlBook[4], mlBookPct: Math.round(chN / mlBook[4] * 100) + '%',
 
       plan: planX,
-      pr: PR, showPR: PR.show, prDown, prMove, prUp, prTf: 'translateX(' + (s.prDx || 0) + 'px)',
+      ...(() => { const a = new Date().getFullYear(), on = !!s.convAno && !s.auth && !s.lembAsk && !s.upd && !(s.flow >= 0);
+        return { showConv: on, convN: 46, convSobre: 'Invitation for ' + a, convTit: 'The whole Bible in a year', convTxt: 'Just 3 to 4 chapters a day, about 15 minutes. Start today and walk from Genesis to Revelation with us.', convFim: 'If you start today, you will finish on ' + this.diaTxt(this.hojeN() + 364, true) + '.',
+          convVai: () => this.convAnoVai(), convNao: () => { this.convAnoVisto(); this.setState({ convAno: false }); } }; })(),
+      pr: PR, prShBusy: !!s.prShBusy && PR.show && PR.isDevo, showPR: PR.show, prDown, prMove, prUp, prTf: 'translateX(' + (s.prDx || 0) + 'px)',
       showPrivacy: !!askP, privTitle: askP ? askP.title : '', privOpts, privStart, privEdit, privNew: !privEdit, privSave, privClose: () => this.setState({ plAsk: null }),
       privBtn: privSel === 'amigos' ? 'Start and invite friends' : 'Start plan',
 
@@ -5712,11 +5928,15 @@ class Component extends DCLogic {
       cmSend: () => s.cmOpen && this.cmComment(s.cmOpen), cmSendLbl: s.cmSending ? '…' : 'Send',
       cmNew: () => this.cmCompose({ tipo: 'texto' }), cmNewStory: () => this.cmCompose({ tipo: 'texto', dest: 'story' }),
       cxDest: [['feed', 'Feed', 'Stays in the list and on your profile'], ['story', 'Story', 'Stays in the circles for 24 hours']].map(([k, l, d]) => { const on = ((cx && cx.dest) || 'feed') === k; return { l, d, on: on ? 'true' : 'false', bd: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'var(--icon)' : 'transparent', pick: () => this.setState({ cx: { ...this.state.cx, dest: k } }) }; }), cmNewFoto: () => this.cmCompose({ tipo: 'foto' }),
-      showCx: APPM && !!cx, cxClose: () => this.setState({ cx: null, cxFoto: null, cxErr: '' }),
+      showCx: APPM && !!cx, cxClose: () => this.setState({ cx: null, cxFoto: null, cxRaw: null, cxErr: '' }),
       cxTexto: (cx && cx.texto) || '', setCxTexto: (e) => this.setState({ cx: { ...this.state.cx, texto: e.target.value } }),
       cxTitulo: (cx && cx.titulo) || '', hasCxTitulo: !!(cx && (cx.titulo || cx.tipo === 'devo')), setCxTitulo: (e) => this.setState({ cx: { ...this.state.cx, titulo: e.target.value } }),
       cxRef: (cx && cx.ref) || '', setCxRef: (e) => this.setState({ cx: { ...this.state.cx, ref: e.target.value } }),
-      cxFoto: s.cxFoto || '', cxHasFoto: !!s.cxFoto, cxNoFoto: !s.cxFoto, pickCxFoto: (e) => this.pickImage(e, 'cxFoto'), cxRemoveFoto: () => this.setState({ cxFoto: null }),
+      cxFoto: s.cxFoto || '', cxHasFoto: !!s.cxFoto, cxNoFoto: !s.cxFoto, pickCxFoto: (e) => this.pickImage(e, 'cxFoto'), cxRemoveFoto: () => this.setState({ cxFoto: null, cxRaw: null }),
+      ...(() => { const G = cx && cx.dest !== 'story' && s.cxFoto ? this.cxGeo() : null, pc = (v) => (v * 100).toFixed(3) + '%';
+        return { cxCorte: !!G, cxInteira: !!s.cxFoto && !G, cxAlt: G ? pc(G.r) : '0', cxW: G ? pc(G.w) : '100%', cxH: G ? pc(G.h / G.r) : '100%', cxL: G ? pc(G.l) : '0', cxT: G ? pc(G.t / G.r) : '0', cxZv: String(s.cxZ || 1), cxZi: (e) => this.cxZoom(e.target.value),
+          cxDown: (e) => this.cxDown(e), cxMove: (e) => this.cxMove(e), cxUp: (e) => this.cxUp(e),
+          cxProps: [['3:4', 'Portrait'], ['1:1', 'Square']].map(([k, l]) => { const on = (s.cxProp || '3:4') === k; return { k, l, on: on ? 'true' : 'false', bg: on ? 'var(--accent)' : 'var(--icon)', fg: on ? 'var(--on)' : 'var(--text)', pick: () => this.setState({ cxProp: k }) }; }) }; })(),
       cxTitle: cx && cx.dest === 'story' ? 'New story' : cx && cx.tipo === 'devo' ? 'Post devotional' : cx && cx.tipo === 'foto' ? 'Share photo' : 'New post',
       cxErr: s.cxErr || '', hasCxErr: !!s.cxErr, cxGo: () => this.cmPublish(), cxGoLbl: s.cxBusy ? 'Posting…' : 'Post', cxOp: s.cxBusy ? '0.7' : '1',
       cxAuthor: (s.me && s.me.name) || 'You', cxIni: iniOf((s.me && s.me.name) || 'You'),
@@ -5759,7 +5979,10 @@ class Component extends DCLogic {
         return { cmSts: ord.map(u => ({ ...u, curto: String(u.nome).split(' ')[0], anel: u.novo ? 'linear-gradient(135deg, #F3D9A4, #6F9FE8 55%, #2B5FB3)' : 'var(--line)', nomeCor: u.novo ? 'var(--text)' : 'var(--muted)', open: () => this.stAbre(u.uid) })),
           showSt: !!P, stV: P ? { ...P, ...AV(P), ...cmArte(P, true), likeCorEsc: P.curti ? '#FF7088' : '#FFFFFF', veu: P.hasImg ? 'linear-gradient(180deg, rgba(5,13,26,0.55) 0%, rgba(5,13,26,0) 22%, rgba(5,13,26,0) 62%, rgba(5,13,26,0.8) 100%)' : 'linear-gradient(180deg, rgba(5,13,26,0.6), rgba(5,13,26,0.55) 50%, rgba(5,13,26,0.75))' } : vz,
           stBars: P ? S.fila[S.g].ids.map((_, i) => ({ on: i === S.i ? '1' : '0', w: i < S.i ? '100%' : '0%' })) : [], stDown: (e) => this.stDown(e), stUp: (e) => this.stUp(e), stSolta: () => this.stSolta(), stFechar: () => this.stFecha(),
-          stPerfil: () => { if (P) { this.stFecha(); this.cmPush({ k: 'perfil', uid: P.uid }); } }, stComenta: () => { if (P) { this.stFecha(); this.cmAbre(P.id); } }, stExclui: () => { if (this._stA) this._stA.pause(); if (P) this.cmDelete(P.id, 'Delete this story?'); }, stEnviar: () => { if (this._stA) this._stA.pause(); if (P) this.cmEnvia(P); }, stComLbl: P && P.ncom ? 'View comments (' + P.ncom + ')' : 'Comment…' };
+          stPerfil: () => { if (P) { this.stFecha(); this.cmPush({ k: 'perfil', uid: P.uid }); } }, stComenta: () => { if (P) { this.stFecha(); this.cmAbre(P.id); } }, stExclui: () => { if (this._stA) this._stA.pause(); if (P) this.cmDelete(P.id, 'Delete this story?'); }, stEnviar: () => { if (this._stA) this._stA.pause(); if (P) this.cmEnvia(P); }, stComLbl: P && P.ncom ? 'View comments (' + P.ncom + ')' : 'Comment…',
+          ...(() => { const q = P && (s.stvQ || {})[P.id], n = q ? q.length : 0, L = s.stvL && (s.stvQ || {})[s.stvL];
+            return { stVerOn: !!P && !!P.meu && !!s.verOn, stVerLbl: n + '', stVerAria: n === 1 ? '1 person viewed' : n + ' people viewed', stVerAbre: () => P && this.stVistosAbre(P.id), stVerFecha: () => this.stVistosFecha(), stVerShow: !!s.stvL, stVerTit: L && L.length ? L.length === 1 ? 'Viewed by 1 person' : 'Viewed by ' + L.length + ' people' : 'Who viewed',
+              stVerVazio: !!s.stvL && !!L && !L.length, stVerLista: (L || []).map(p => ({ ...p, ...AV(p), when: quando(p.t), abre: () => { this.stFecha(); this.cmPush({ k: 'perfil', uid: p.uid }); } })) }; })() };
       })(),
       cmPosts: cmFeed.map(p => ({ ...p, ...AV(p), ...cmArte(p), openAutor: () => this.cmPush({ k: 'perfil', uid: p.uid }), selo: !!p.mestre })),
       cmOne: cmOne.map(p => ({ ...p, ...AV(p), openAutor: () => this.cmPush({ k: 'perfil', uid: p.uid }), selo: !!p.mestre })),
