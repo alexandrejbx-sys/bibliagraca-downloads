@@ -16,7 +16,7 @@ body{margin:0}
   <img src="{{ src }}" alt="{{ alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ pos }}; display: block">
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"n":{"editor":"int","default":1,"min":1,"max":46},"$preview":{"width":400,"height":500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"n":{"editor":"int","default":1,"min":1,"max":70},"$preview":{"width":400,"height":500}}'>
 class Component extends DCLogic {
   renderVals() {
     const FOTOS = [
@@ -65,7 +65,31 @@ class Component extends DCLogic {
       ['img/cena43.jpg', 'Serra azul com uma cruz no alto', '50% 84%'],
       ['img/cena44.jpg', 'Arco de pedra aberto para um jardim', '50% 66%'],
       ['img/cena45.jpg', 'Videira com cachos de uva', '50% 24%'],
-      ['img/cena46.jpg', 'Broto nascendo de um livro aberto', '50% 92%']
+      ['img/cena46.jpg', 'Broto nascendo de um livro aberto', '50% 92%'],
+      ['img/cena47.jpg', 'Lago azul entre montanhas', '50% 60%'],
+      ['img/cena48.jpg', 'Lago ao pôr do sol', '50% 50%'],
+      ['img/cena49.jpg', 'Montanha refletida no lago', '50% 40%'],
+      ['img/cena50.jpg', 'Praia ao entardecer', '50% 60%'],
+      ['img/cena51.jpg', 'Praia clara ao amanhecer', '50% 50%'],
+      ['img/cena52.jpg', 'Cachoeira na mata', '50% 50%'],
+      ['img/cena53.jpg', 'Floresta com névoa', '50% 50%'],
+      ['img/cena54.jpg', 'Campo de lavanda', '50% 50%'],
+      ['img/cena55.jpg', 'Lavanda de perto', '50% 50%'],
+      ['img/cena56.jpg', 'Colinas verdes', '50% 60%'],
+      ['img/cena57.jpg', 'Via Láctea sobre a montanha', '50% 80%'],
+      ['img/cena58.jpg', 'Céu estrelado sobre o lago', '50% 85%'],
+      ['img/cena59.jpg', 'Estrelas sobre a neve', '50% 65%'],
+      ['img/cena60.jpg', 'Flores do campo', '50% 50%'],
+      ['img/cena61.jpg', 'Campo de papoulas', '50% 60%'],
+      ['img/cena62.jpg', 'Flores na encosta', '50% 70%'],
+      ['img/cena63.jpg', 'Picos nevados', '50% 65%'],
+      ['img/cena64.jpg', 'Pinheiros com neve', '50% 80%'],
+      ['img/cena65.jpg', 'Falésia branca e mar', '50% 60%'],
+      ['img/cena66.jpg', 'Mar azul', '50% 60%'],
+      ['img/cena67.jpg', 'Nuvens cor-de-rosa', '50% 50%'],
+      ['img/cena68.jpg', 'Sol entre as nuvens', '50% 50%'],
+      ['img/cena69.jpg', 'Cânion com água em Israel', '50% 70%'],
+      ['img/cena70.jpg', 'Deserto em Israel com a lua', '50% 60%']
     ];
     const n = Math.min(FOTOS.length, Math.max(1, Number(this.props.n ?? 1)));
     const f = FOTOS[n - 1];
